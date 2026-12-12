@@ -1,0 +1,704 @@
+{
+  "site": {
+    "title": "Ryan's Knowledge Repository",
+    "subtitle": "Unified 4-Pillar Polymath Library — 13 Courses, 174 Chapters, Interactive Labs & Cross-Domain Synthesis",
+    "version": "1.0.0"
+  },
+  "pillars": [
+    {
+      "id": "pillar-1-formal-engines",
+      "title": "Pillar I — Formal & Analytical Engines",
+      "shortTitle": "Formal Engines",
+      "description": "The mathematical, computational, probabilistic, causal, and strategic foundations for modeling truth, uncertainty, and incentives.",
+      "accent": "#2563eb",
+      "accentDark": "#60a5fa",
+      "icon": "∑",
+      "courses": [
+        "mathematics",
+        "computation-info",
+        "probability-causality-decisions",
+        "game-theory"
+      ]
+    },
+    {
+      "id": "pillar-2-physical-complex-systems",
+      "title": "Pillar II — Physical & Complex Systems",
+      "shortTitle": "Physical & Systems",
+      "description": "From mechanics, relativity, and quantum fields to stocks, flows, feedback loops, nonlinear tipping points, and system leverage.",
+      "accent": "#0d9488",
+      "accentDark": "#2dd4bf",
+      "icon": "⚛",
+      "courses": [
+        "theoretical-physics",
+        "systems-dynamics"
+      ]
+    },
+    {
+      "id": "pillar-3-mind-brain-truth",
+      "title": "Pillar III — Mind, Brain & Truth",
+      "shortTitle": "Mind & Truth",
+      "description": "How biological neurons give rise to perception, memory, behavior, bias, rigorous epistemology, and 2,600 years of philosophy.",
+      "accent": "#7c3aed",
+      "accentDark": "#a78bfa",
+      "icon": "🧠",
+      "courses": [
+        "neuroscience",
+        "psychology",
+        "cognitive-epistemology",
+        "philosophy"
+      ]
+    },
+    {
+      "id": "pillar-4-society-history-expression",
+      "title": "Pillar IV — Society, History & Expression",
+      "shortTitle": "Society & Expression",
+      "description": "How human societies evolved, why institutions succeed or fail, and how clear writing, rhetoric, and negotiation move people.",
+      "accent": "#d97706",
+      "accentDark": "#fbbf24",
+      "icon": "🏛",
+      "courses": [
+        "world-history",
+        "institutional-history",
+        "rhetoric-writing-negotiation"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "slug": "mathematics",
+      "pillar": "pillar-1-formal-engines",
+      "title": "Complete Mathematics Roadmap",
+      "shortTitle": "Mathematics",
+      "tagline": "From numbers, algebra, and geometry through calculus, linear algebra, probability, differential equations, topology, and modern frontiers.",
+      "contentDir": "content/pillar-1-formal-engines/mathematics",
+      "labDir": "labs/mathematics",
+      "labTitle": "Mathematics Atlas & Interactive Labs",
+      "labDescription": "Function plotters, calculus limit/derivative explorers, matrix transformation sandboxes, and probability visualizers.",
+      "labType": "embedded-tab",
+      "glossaryFile": "curriculum/glossary-and-cheatsheet.md",
+      "glossaryHeading": "## A-to-Z Plain-English Glossary",
+      "prerequisites": [],
+      "chapterOrder": [
+        "README.md",
+        "curriculum/vol01-numbers-and-arithmetic.md",
+        "curriculum/vol02-algebra-and-functions.md",
+        "curriculum/vol03-geometry-and-trigonometry.md",
+        "curriculum/vol04-logic-sets-and-discrete.md",
+        "curriculum/vol05-calculus.md",
+        "curriculum/vol06-linear-algebra.md",
+        "curriculum/vol07-probability-and-statistics.md",
+        "curriculum/vol08-multivariable-diffeq-and-analysis.md",
+        "curriculum/vol09-abstract-algebra-and-topology.md",
+        "curriculum/vol10-foundations-and-frontiers.md",
+        "curriculum/glossary-and-cheatsheet.md"
+      ]
+    },
+    {
+      "slug": "computation-info",
+      "pillar": "pillar-1-formal-engines",
+      "title": "Computation & Information Theory",
+      "shortTitle": "Computation & Info",
+      "tagline": "Bits, logic circuits, Shannon entropy, compression, Turing machines, undecidability, P vs NP, Kolmogorov complexity, and quantum computing.",
+      "contentDir": "content/pillar-1-formal-engines/computation-info",
+      "labDir": "labs/computation-info",
+      "labTitle": "Computation & Information Labs",
+      "labDescription": "Huffman coding builders, Shannon entropy meters, finite state automata testers, Turing machine simulators, and logic circuit sandboxes.",
+      "labType": "embedded-tab",
+      "glossaryFile": "chapters/15_big_map_glossary.md",
+      "glossaryHeading": "## Complete A–Z Plain-English Glossary",
+      "prerequisites": ["mathematics"],
+      "chapterOrder": [
+        "chapters/01_intro_bits.md",
+        "chapters/02_logic_circuits.md",
+        "chapters/03_entropy_surprise.md",
+        "chapters/04_compression_source_coding.md",
+        "chapters/05_noise_error_correction.md",
+        "chapters/06_finite_automata_regex.md",
+        "chapters/07_grammars_pushdown_chomsky.md",
+        "chapters/08_turing_machines_church.md",
+        "chapters/09_halting_undecidability.md",
+        "chapters/10_complexity_bigo_space.md",
+        "chapters/11_p_np_completeness.md",
+        "chapters/12_randomness_zkp_comm.md",
+        "chapters/13_kolmogorov_algorithmic_info.md",
+        "chapters/14_crypto_physics_quantum.md",
+        "chapters/15_big_map_glossary.md"
+      ]
+    },
+    {
+      "slug": "probability-causality-decisions",
+      "pillar": "pillar-1-formal-engines",
+      "title": "Probability, Causal Inference & Decision Theory",
+      "shortTitle": "Probability & Decisions",
+      "tagline": "Ryan's Thinking Engine: Bayesian updating, Pearl's causal ladder & do-calculus, counterfactuals, expected utility, and decision calibration.",
+      "contentDir": "content/pillar-1-formal-engines/probability-causality-decisions",
+      "labDir": "labs/probability-causality-decisions",
+      "labTitle": "Thinking Engine Labs & Mastery Quiz",
+      "labDescription": "Interactive Bayes updaters, DAG d-separation and confounder simulators, expected value/VOI calculators, and mastery quizzes.",
+      "labType": "embedded-tab",
+      "glossaryFile": "part4-synthesis/glossary-and-cheat-sheet.md",
+      "glossaryHeading": "## Complete A-to-Z Glossary",
+      "prerequisites": ["mathematics"],
+      "chapterOrder": [
+        "README.md",
+        "part1-probability/ch01-uncertainty-and-counting.md",
+        "part1-probability/ch02-conditional-and-bayes.md",
+        "part1-probability/ch03-random-variables-and-expectation.md",
+        "part1-probability/ch04-essential-distributions.md",
+        "part1-probability/ch05-limit-laws-markov-and-information.md",
+        "part2-causal-inference/ch06-correlation-causation-and-ladder.md",
+        "part2-causal-inference/ch07-causal-graphs-and-d-separation.md",
+        "part2-causal-inference/ch08-potential-outcomes-and-experiments.md",
+        "part2-causal-inference/ch09-observational-identification.md",
+        "part2-causal-inference/ch10-counterfactuals-scms-and-discovery.md",
+        "part3-decision-theory/ch11-utility-and-expected-utility.md",
+        "part3-decision-theory/ch12-value-of-information-and-sequential.md",
+        "part3-decision-theory/ch13-causal-vs-evidential-and-games.md",
+        "part3-decision-theory/ch14-real-world-decisions-and-calibration.md",
+        "part4-synthesis/ch15-the-unified-thinking-engine.md",
+        "part4-synthesis/glossary-and-cheat-sheet.md",
+        "part4-synthesis/mastery-workbook-and-solutions.md"
+      ]
+    },
+    {
+      "slug": "game-theory",
+      "pillar": "pillar-1-formal-engines",
+      "title": "Game Theory Academy",
+      "shortTitle": "Game Theory",
+      "tagline": "Strategic matrices, Nash equilibrium, mixed strategies, backward induction, repeated games, signaling, mechanism design, and Shapley coalitions.",
+      "contentDir": "content/pillar-1-formal-engines/game-theory",
+      "labDir": "labs/game-theory",
+      "labTitle": "Game Theory Interactive Playground",
+      "labDescription": "Payoff matrix Nash solver, mixed-strategy indifference plotter, game tree backward induction, iterated tournaments, auction & Shapley labs.",
+      "labType": "standalone",
+      "glossaryFile": "09-math-toolkit-glossary-and-challenges.md",
+      "glossaryHeading": "# Part B: Complete Plain-English A–Z Glossary (58 Key Terms)",
+      "prerequisites": ["mathematics", "probability-causality-decisions"],
+      "chapterOrder": [
+        "00-START-HERE-roadmap.md",
+        "01-foundations-and-normal-form.md",
+        "02-mixed-strategies-and-minimax.md",
+        "03-dynamic-games-and-trees.md",
+        "04-repeated-games-and-evolution.md",
+        "05-secrets-signals-and-bayes.md",
+        "06-mechanism-design-auctions-voting.md",
+        "07-cooperative-games-and-coalitions.md",
+        "08-behavioral-algorithmic-and-frontiers.md",
+        "09-math-toolkit-glossary-and-challenges.md"
+      ]
+    },
+    {
+      "slug": "theoretical-physics",
+      "pillar": "pillar-2-physical-complex-systems",
+      "title": "Theoretical Physics",
+      "shortTitle": "Theoretical Physics",
+      "tagline": "From Newtonian & Lagrangian mechanics through electromagnetism, relativity, statistical mechanics, quantum field theory, Standard Model, and cosmology.",
+      "contentDir": "content/pillar-2-physical-complex-systems/theoretical-physics",
+      "labDir": "labs/theoretical-physics",
+      "labTitle": "Theoretical Physics Interactive Labs",
+      "labDescription": "Orbital & pendulum phase-space simulators, relativity time-dilation lab, wave interference, blackbody/entropy, and quantum wavepacket labs.",
+      "labType": "embedded-tab",
+      "glossaryFile": "chapters/17-rosetta-stone-glossary-and-roadmap.md",
+      "glossaryHeading": "## 3. Junior-High-Friendly Glossary (45 Essential Terms)",
+      "prerequisites": ["mathematics"],
+      "chapterOrder": [
+        "README.md",
+        "chapters/00-start-here-and-map.md",
+        "chapters/01-math-toolkit.md",
+        "chapters/02-newtonian-mechanics.md",
+        "chapters/03-analytical-mechanics.md",
+        "chapters/04-waves-fluids-and-continuum.md",
+        "chapters/05-electromagnetism.md",
+        "chapters/06-special-relativity.md",
+        "chapters/07-general-relativity.md",
+        "chapters/08-thermodynamics-and-stat-mech.md",
+        "chapters/09-quantum-foundations.md",
+        "chapters/10-quantum-machinery.md",
+        "chapters/11-entanglement-and-interpretations.md",
+        "chapters/12-quantum-field-theory.md",
+        "chapters/13-standard-model.md",
+        "chapters/14-condensed-matter-and-emergence.md",
+        "chapters/15-cosmology.md",
+        "chapters/16-quantum-gravity-and-frontiers.md",
+        "chapters/17-rosetta-stone-glossary-and-roadmap.md"
+      ]
+    },
+    {
+      "slug": "systems-dynamics",
+      "pillar": "pillar-2-physical-complex-systems",
+      "title": "Systems Dynamics for Beginners",
+      "shortTitle": "Systems Dynamics",
+      "tagline": "Bathtub stocks & flows, reinforcing/balancing feedback loops, delays, oscillations, system archetypes, Euler integration, and Meadows' 12 leverage points.",
+      "contentDir": "content/pillar-2-physical-complex-systems/systems-dynamics",
+      "labDir": "labs/systems-dynamics",
+      "labTitle": "Systems Dynamics Simulation Playground",
+      "labDescription": "Interactive bathtub stock-flow lab, predator-prey ecosystems, viral SIR epidemics, feedback loop delays, Euler step stability, and quiz.",
+      "labType": "standalone",
+      "glossaryFile": "12-master-cheat-sheet-and-quiz.md",
+      "glossaryHeading": "## 3. Visual Glossary: 36 Key Terms in One-Line Plain English",
+      "prerequisites": ["mathematics"],
+      "chapterOrder": [
+        "README.md",
+        "01-what-is-a-system.md",
+        "02-stocks-and-flows.md",
+        "03-feedback-loops.md",
+        "04-time-delays.md",
+        "05-behavior-modes.md",
+        "06-nonlinearity-and-tipping-points.md",
+        "07-system-archetypes.md",
+        "08-famous-real-world-models.md",
+        "09-the-math-behind-the-curtain.md",
+        "10-how-to-build-and-test-models.md",
+        "11-leverage-points.md",
+        "12-master-cheat-sheet-and-quiz.md"
+      ]
+    },
+    {
+      "slug": "neuroscience",
+      "pillar": "pillar-3-mind-brain-truth",
+      "title": "Complete Neuroscience",
+      "shortTitle": "Neuroscience",
+      "tagline": "From ion channels, action potentials, and brain anatomy to sensory/motor pathways, synaptic plasticity, sleep, emotion, and neurotechnology.",
+      "contentDir": "content/pillar-3-mind-brain-truth/neuroscience",
+      "labDir": "labs/neuroscience",
+      "labTitle": "Neuroscience Interactive Atlas & Labs",
+      "labDescription": "Action potential neuron firing simulator, interactive brain region atlas, synaptic circuit & memory plasticity lab, and diagnostic quiz arena.",
+      "labType": "embedded-tab",
+      "glossaryFile": "glossary.md",
+      "glossaryHeading": "# A–Z Plain-English Neuroscience Glossary",
+      "quizFile": "quizzes.json",
+      "prerequisites": [],
+      "chapterOrder": [
+        "README.md",
+        "chapters/01-cells-and-blueprint.md",
+        "chapters/02-electricity-and-chemistry.md",
+        "chapters/03-brain-anatomy.md",
+        "chapters/04-sensory-systems.md",
+        "chapters/05-motor-systems.md",
+        "chapters/06-learning-memory-plasticity.md",
+        "chapters/07-cognition-emotion-sleep-teen-brain.md",
+        "chapters/08-disorders-tools-future.md",
+        "cheatsheet.md",
+        "glossary.md"
+      ]
+    },
+    {
+      "slug": "psychology",
+      "pillar": "pillar-3-mind-brain-truth",
+      "title": "Complete Psychology",
+      "shortTitle": "Psychology",
+      "tagline": "Research methods, conditioning, memory architecture, cognition, motivation, personality, social influence, clinical psychology, and debunked myths.",
+      "contentDir": "content/pillar-3-mind-brain-truth/psychology",
+      "labDir": "labs/psychology",
+      "labTitle": "Psychology Interactive Study Labs & Practice",
+      "labDescription": "Classical/operant conditioning simulators, Stroop & cognitive bias experiments, memory forgetting curve lab, and active-recall practice.",
+      "labType": "embedded-tab",
+      "glossaryFile": "13_GLOSSARY_AND_KEY_THINKERS.md",
+      "glossaryHeading": "## Part 1: The Complete A–Z Master Glossary (120+ Core Terms)",
+      "prerequisites": ["neuroscience"],
+      "chapterOrder": [
+        "00_START_HERE_ROADMAP.md",
+        "chapters/01_foundations_and_methods.md",
+        "chapters/02_brain_and_biology.md",
+        "chapters/03_sensation_perception_consciousness.md",
+        "chapters/04_learning_and_conditioning.md",
+        "chapters/05_memory.md",
+        "chapters/06_thinking_language_intelligence.md",
+        "chapters/07_motivation_emotion_stress.md",
+        "chapters/08_developmental_psychology.md",
+        "chapters/09_personality.md",
+        "chapters/10_social_psychology.md",
+        "chapters/11_clinical_and_therapy.md",
+        "chapters/12_applied_positive_and_frontiers.md",
+        "13_GLOSSARY_AND_KEY_THINKERS.md"
+      ]
+    },
+    {
+      "slug": "cognitive-epistemology",
+      "pillar": "pillar-3-mind-brain-truth",
+      "title": "Cognitive Sciences & Applied Epistemology",
+      "shortTitle": "Mind & Truth",
+      "tagline": "Attention, heuristics and biases, Bayesian reasoning, scientific causality, digital media literacy, and practical epistemic hygiene.",
+      "contentDir": "content/pillar-3-mind-brain-truth/cognitive-epistemology",
+      "labDir": "labs/cognitive-epistemology",
+      "labTitle": "Mind & Truth Interactive Labs",
+      "labDescription": "Cognitive bias detectors, Bayesian belief-updating workbench, argument mapping, and epistemic calibration exercises.",
+      "labType": "embedded-tab",
+      "glossaryFile": "glossary.md",
+      "glossaryHeading": "# Master Glossary (A–Z)",
+      "prerequisites": ["neuroscience", "psychology"],
+      "chapterOrder": [
+        "README.md",
+        "study_plan.md",
+        "chapters/00_start_here.md",
+        "chapters/01_brain_hardware_and_senses.md",
+        "chapters/02_attention_and_memory.md",
+        "chapters/03_concepts_language_and_reasoning.md",
+        "chapters/04_judgment_decisions_and_biases.md",
+        "chapters/05_consciousness_development_and_ai_minds.md",
+        "chapters/06_epistemology_foundations.md",
+        "chapters/07_probability_and_bayesian_thinking.md",
+        "chapters/08_scientific_method_causality_and_arguments.md",
+        "chapters/09_social_and_digital_epistemology.md",
+        "chapters/10_applied_epistemology_toolkit_and_synthesis.md",
+        "glossary.md"
+      ]
+    },
+    {
+      "slug": "philosophy",
+      "pillar": "pillar-3-mind-brain-truth",
+      "title": "Complete Philosophy",
+      "shortTitle": "Philosophy",
+      "tagline": "Formal logic, metaphysics, epistemology, ethics, political philosophy, Eastern & global traditions, and famous thought experiments.",
+      "contentDir": "content/pillar-3-mind-brain-truth/philosophy",
+      "labDir": "labs/philosophy",
+      "labTitle": "Philosophy Explorer & Thought Experiment Lab",
+      "labDescription": "Interactive thought experiment simulator (Trolley, Ship of Theseus, Experience Machine), global timeline, philosopher map, flashcards & quiz.",
+      "labType": "standalone",
+      "glossaryFile": "12-glossary-atlas-and-quizzes.md",
+      "glossaryHeading": "## Part 1: Master A–Z Philosophy Glossary",
+      "prerequisites": [],
+      "chapterOrder": [
+        "00-START-HERE-roadmap.md",
+        "01-logic-and-toolkit.md",
+        "02-metaphysics.md",
+        "03-epistemology.md",
+        "04-ethics.md",
+        "05-political-social-and-aesthetics.md",
+        "06-mind-language-science-religion.md",
+        "07-ancient-and-medieval-western.md",
+        "08-modern-and-19th-century.md",
+        "09-20th-century-and-contemporary.md",
+        "10-eastern-and-global-philosophy.md",
+        "11-thought-experiments-and-paradoxes.md",
+        "12-glossary-atlas-and-quizzes.md"
+      ]
+    },
+    {
+      "slug": "world-history",
+      "pillar": "pillar-4-society-history-expression",
+      "title": "World History in Social Sciences",
+      "shortTitle": "World History",
+      "tagline": "Big-picture human narrative from prehistory and classical empires to global exchange, industrial revolutions, the 20th century, and today.",
+      "contentDir": "content/pillar-4-society-history-expression/world-history",
+      "labDir": "labs/world-history",
+      "labTitle": "World History Interactive Timeline & Quiz",
+      "labDescription": "Cross-civilization interactive anchor-date timeline explorer and active-recall world history mastery quiz.",
+      "labType": "embedded-tab",
+      "glossaryFile": "09_MASTER_GLOSSARY_AND_TIMELINE.md",
+      "glossaryHeading": "## Part 2: A–Z History & Social Sciences Glossary",
+      "prerequisites": [],
+      "chapterOrder": [
+        "00_START_HERE_ROADMAP.md",
+        "01_how_history_works.md",
+        "02_prehistory_and_first_civilizations.md",
+        "03_classical_age_empires_and_ideas.md",
+        "04_postclassical_world_networks.md",
+        "05_early_modern_global_collision.md",
+        "06_revolutions_industry_and_empire.md",
+        "07_twentieth_century_wars_and_freedom.md",
+        "08_contemporary_world_and_big_patterns.md",
+        "09_MASTER_GLOSSARY_AND_TIMELINE.md"
+      ]
+    },
+    {
+      "slug": "institutional-history",
+      "pillar": "pillar-4-society-history-expression",
+      "title": "History & Institutional Dynamics",
+      "shortTitle": "Institutional Dynamics",
+      "tagline": "Why civilizations rise, stall, or collapse through the 6 Institutional Gears: incentives, property rights, information flows, coalitions, and norms.",
+      "contentDir": "content/pillar-4-society-history-expression/institutional-history",
+      "labDir": "labs/institutional-history",
+      "labTitle": "Institutional Dynamics Study Hub & Analyzer",
+      "labDescription": "Interactive 6-Gears Institutional Analyzer, cross-era historical map, causal timeline, and diagnostic practice arena.",
+      "labType": "standalone",
+      "glossaryFile": "08_master_glossary_timeline_and_quizzes.md",
+      "glossaryHeading": "## Section 1: The Institutional Dynamics Master Glossary (A–Z)",
+      "prerequisites": ["world-history"],
+      "chapterOrder": [
+        "README.md",
+        "MASTER_OVERVIEW_GUIDE.md",
+        "01_foundations_and_toolkit.md",
+        "02_ancient_states_and_early_institutions.md",
+        "03_classical_empires_and_governance.md",
+        "04_medieval_networks_and_feudalism.md",
+        "05_early_modern_states_and_revolutions.md",
+        "06_modern_era_and_global_order.md",
+        "07_contemporary_dynamics_and_grand_synthesis.md",
+        "08_master_glossary_timeline_and_quizzes.md"
+      ]
+    },
+    {
+      "slug": "rhetoric-writing-negotiation",
+      "pillar": "pillar-4-society-history-expression",
+      "title": "Mastering Rhetoric, Writing & Negotiation",
+      "shortTitle": "Rhetoric & Negotiation",
+      "tagline": "Classical rhetoric and fallacy defense, crystal-clear writing craft, and principled win-win negotiation united into one communication OS.",
+      "contentDir": "content/pillar-4-society-history-expression/rhetoric-writing-negotiation",
+      "labDir": "labs/rhetoric-writing-negotiation",
+      "labTitle": "Rhetoric, Writing & Negotiation Practice Lab",
+      "labDescription": "Argument & BATNA/ZOPA builders, rhetorical device sandboxes, branching negotiation dialogue scenarios, and flashcards.",
+      "labType": "standalone",
+      "glossaryFile": "synthesis/02-cheat-sheets-and-glossary.md",
+      "glossaryHeading": "## Part 2: Complete A-to-Z Plain-English Glossary",
+      "prerequisites": ["psychology"],
+      "chapterOrder": [
+        "00-START-HERE.md",
+        "rhetoric/01-foundations-of-rhetoric.md",
+        "rhetoric/02-the-five-canons.md",
+        "rhetoric/03-argumentation-and-logic.md",
+        "rhetoric/04-rhetorical-devices-and-defense.md",
+        "writing/01-writing-as-clear-thinking.md",
+        "writing/02-sentences-paragraphs-and-flow.md",
+        "writing/03-structure-and-genres.md",
+        "writing/04-style-revision-and-voice.md",
+        "negotiation/01-foundations-of-negotiation.md",
+        "negotiation/02-preparation-and-leverage.md",
+        "negotiation/03-tactics-psychology-and-dialogue.md",
+        "negotiation/04-hard-negotiations-and-ethics.md",
+        "synthesis/01-the-unified-system.md",
+        "synthesis/02-cheat-sheets-and-glossary.md"
+      ]
+    }
+  ],
+  "learningPaths": [
+    {
+      "id": "polymath-sequence",
+      "title": "The Complete Polymath Sequence",
+      "subtitle": "Grand tour across all four pillars — how reality, life, minds, and civilizations fit together",
+      "description": "Start with first-principles logic and systems thinking, connect physics to computation and biology, then apply truth-seeking and strategic communication to human history.",
+      "milestones": [
+        { "course": "mathematics", "chapter": "readme", "note": "Map the mathematical toolkit that powers science and decisions." },
+        { "course": "theoretical-physics", "chapter": "00-start-here-and-map", "note": "See how nature's laws unify from mechanics to quantum fields." },
+        { "course": "systems-dynamics", "chapter": "01-what-is-a-system", "note": "Learn to spot stocks, flows, and feedback loops in everything." },
+        { "course": "computation-info", "chapter": "03_entropy_surprise", "note": "Connect physical uncertainty to bits, surprise, and Shannon entropy." },
+        { "course": "neuroscience", "chapter": "02-electricity-and-chemistry", "note": "Understand how biological neurons compute and learn." },
+        { "course": "cognitive-epistemology", "chapter": "07_probability_and_bayesian_thinking", "note": "Upgrade human intuition with Bayesian belief updating." },
+        { "course": "probability-causality-decisions", "chapter": "ch06-correlation-causation-and-ladder", "note": "Separate correlation from genuine causal intervention." },
+        { "course": "game-theory", "chapter": "01-foundations-and-normal-form", "note": "Model multi-agent incentives and Nash equilibria." },
+        { "course": "institutional-history", "chapter": "01_foundations_and_toolkit", "note": "See how institutions encode incentives across centuries." },
+        { "course": "rhetoric-writing-negotiation", "chapter": "01-the-unified-system", "note": "Turn clear thinking into persuasive writing and wise agreements." }
+      ]
+    },
+    {
+      "id": "first-principles-stem",
+      "title": "First Principles STEM",
+      "subtitle": "Mathematics, Physics, Computation & Systems Dynamics",
+      "description": "Build an ironclad analytical engine: calculus and linear algebra feed directly into analytical mechanics, thermodynamics, information theory, and dynamic simulation.",
+      "milestones": [
+        { "course": "mathematics", "chapter": "vol04-logic-sets-and-discrete", "note": "Master proofs, sets, logic, and discrete structures." },
+        { "course": "mathematics", "chapter": "vol05-calculus", "note": "Understand rates of change and accumulation." },
+        { "course": "mathematics", "chapter": "vol06-linear-algebra", "note": "Learn vectors, matrices, and transformations." },
+        { "course": "theoretical-physics", "chapter": "03-analytical-mechanics", "note": "Discover Lagrangians and the Principle of Least Action." },
+        { "course": "theoretical-physics", "chapter": "08-thermodynamics-and-stat-mech", "note": "Connect microscopic randomness to entropy and temperature." },
+        { "course": "computation-info", "chapter": "08_turing_machines_church", "note": "Explore universal computation and the limits of algorithms." },
+        { "course": "computation-info", "chapter": "11_p_np_completeness", "note": "Understand tractability and computational hardness." },
+        { "course": "systems-dynamics", "chapter": "09-the-math-behind-the-curtain", "note": "Bridge calculus differential equations to numerical simulation." }
+      ]
+    },
+    {
+      "id": "mind-brain-rationality",
+      "title": "Mind, Brain & Rationality",
+      "subtitle": "Neuroscience, Psychology, Epistemology, Probability & Philosophy",
+      "description": "Trace intelligence from biological synapses to human cognitive biases, then build mathematical and philosophical defenses against fooling yourself.",
+      "milestones": [
+        { "course": "neuroscience", "chapter": "01-cells-and-blueprint", "note": "Meet neurons, glia, and neural architecture." },
+        { "course": "neuroscience", "chapter": "06-learning-memory-plasticity", "note": "See how synapses rewire through LTP and sleep." },
+        { "course": "psychology", "chapter": "05_memory", "note": "Connect biological plasticity to encoding, retrieval, and spaced practice." },
+        { "course": "psychology", "chapter": "06_thinking_language_intelligence", "note": "Spot heuristics and System 1 vs. System 2 traps." },
+        { "course": "cognitive-epistemology", "chapter": "04_judgment_decisions_and_biases", "note": "Audit real-world cognitive biases in action." },
+        { "course": "philosophy", "chapter": "03-epistemology", "note": "Question what counts as justified belief and truth." },
+        { "course": "probability-causality-decisions", "chapter": "ch02-conditional-and-bayes", "note": "Quantify belief revision with Bayes' theorem." },
+        { "course": "probability-causality-decisions", "chapter": "ch15-the-unified-thinking-engine", "note": "Fuse probability, causality, and utility into clear decisions." }
+      ]
+    },
+    {
+      "id": "civilizations-and-power",
+      "title": "How Civilizations & Power Work",
+      "subtitle": "World History, Institutional Dynamics, Systems & Game Theory",
+      "description": "Look beneath historical dates to uncover the feedback loops, cooperation games, and institutional rules that explain why societies flourish or collapse.",
+      "milestones": [
+        { "course": "world-history", "chapter": "01_how_history_works", "note": "Learn historical causation, primary sources, and scale shifts." },
+        { "course": "institutional-history", "chapter": "02_ancient_states_and_early_institutions", "note": "Trace taxation, writing, and early state capacity." },
+        { "course": "world-history", "chapter": "05_early_modern_global_collision", "note": "Follow global trade networks, empires, and institutions colliding." },
+        { "course": "institutional-history", "chapter": "05_early_modern_states_and_revolutions", "note": "See how checks on power and property rights sparked growth." },
+        { "course": "systems-dynamics", "chapter": "07-system-archetypes", "note": "Recognize Tragedy of the Commons and Escalation in history." },
+        { "course": "game-theory", "chapter": "04-repeated-games-and-evolution", "note": "Discover why trust and cooperation survive repeated interaction." },
+        { "course": "game-theory", "chapter": "06-mechanism-design-auctions-voting", "note": "Design voting rules and institutions that align incentives." },
+        { "course": "institutional-history", "chapter": "07_contemporary_dynamics_and_grand_synthesis", "note": "Apply institutional lenses to modern global dynamics." }
+      ]
+    },
+    {
+      "id": "strategic-truth-persuasion",
+      "title": "Strategic Thinking, Truth & Persuasion",
+      "subtitle": "Logic, Cognitive Traps, Game Theory, Decisions & Rhetoric",
+      "description": "Combine logical rigor, epistemic honesty, strategic foresight, and ethical persuasion to communicate clearly and negotiate tough real-world situations.",
+      "milestones": [
+        { "course": "philosophy", "chapter": "01-logic-and-toolkit", "note": "Build deductive validity and fallacy detection skills." },
+        { "course": "cognitive-epistemology", "chapter": "09_social_and_digital_epistemology", "note": "Evaluate testimony, consensus, and information ecosystems." },
+        { "course": "probability-causality-decisions", "chapter": "ch12-value-of-information-and-sequential", "note": "Know when gathering more evidence is worth the cost." },
+        { "course": "game-theory", "chapter": "05-secrets-signals-and-bayes", "note": "Distinguish cheap talk from costly credible signals." },
+        { "course": "rhetoric-writing-negotiation", "chapter": "03-argumentation-and-logic", "note": "Apply Toulmin structure and ethos/pathos/logos ethically." },
+        { "course": "rhetoric-writing-negotiation", "chapter": "01-writing-as-clear-thinking", "note": "Sharpen thought through disciplined prose." },
+        { "course": "rhetoric-writing-negotiation", "chapter": "02-preparation-and-leverage", "note": "Prepare BATNA, reservation points, and creative value." },
+        { "course": "rhetoric-writing-negotiation", "chapter": "04-hard-negotiations-and-ethics", "note": "Handle pressure tactics cleanly without sacrificing integrity." }
+      ]
+    }
+  ],
+  "conceptBridges": [
+    {
+      "id": "entropy-information",
+      "title": "Entropy, Surprise & Information",
+      "summary": "From thermodynamic disorder and statistical microstates in physics to Shannon bits, surprise, and Kolmogorov compression in computation.",
+      "keywords": ["entropy", "shannon", "boltzmann", "information theory", "compression", "kolmogorov", "thermodynamics", "microstate"],
+      "courses": ["theoretical-physics", "computation-info", "probability-causality-decisions", "mathematics"]
+    },
+    {
+      "id": "bayes-belief-updating",
+      "title": "Bayes' Theorem & Belief Updating",
+      "summary": "Updating degrees of belief proportionally to evidence — uniting probability math, causal decisions, game-theoretic signaling, and human epistemology.",
+      "keywords": ["bayes", "bayesian", "posterior", "prior", "likelihood", "conditional probability", "base rate"],
+      "courses": ["mathematics", "probability-causality-decisions", "cognitive-epistemology", "game-theory", "philosophy"]
+    },
+    {
+      "id": "feedback-homeostasis",
+      "title": "Feedback Loops & Homeostasis",
+      "summary": "Reinforcing amplification and balancing regulation governing thermostats, neural circuits, emotions, biological stress, and societal dynamics.",
+      "keywords": ["feedback loop", "reinforcing", "balancing", "homeostasis", "negative feedback", "equilibrium", "oscillation", "delay"],
+      "courses": ["systems-dynamics", "neuroscience", "psychology", "institutional-history", "theoretical-physics"]
+    },
+    {
+      "id": "nash-incentives",
+      "title": "Nash Equilibrium & Institutional Incentives",
+      "summary": "Stable strategic outcomes where no player wants to deviate unilaterally — explaining market failures, social dilemmas, and historical institutions.",
+      "keywords": ["nash equilibrium", "incentive", "prisoner", "dominant strategy", "collective action", "free rider", "tragedy of the commons"],
+      "courses": ["game-theory", "institutional-history", "systems-dynamics", "probability-causality-decisions", "rhetoric-writing-negotiation"]
+    },
+    {
+      "id": "causality-counterfactuals",
+      "title": "Causality, Confounders & Counterfactuals",
+      "summary": "Distinguishing passive observation from active intervention using DAGs, randomized experiments, and causal models across science and history.",
+      "keywords": ["causality", "causal", "confound", "counterfactual", "correlation", "intervention", "do-calculus", "d-separation"],
+      "courses": ["probability-causality-decisions", "cognitive-epistemology", "psychology", "world-history", "philosophy"]
+    },
+    {
+      "id": "bounded-rationality-biases",
+      "title": "Bounded Rationality & Cognitive Biases",
+      "summary": "How brain shortcuts, loss aversion, anchoring, and framing diverge from ideal expected-utility agents — and how negotiators and institutions account for them.",
+      "keywords": ["cognitive bias", "heuristic", "loss aversion", "anchoring", "framing", "bounded rationality", "prospect theory", "kahneman"],
+      "courses": ["psychology", "cognitive-epistemology", "probability-causality-decisions", "game-theory", "systems-dynamics", "rhetoric-writing-negotiation"]
+    },
+    {
+      "id": "limits-formal-systems",
+      "title": "Limits of Formal Systems & Computation",
+      "summary": "Gödel incompleteness, Turing's Halting Problem, NP-completeness, and Arrow's impossibility — structural boundaries on what logic, algorithms, and votes can achieve.",
+      "keywords": ["halting", "turing", "undecidable", "incompleteness", "gödel", "np-complete", "arrow's impossibility", "computability"],
+      "courses": ["computation-info", "mathematics", "philosophy", "game-theory"]
+    },
+    {
+      "id": "emergence-complexity",
+      "title": "Emergence & Complex Systems",
+      "summary": "Macro-level patterns — from phase transitions and consciousness to cities and economies — arising from simple interacting parts.",
+      "keywords": ["emergence", "emergent", "complex system", "phase transition", "nonlinearity", "tipping point", "self-organization"],
+      "courses": ["theoretical-physics", "systems-dynamics", "neuroscience", "institutional-history", "philosophy"]
+    },
+    {
+      "id": "memory-plasticity-learning",
+      "title": "Memory, Plasticity & Active Recall",
+      "summary": "How synaptic long-term potentiation, working memory limits, spaced repetition, and retrieval practice physically reshape human learning.",
+      "keywords": ["memory", "plasticity", "synapse", "hippocampus", "long-term potentiation", "working memory", "conditioning", "spaced repetition"],
+      "courses": ["neuroscience", "psychology", "cognitive-epistemology"]
+    },
+    {
+      "id": "optimization-least-action",
+      "title": "Optimization, Gradients & Least Action",
+      "summary": "Finding extrema with calculus and Lagrange multipliers — uniting physics trajectories, linear algebra projections, and expected utility maximization.",
+      "keywords": ["optimization", "lagrangian", "least action", "derivative", "gradient", "maximize", "minimize", "expected utility"],
+      "courses": ["mathematics", "theoretical-physics", "probability-causality-decisions", "game-theory"]
+    },
+    {
+      "id": "logic-argumentation",
+      "title": "Logic, Argumentation & Fallacies",
+      "summary": "Deductive validity, inductive strength, and rhetorical argument design alongside recognizing informal fallacies and bad-faith manipulation.",
+      "keywords": ["deductive", "inductive", "abduction", "fallacy", "syllogism", "validity", "soundness", "toulmin", "modus ponens"],
+      "courses": ["philosophy", "rhetoric-writing-negotiation", "cognitive-epistemology", "mathematics"]
+    },
+    {
+      "id": "signaling-asymmetric-info",
+      "title": "Signaling, Asymmetric Information & Trust",
+      "summary": "Costly signals, adverse selection, moral hazard, and credibility cues across economics, biology, digital media, and everyday negotiation.",
+      "keywords": ["signaling", "adverse selection", "moral hazard", "asymmetric information", "cheap talk", "credibility", "batna"],
+      "courses": ["game-theory", "rhetoric-writing-negotiation", "institutional-history", "cognitive-epistemology"]
+    },
+    {
+      "id": "probability-randomness",
+      "title": "Probability, Distributions & Randomness",
+      "summary": "From counting and normal/power-law distributions to quantum amplitudes, statistical mechanics ensembles, and algorithmic randomness.",
+      "keywords": ["probability", "distribution", "variance", "markov", "random variable", "expected value", "law of large numbers", "central limit"],
+      "courses": ["mathematics", "probability-causality-decisions", "theoretical-physics", "computation-info"]
+    },
+    {
+      "id": "sequential-trees-induction",
+      "title": "Sequential Trees & Backward Induction",
+      "summary": "Thinking ahead and reasoning backward across decision trees, dynamic games, dynamic programming, and negotiation concessions.",
+      "keywords": ["backward induction", "game tree", "decision tree", "subgame", "sequential", "value of information", "credible threat"],
+      "courses": ["game-theory", "probability-causality-decisions", "rhetoric-writing-negotiation", "computation-info"]
+    },
+    {
+      "id": "ethics-social-contracts",
+      "title": "Ethics, Justice & Social Contracts",
+      "summary": "Utilitarianism, deontology, virtue ethics, and Rawlsian fairness applied to governance, cooperative coalitions, and ethical negotiation.",
+      "keywords": ["utilitarian", "deontology", "virtue ethics", "social contract", "justice", "fairness", "rights", "normative"],
+      "courses": ["philosophy", "institutional-history", "world-history", "rhetoric-writing-negotiation", "game-theory"]
+    },
+    {
+      "id": "consciousness-mind-brain",
+      "title": "Consciousness, Perception & Neural Coding",
+      "summary": "The hard problem of consciousness, predictive brain processing, sensory illusions, and debates over biological vs. artificial minds.",
+      "keywords": ["consciousness", "qualia", "perception", "predictive processing", "functionalism", "dualism", "attention", "illusion"],
+      "courses": ["neuroscience", "psychology", "cognitive-epistemology", "philosophy"]
+    },
+    {
+      "id": "networks-diffusion-history",
+      "title": "Networks, Trade & Cultural Diffusion",
+      "summary": "How physical geography, Silk Roads, information networks, and institutional rules spread technology, ideas, and epidemics across civilizations.",
+      "keywords": ["network", "silk road", "diffusion", "trade", "empire", "institution", "urbanization", "globalization"],
+      "courses": ["world-history", "institutional-history", "systems-dynamics", "computation-info"]
+    },
+    {
+      "id": "scientific-method-falsification",
+      "title": "Scientific Method, Falsification & Models",
+      "summary": "Popperian falsifiability, hypothesis testing, controlled experiments, and building simplified models without mistaking the map for the territory.",
+      "keywords": ["falsifi", "hypothesis", "experiment", "control group", "scientific method", "replication", "p-value", "model"],
+      "courses": ["cognitive-epistemology", "philosophy", "psychology", "systems-dynamics", "probability-causality-decisions"]
+    },
+    {
+      "id": "mechanism-design-governance",
+      "title": "Mechanism Design, Voting & Governance",
+      "summary": "Reverse-engineering rules of auctions, parliaments, checks and balances, and constitutional design so self-interest produces public good.",
+      "keywords": ["mechanism design", "vickrey", "voting", "constitution", "property rights", "rule of law", "accountability", "checks and balances"],
+      "courses": ["game-theory", "institutional-history", "world-history", "philosophy"]
+    },
+    {
+      "id": "language-meaning-persuasion",
+      "title": "Language, Semantics & Persuasion",
+      "summary": "How syntax, framing, metaphor, and ethos/pathos/logos shape both human reasoning and persuasive writing.",
+      "keywords": ["rhetoric", "ethos", "pathos", "logos", "metaphor", "syntax", "semantics", "pragmatics", "persuasion"],
+      "courses": ["rhetoric-writing-negotiation", "philosophy", "psychology", "cognitive-epistemology"]
+    },
+    {
+      "id": "action-potential-computation",
+      "title": "Action Potentials, Logic Gates & Neural Computation",
+      "summary": "Comparing all-or-none biological neural spikes and synapses with digital Boolean logic gates, Turing computation, and AI networks.",
+      "keywords": ["action potential", "neuron", "logic gate", "boolean", "axon", "neurotransmitter", "neural network", "threshold"],
+      "courses": ["neuroscience", "computation-info", "cognitive-epistemology"]
+    },
+    {
+      "id": "leverage-points-change",
+      "title": "System Leverage Points & Historical Transitions",
+      "summary": "Why small parameter tweaks barely move stubborn systems while changing rules, goals, and paradigms transforms entire institutions.",
+      "keywords": ["leverage point", "paradigm", "structural", "revolution", "reform", "path dependence", "tipping point"],
+      "courses": ["systems-dynamics", "institutional-history", "world-history", "rhetoric-writing-negotiation"]
+    }
+  ]
+}

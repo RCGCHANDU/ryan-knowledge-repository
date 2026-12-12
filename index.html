@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font="md" data-focus="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Ryan's Atlas" />
+  <title>Ryan's Knowledge Repository — Unified 4-Pillar Polymath Atlas</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="site/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="site/icons/icon-192.png" />
+  <link rel="stylesheet" href="site/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="site/styles.css" />
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button type="button" class="mobile-menu-btn" id="btn-mobile-menu" aria-label="Toggle menu" title="Toggle navigation">☰</button>
+      <a href="#/" class="brand-link" id="brand-home">
+        <span class="brand-crest" aria-hidden="true">◈</span>
+        <span class="brand-copy">
+          <span class="brand-title">Ryan's Knowledge Repository</span>
+          <span class="brand-sub">4 Pillars · 13 Courses · 174 Chapters</span>
+        </span>
+      </a>
+    </div>
+
+    <nav class="main-nav" id="main-nav" aria-label="Primary Views">
+      <a href="#/" class="nav-pill" data-route="home">Atlas</a>
+      <a href="#/labs" class="nav-pill" data-route="labs">Labs</a>
+      <a href="#/glossary" class="nav-pill" data-route="glossary">Glossary</a>
+      <a href="#/graph" class="nav-pill" data-route="graph">Graph</a>
+      <a href="#/paths" class="nav-pill" data-route="paths">Paths</a>
+      <a href="#/flashcards" class="nav-pill" data-route="flashcards">Flashcards</a>
+      <a href="#/dashboard" class="nav-pill" data-route="dashboard">Dashboard</a>
+    </nav>
+
+    <div class="topbar-right">
+      <button type="button" class="search-trigger" id="btn-search-open" title="Search all 174 chapters, glossary, and labs (Ctrl+K)">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <span class="search-label">Search</span>
+        <kbd class="search-kbd">Ctrl K</kbd>
+      </button>
+
+      <div class="comfort-group" role="group" aria-label="Color theme">
+        <button type="button" class="comfort-btn" data-set-theme="light" title="Daylight Paper">☀</button>
+        <button type="button" class="comfort-btn" data-set-theme="sepia" title="Warm Sepia">◐</button>
+        <button type="button" class="comfort-btn" data-set-theme="dark" title="Midnight Study">☾</button>
+      </div>
+
+      <div class="comfort-group hide-sm" role="group" aria-label="Text size">
+        <button type="button" class="comfort-btn" data-set-font="sm" title="Small text">A-</button>
+        <button type="button" class="comfort-btn" data-set-font="md" title="Default text">A</button>
+        <button type="button" class="comfort-btn" data-set-font="lg" title="Large text">A+</button>
+      </div>
+
+      <button type="button" class="comfort-btn hide-sm" id="btn-focus-toggle" title="Toggle Focus Mode (hide sidebars while reading)" aria-pressed="false">Focus</button>
+    </div>
+  </header>
+
+  <main id="app-stage" class="app-stage" tabindex="-1"></main>
+
+  <!-- Instant Search Modal (Ctrl+K) -->
+  <div id="search-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="text" id="search-modal-input" placeholder="Search 174 chapters, headings, glossary terms, and 13 labs..." autocomplete="off" />
+        <button type="button" class="btn-ghost-sm" id="btn-search-close" aria-label="Close search">Esc</button>
+      </div>
+      <div class="search-filter-row" id="search-pillar-filters"></div>
+      <div class="search-results" id="search-modal-results"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Local offline vendor libraries (classic scripts for 100% file:// compatibility) -->
+  <script src="site/vendor/katex/katex.min.js"></script>
+  <script src="site/vendor/katex/contrib/auto-render.min.js"></script>
+  <script src="site/vendor/mermaid/mermaid.min.js"></script>
+
+  <!-- Precompiled data bundles -->
+  <script src="site/data/catalog.js"></script>
+  <script src="site/data/glossary.js"></script>
+  <script src="site/data/graph.js"></script>
+  <script src="site/data/search_index.js"></script>
+  <script src="site/data/flashcards.js"></script>
+
+  <!-- Unified SPA runtime -->
+  <script src="site/sync.js"></script>
+  <script src="site/app.js"></script>
+</body>
+</html>

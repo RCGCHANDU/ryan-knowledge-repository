@@ -1,0 +1,966 @@
+{
+  "chapters": [
+    {
+      "part": 1,
+      "title": "The Big Picture & The Brain's Tiny Builders",
+      "questions": [
+        {
+          "id": "p1q1",
+          "question": "In what order does an electrical signal normally flow through a typical multipolar neuron?",
+          "options": [
+            "Axon terminals -> Axon -> Soma -> Dendrites",
+            "Dendrites -> Soma -> Axon hillock -> Axon -> Axon terminals",
+            "Myelin sheath -> Nucleus -> Dendrites -> Axon hillock",
+            "Soma -> Dendrites -> Nodes of Ranvier -> Nucleus"
+          ],
+          "answerIndex": 1,
+          "explanation": "Dendrites receive incoming messages and pass them to the cell body (soma); if summed inputs cross threshold at the axon hillock, an electrical spike travels down the axon to the axon terminals."
+        },
+        {
+          "id": "p1q2",
+          "question": "Which glial cell wraps fatty myelin sheaths around multiple axons at once inside the brain and spinal cord (CNS)?",
+          "options": [
+            "Astrocyte",
+            "Schwann cell",
+            "Oligodendrocyte",
+            "Ependymal cell"
+          ],
+          "answerIndex": 2,
+          "explanation": "Oligodendrocytes wrap myelin around multiple axons inside the central nervous system (CNS). Schwann cells do a similar insulating job, but only in the peripheral nervous system (PNS)."
+        },
+        {
+          "id": "p1q3",
+          "question": "What strong biological evidence busts the popular myth that humans 'only use 10% of their brain'?",
+          "options": [
+            "The brain is ~2% of body weight yet consumes ~20% of resting energy, and brain scans show nearly all regions active across a normal day.",
+            "Humans only have 10% as many neurons as other mammals, so every cell must stay permanently active.",
+            "Brain tissue stops consuming glucose whenever you focus on a single task.",
+            "Nine out of ten brain regions are filled solely with cerebrospinal fluid."
+          ],
+          "answerIndex": 0,
+          "explanation": "Evolution would never pay a massive 20% daily energy bill to keep 90% of an organ sitting idle. Modern neuroimaging confirms virtually every part of the brain has a real job over the course of a day."
+        },
+        {
+          "id": "p1q4",
+          "question": "Which glial cells act as the brain's built-in immune patrol—clearing cellular debris after injury and helping prune unused synapses?",
+          "options": [
+            "Ependymal cells",
+            "Oligodendrocytes",
+            "Schwann cells",
+            "Microglia"
+          ],
+          "answerIndex": 3,
+          "explanation": "Microglia are the central nervous system's immune guardians. They constantly patrol brain neighborhoods, engulf invading germs or dead debris, and sculpt developing circuits by trimming weak synapses."
+        },
+        {
+          "id": "p1q5",
+          "question": "You spot a baseball flying toward you and raise your glove to catch it. Which neuron type makes up the vast majority of cells in your brain and spinal cord, connecting sensory reports to motor decisions?",
+          "options": [
+            "Peripheral sensory neurons",
+            "Interneurons",
+            "Skeletal muscle fibers",
+            "Ependymal cells"
+          ],
+          "answerIndex": 1,
+          "explanation": "Interneurons sit entirely inside the CNS and form the massive processing network that connects incoming sensory neurons to outgoing motor neurons—making complex perception and decision-making possible."
+        },
+        {
+          "id": "p1q6",
+          "question": "Older science books claimed glial cells outnumbered neurons 10 to 1. What did modern cell-counting research actually discover about the human brain?",
+          "options": [
+            "Neurons outnumber glial cells 100 to 1.",
+            "Humans have only about 1 million neurons in total.",
+            "The human brain holds ~86 billion neurons and a roughly 1:1 ratio of glial/non-neuronal cells to neurons.",
+            "Glial cells exist only in the spinal cord, not inside the brain."
+          ],
+          "answerIndex": 2,
+          "explanation": "Careful modern counting (like Suzana Herculano-Houzel's isotropic fractionator method) found about 86 billion neurons and roughly 85 billion non-neuronal cells—making neurons and glia nearly 1:1 partners!"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Electricity & Chemistry: How Neurons Talk",
+      "questions": [
+        {
+          "id": "p2q1",
+          "question": "Why does keeping a neuron's resting membrane potential near -70 mV burn so much ATP energy?",
+          "options": [
+            "The sodium-potassium pump continuously pumps 3 Na+ ions OUT and 2 K+ ions IN against their gradients.",
+            "The neuron has to generate new DNA every millisecond while resting.",
+            "Action potentials keep calcium trapped inside the cell body permanently.",
+            "Myelin sheaths dissolve and rebuild every time a neuron rests."
+          ],
+          "answerIndex": 0,
+          "explanation": "Because ions slowly leak across the membrane, billions of Na+/K+ ATPase pumps burn ATP nonstop to push 3 Na+ out for every 2 K+ brought in—keeping the salty battery charged at about -70 mV."
+        },
+        {
+          "id": "p2q2",
+          "question": "A neuron resting at -70 mV receives one weak cluster of EPSPs that shifts its axon hillock to -60 mV, and moments later a stronger cluster pushes it to -50 mV. What happens?",
+          "options": [
+            "It fires a half-size action potential at -60 mV and a full-size one at -50 mV.",
+            "It fires two identical action potentials—one at -60 mV and one at -50 mV.",
+            "Nothing happens at either voltage because action potentials start at +40 mV.",
+            "No action potential fires at -60 mV, but crossing the -55 mV threshold at -50 mV triggers a full-size, all-or-none action potential."
+          ],
+          "answerIndex": 3,
+          "explanation": "Action potentials obey the all-or-none rule: any depolarization below the ~-55 mV threshold fades away without spiking, while crossing threshold always launches a full-strength spike."
+        },
+        {
+          "id": "p2q3",
+          "question": "During an action potential, what ion movements drive the rapid rise (depolarization) and rapid fall (repolarization) in voltage?",
+          "options": [
+            "K+ rushes IN to depolarize the cell, and Na+ rushes OUT to repolarize it.",
+            "Voltage-gated Na+ channels open so Na+ rushes IN (depolarization), then Na+ channels inactivate and K+ channels open so K+ rushes OUT (repolarization).",
+            "Cl- rushes OUT to peak at +35 mV, and Ca2+ seals the membrane shut.",
+            "The sodium-potassium pump reverses direction to create both the rise and the fall."
+          ],
+          "answerIndex": 1,
+          "explanation": "Na+ flowing into the negatively charged interior drives voltage upward to ~+30/+40 mV (depolarization). A millisecond later, Na+ gates inactivate and open K+ channels let K+ rush out, dropping voltage back down (repolarization)."
+        },
+        {
+          "id": "p2q4",
+          "question": "Why do action potentials travel smoothly in ONE direction down an axon instead of bouncing backward toward the cell body?",
+          "options": [
+            "Gravity pulls electrical charge downward from the head to the feet.",
+            "Dendrites block electricity using a thick layer of cerebrospinal fluid.",
+            "The patch of membrane that just fired enters a refractory period (with inactivated Na+ channels), stopping immediate backward refiring.",
+            "Neurotransmitters physically plug the axon behind the electrical wave."
+          ],
+          "answerIndex": 2,
+          "explanation": "Right after a patch of axon spikes, its voltage-gated sodium channels briefly lock in an inactivated state (the absolute refractory period), ensuring the electrical wave can only ignite the fresh patch ahead of it."
+        },
+        {
+          "id": "p2q5",
+          "question": "How does wrapping an axon in myelin allow signals to zoom at up to ~100 meters per second?",
+          "options": [
+            "Myelin insulates axon segments so electrical current leaps rapidly from one Node of Ranvier to the next (saltatory conduction).",
+            "Myelin turns electrical spikes into wireless radio waves that skip the axon completely.",
+            "Myelin lowers the resting potential from -70 mV to 0 mV so no threshold is needed.",
+            "Myelin increases the width of the synaptic cleft to push neurotransmitters faster."
+          ],
+          "answerIndex": 0,
+          "explanation": "Instead of regenerating the action potential at every millimeter of membrane, myelin prevents current leakage so the voltage wave leaps between sodium-channel-packed Nodes of Ranvier—called saltatory conduction."
+        },
+        {
+          "id": "p2q6",
+          "question": "When an action potential arrives at a chemical synapse's axon terminal, what directly triggers synaptic vesicles to fuse and release neurotransmitters like Glutamate or GABA?",
+          "options": [
+            "Myelin unwraps around the terminal and squeezes the vesicles out.",
+            "Potassium channels pump neurotransmitters backward into the sending cell.",
+            "Receptors on the receiving cell reach across the cleft and pull vesicles open.",
+            "Voltage-gated calcium (Ca2+) channels open, letting Ca2+ rush into the terminal and trigger vesicle fusion (exocytosis)."
+          ],
+          "answerIndex": 3,
+          "explanation": "The arriving electrical spike opens voltage-gated Ca2+ channels at the axon terminal; incoming calcium ions act as the molecular trigger causing neurotransmitter-filled vesicles to fuse with the membrane and release their cargo."
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Brain Geography: A Tour of Your Nervous System",
+      "questions": [
+        {
+          "id": "p3q1",
+          "question": "Right before your turn to present in front of class, your heart races and your airways open wider. Ten minutes later, you finish, take slow exhales, and your heart rate drops back down. Which two branches took turns leading?",
+          "options": [
+            "Somatic nervous system first, then the spinal cord reflex arc",
+            "Sympathetic nervous system ('fight-or-flight') first, then Parasympathetic nervous system ('rest-and-digest')",
+            "Parasympathetic nervous system first, then the occipital lobe",
+            "Cerebellum first, then the blood-brain barrier"
+          ],
+          "answerIndex": 1,
+          "explanation": "Your autonomic nervous system balances two main pedals: the sympathetic branch revs your body up for action and focus, and the parasympathetic branch eases heart rate back down for rest, digestion, and recovery."
+        },
+        {
+          "id": "p3q2",
+          "question": "Why doesn't your 3-pound brain squash its own fragile underside inside your skull, and why can't most bloodstream germs easily enter brain tissue?",
+          "options": [
+            "The brain is made of solid cartilage, and skull hair filters the blood.",
+            "Oxygen bubbles keep the brain inflated while axons destroy bacteria on contact.",
+            "Cerebrospinal fluid (CSF) makes the brain float buoyantly while cushioning jolts, and the blood-brain barrier (BBB) tightly seals brain capillaries.",
+            "The corpus callosum suspends the brain from the top of the scalp like rubber bands."
+          ],
+          "answerIndex": 2,
+          "explanation": "Floating in CSF reduces the brain's effective weight dramatically and absorbs shocks, while tight junctions in the blood-brain barrier (supported by astrocytes) let nutrients in while blocking most pathogens and toxins."
+        },
+        {
+          "id": "p3q3",
+          "question": "Despite taking up only about 10% of total brain volume at the back base of your skull, which structure packs MORE THAN 50% of all neurons in the human brain?",
+          "options": [
+            "The cerebellum",
+            "The amygdala",
+            "The hypothalamus",
+            "The corpus callosum"
+          ],
+          "answerIndex": 0,
+          "explanation": "The densely folded cerebellum ('little brain') contains over half of all the brain's ~86 billion neurons, giving it enormous computing power for split-second timing, balance, and motor prediction."
+        },
+        {
+          "id": "p3q4",
+          "question": "How do the main jobs of the thalamus and the hypothalamus differ inside the deep brain?",
+          "options": [
+            "The thalamus controls breathing, while the hypothalamus decodes color vision.",
+            "The thalamus creates red blood cells, while the hypothalamus moves skeletal muscles.",
+            "Both regions are dedicated strictly to processing smell.",
+            "The thalamus acts as Grand Central relay for incoming senses (except smell), while the hypothalamus is the homeostasis boss managing temperature, hunger, thirst, sleep timing, and hormones."
+          ],
+          "answerIndex": 3,
+          "explanation": "Even though their names sound similar, they have distinct roles: the thalamus routes sensory streams up to the cortex (smell bypasses it), while the tiny hypothalamus beneath it runs body homeostasis and links to the pituitary gland."
+        },
+        {
+          "id": "p3q5",
+          "question": "Why is the outer human cerebral cortex covered in deep ridges (gyri) and valleys (sulci) instead of being smooth?",
+          "options": [
+            "The wrinkles form as scars from bumping your head during childhood.",
+            "Folding packs a huge sheet of gray-matter processing surface area into the limited space inside the skull.",
+            "Grooves are empty air pockets used to cool the cortex when you study.",
+            "Smooth brains cannot form white matter or myelin sheaths."
+          ],
+          "answerIndex": 1,
+          "explanation": "Wrinkling lets a cortical sheet roughly the size of a medium pizza fold neatly inside your cranium—dramatically multiplying the gray matter available for perception, language, and reasoning."
+        },
+        {
+          "id": "p3q6",
+          "question": "A classmate says, 'I love painting and music, so I only use my right brain, while math kids use their left brain.' How would a neuroscientist respond?",
+          "options": [
+            "That's completely true—the left hemisphere shuts off during art class.",
+            "Actually it's backwards: the left hemisphere handles all creativity and the right handles all math.",
+            "Both hemispheres team up constantly across the corpus callosum; while specific functions like speech grammar show lateralization, nobody has a strictly 'left-brained' or 'right-brained' personality.",
+            "The two hemispheres cannot communicate at all unless you are asleep."
+          ],
+          "answerIndex": 2,
+          "explanation": "Real brain lateralization exists (for instance, left-hemisphere dominance for language in most people), but complex tasks like art, music, and math recruit coordinated networks across BOTH hemispheres linked by the corpus callosum."
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Sensing the World: How Your Brain Builds Reality",
+      "questions": [
+        {
+          "id": "p4q1",
+          "question": "When you step into a cool swimming pool, the water feels freezing at first, but two minutes later it feels normal. What sensory principle explains this?",
+          "options": [
+            "Sensory adaptation—receptors dial down their firing to constant, harmless stimuli so your brain focuses on changes.",
+            "Complete nerve damage from cold water shutting down action potentials.",
+            "Your pool water warmed up by 20 degrees in two minutes.",
+            "Your thalamus permanently deleted temperature perception."
+          ],
+          "answerIndex": 0,
+          "explanation": "Sensory adaptation lets your nervous system tune out steady background signals (like socks on your feet or cool water) so your limited attention stays sharp for sudden, meaningful changes."
+        },
+        {
+          "id": "p4q2",
+          "question": "While stargazing on a dark night, you can spot a faint star slightly off to the side of your gaze, yet it disappears or loses detail when you stare straight at it—and everything looks grayish. Why?",
+          "options": [
+            "The fovea contains only blind-spot nerve fibers and no photoreceptors.",
+            "Cones work only in pitch darkness while rods detect bright neon colors.",
+            "The optic chiasm blocks starlight from reaching the occipital lobe.",
+            "Rods (packed outside the fovea) are ultra-sensitive to dim light without color, whereas color-seeing cones packed in the central fovea need brighter light."
+          ],
+          "answerIndex": 3,
+          "explanation": "Rods excel in low light and sit mostly in your peripheral retina (though they don't see color), while cones crowd the central fovea to deliver crisp, full-color daylight vision."
+        },
+        {
+          "id": "p4q3",
+          "question": "Why does reading a phone screen in the back seat of a curvy car ride make many people feel dizzy or nauseous?",
+          "options": [
+            "Phone screens emit ultrasonic frequencies that vibrate the cochlea.",
+            "Your inner ear's vestibular system senses turning and acceleration while your eyes report a still screen, creating a sensory mismatch.",
+            "Sitting in a car turns off the blood-brain barrier.",
+            "Your basilar membrane flips upside down during car turns."
+          ],
+          "answerIndex": 1,
+          "explanation": "Motion sickness is a classic multisensory conflict: your vestibular semicircular canals and otolith organs detect car movement, while your eyes staring at a steady page claim you aren't moving—which is why looking out at the horizon helps!"
+        },
+        {
+          "id": "p4q4",
+          "question": "According to Gate Control Theory, why does instinctively rubbing your shin after whacking it on a coffee table actually ease the pain?",
+          "options": [
+            "Rubbing destroys pain receptors in the skin immediately.",
+            "Friction melts away myelin on nociceptors.",
+            "Rubbing fires fast touch mechanoreceptors that activate spinal inhibitory interneurons, partially 'closing the gate' on incoming pain signals.",
+            "Rubbing reroutes touch signals straight into the olfactory bulb."
+          ],
+          "answerIndex": 2,
+          "explanation": "Fast-conducting touch fibers enter the spinal cord and excite inhibitory interneurons that dampen signals arriving from slower pain fibers (nociceptors)—giving your nervous system a built-in pain volume dimmer."
+        },
+        {
+          "id": "p4q5",
+          "question": "Why does your favorite meal suddenly taste flat and boring when a head cold plugs up your nose?",
+          "options": [
+            "Most of rich 'flavor' is multisensory—combining the 5 basic tastes detected across the tongue with aromas from smell, which a stuffed nose blocks.",
+            "A cold wipes out the sweet zone at the tip of the tongue.",
+            "Taste buds only work when cold air blows over them.",
+            "The insula shuts down whenever you sneeze."
+          ],
+          "answerIndex": 0,
+          "explanation": "Your tongue detects all 5 basic tastes (sweet, salty, sour, bitter, umami—no rigid tongue map!), while aroma molecules rising from food into your nose create most of the rich flavor experience."
+        },
+        {
+          "id": "p4q6",
+          "question": "Why does a sudden whiff of campfire smoke or cinnamon rolls often trigger an instant, vivid emotional memory more powerfully than seeing a picture?",
+          "options": [
+            "Odor molecules travel directly into your spinal cord.",
+            "Smell uses electrical synapses that skip the cerebral cortex completely.",
+            "Olfactory receptors sit directly inside the occipital lobe.",
+            "Signals from the olfactory bulb bypass the thalamus and plug straight into the amygdala (emotion) and hippocampus (memory)."
+          ],
+          "answerIndex": 3,
+          "explanation": "Smell is the one major sense that skips the thalamic relay on its initial pathway, sending direct, privileged lines straight into the brain's emotion and memory hubs."
+        }
+      ]
+    },
+    {
+      "part": 5,
+      "title": "Moving Through the World: From Thought to Action",
+      "questions": [
+        {
+          "id": "p5q1",
+          "question": "When Ryan writes a sentence with his right hand, which hemisphere's primary motor cortex (M1) is sending the main commands—and why?",
+          "options": [
+            "The right primary motor cortex, because motor wires always stay on the same side.",
+            "The left primary motor cortex, because most descending corticospinal tract fibers cross to the opposite side in the lower brainstem.",
+            "The occipital lobe, because writing requires vision.",
+            "Neither hemisphere—hand writing is run entirely by the medulla."
+          ],
+          "answerIndex": 1,
+          "explanation": "Upper motor neurons from Primary Motor Cortex (M1) descend through the corticospinal tract and mostly cross over (decussate) at the brainstem pyramids, giving contralateral control: left brain drives the right hand."
+        },
+        {
+          "id": "p5q2",
+          "question": "If you accidentally touch a scorching-hot baking tray, your hand snaps back milliseconds BEFORE your conscious brain even registers 'Ouch!' How does that happen?",
+          "options": [
+            "Pain signals travel faster than the speed of light directly to the prefrontal cortex.",
+            "Muscle fibers have built-in heat sensors that pull back with zero nerve signals.",
+            "A local spinal withdrawal reflex arc routes sensory alarm signals straight through spinal interneurons to lower motor neurons without waiting for the brain.",
+            "The cerebellum freezes your hand until the tray cools down."
+          ],
+          "answerIndex": 2,
+          "explanation": "A spinal reflex arc shortcuts the long round-trip to the cortex: sensory neurons alert spinal interneurons, which immediately fire lower motor neurons to yank your hand to safety while a separate copy alerts your brain."
+        },
+        {
+          "id": "p5q3",
+          "question": "You can walk steadily across a school courtyard while talking to a friend without consciously planning every left-right leg swing. What neural system automates that rhythm?",
+          "options": [
+            "Central Pattern Generators (CPGs) in the spinal cord, steered by higher brain regions for speed and direction.",
+            "The optic chiasm alternating signals between your two feet.",
+            "Conscious step-by-step instructions from Broca's area.",
+            "The olfactory bulb setting a steady beat."
+          ],
+          "answerIndex": 0,
+          "explanation": "Central Pattern Generators (CPGs) are self-running rhythmic circuits in the spinal cord and brainstem that automate repetitive cycles like walking, running, and chewing so your cortex is free to think."
+        },
+        {
+          "id": "p5q4",
+          "question": "How do the basal ganglia act as a 'gatekeeper' so you smoothly pick up a pencil instead of twitching uncontrollably?",
+          "options": [
+            "They send acetylcholine straight from the skull into the bicep muscle.",
+            "They turn off the spinal cord completely during fine hand movements.",
+            "They store a video recording of every pencil you have ever seen.",
+            "They balance a Direct ('Go') pathway that green-lights the chosen action against an Indirect ('No-Go') pathway that suppresses competing movements, tuned by dopamine."
+          ],
+          "answerIndex": 3,
+          "explanation": "Smooth movement requires both choosing what to do AND blocking competing motions. The basal ganglia use opposing 'Go' and 'No-Go' loops—fine-tuned by midbrain dopamine—to open just the right motor gate."
+        },
+        {
+          "id": "p5q5",
+          "question": "Why can someone else make you burst out laughing by tickling your ribs, while trying to tickle yourself barely feels ticklish at all?",
+          "options": [
+            "Your fingertips have fewer mechanoreceptors when touching your own skin.",
+            "Your brain sends an 'efference copy' of your self-made motor command to the cerebellum and sensory cortex, predicting the exact touch and canceling surprise.",
+            "Self-touch travels only through slow C-fibers.",
+            "Your basal ganglia shut down sensory cortex whenever your fingers move."
+          ],
+          "answerIndex": 1,
+          "explanation": "Your cerebellum runs forward predictions using an efference copy (carbon copy of your own motor plan). Because the resulting tickle matches the prediction perfectly, your brain turns down the surprise signal!"
+        },
+        {
+          "id": "p5q6",
+          "question": "Coaches often talk about 'muscle memory' when a soccer player or pianist performs a fast move automatically. What is actually happening biologically?",
+          "options": [
+            "Muscle cells grow microscopic hippocampi that store sheet music and drills.",
+            "Repeated exercise permanently fuses bone joints into the right position.",
+            "Practice strengthens and myelinates motor circuits across the motor cortex, basal ganglia, and cerebellum so movements shift from slow prefrontal effort to smooth autopilot.",
+            "Muscles remember movements independently even without nerve connections."
+          ],
+          "answerIndex": 2,
+          "explanation": "Muscles don't hold memories—your nervous system does! Repetition tunes cerebellar timing, carves basal ganglia habits, and adds myelin along motor pathways so practiced skills run fast and effortlessly."
+        }
+      ]
+    },
+    {
+      "part": 6,
+      "title": "Learning, Memory & Neuroplasticity: How Your Brain Rewires Itself",
+      "questions": [
+        {
+          "id": "p6q1",
+          "question": "Why is Long-Term Depression (LTD—the lasting weakening of unused synapses) just as important for learning as Long-Term Potentiation (LTP—strengthening synapses)?",
+          "options": [
+            "Weakening noisy or outdated connections clears clutter, keeps circuits balanced, and lets you unlearn mistakes to refine new skills.",
+            "LTD erases all childhood memories once you enter junior high.",
+            "LTD slows down blood flow so the brain can save oxygen.",
+            "Without LTD, neurons would lose their cell membranes."
+          ],
+          "answerIndex": 0,
+          "explanation": "If every synapse could only get stronger, brain circuits would max out in static noise. LTD trims rarely used or poorly timed connections, carving sharp, accurate pathways alongside LTP."
+        },
+        {
+          "id": "p6q2",
+          "question": "What makes the NMDA receptor a brilliant molecular 'coincidence detector' for Hebb's rule ('neurons that fire together, wire together')?",
+          "options": [
+            "It opens randomly once per hour regardless of brain activity.",
+            "It only reacts to flashes of visible light inside the skull.",
+            "It blocks glutamate forever after a single action potential.",
+            "A magnesium ion (Mg2+) plugs its channel until glutamate arrives AND the receiving neuron is already depolarized—letting Ca2+ rush in to trigger LTP only when both neurons fire together."
+          ],
+          "answerIndex": 3,
+          "explanation": "Because both presynaptic glutamate AND postsynaptic depolarization are needed to pop out the Mg2+ plug, calcium flows in through NMDA receptors strictly when two connected neurons fire in sync—triggering synaptic strengthening."
+        },
+        {
+          "id": "p6q3",
+          "question": "Why does jumping back and forth between science homework and group-chat messages make learning much slower and shakier?",
+          "options": [
+            "Texting permanently disables the occipital lobe for 24 hours.",
+            "Working memory in the prefrontal cortex can hold only a tiny handful of chunks (~3–5) at once, so constant switching knocks study concepts off the mental whiteboard before they encode.",
+            "Phones deplete all the sodium ions in your blood.",
+            "The hippocampus can only store memories on weekends."
+          ],
+          "answerIndex": 1,
+          "explanation": "Prefrontal working memory has strict capacity limits. Every time you switch tasks, you pay a mental reload penalty and disrupt deep encoding into long-term memory."
+        },
+        {
+          "id": "p6q4",
+          "question": "After surgery removed both of his hippocampi, famous patient H.M. couldn't remember new people he met minutes earlier, yet got steadily faster at a tricky mirror-drawing puzzle over several days. What did his case reveal?",
+          "options": [
+            "All human memories are stored inside a single neuron in the hippocampus.",
+            "Mirror drawing uses only the spinal cord, not the brain.",
+            "Explicit memories (facts and events) depend on the hippocampus for consolidation, whereas implicit procedural skills are stored in separate motor networks like the basal ganglia and cerebellum.",
+            "H.M. was only pretending to forget people's names."
+          ],
+          "answerIndex": 2,
+          "explanation": "Patient H.M. transformed neuroscience by proving memory isn't one unified bucket: explicit declarative memories need the hippocampus to consolidate, while procedural motor learning runs through distinct circuits."
+        },
+        {
+          "id": "p6q5",
+          "question": "Why can two friends who witnessed the exact same exciting basketball game genuinely remember slightly different details a year later?",
+          "options": [
+            "Memories are stored as distributed engrams and reconstructed fresh each time they are retrieved (reconsolidation), allowing details to drift or blend.",
+            "One friend must have lost their entire temporal lobe.",
+            "The brain replays memories like an exact, uneditable MP4 video file.",
+            "Episodic memories vanish completely after 48 hours."
+          ],
+          "answerIndex": 0,
+          "explanation": "Human recall is reconstruction, not video playback. Pulling up an engram makes it briefly malleable during reconsolidation, so emotions, stories heard later, and expectations can subtly reshape details."
+        },
+        {
+          "id": "p6q6",
+          "question": "Ryan has a big history quiz next Friday. Which study game plan uses real neuroscience to build the strongest long-term memory?",
+          "options": [
+            "Highlight the textbook once on Thursday midnight while pulling an all-nighter.",
+            "Read the same summary paragraph ten times straight in a single sitting without testing himself.",
+            "Memorize only definitions without understanding how ideas connect.",
+            "Use active recall (self-quizzing) in short sessions spaced across several days, stay physically active (boosting BDNF), and get full nights of sleep to consolidate engrams."
+          ],
+          "answerIndex": 3,
+          "explanation": "Active recall forces synapses to rebuild retrieval paths, spaced repetition beats the forgetting curve, aerobic exercise boosts BDNF plasticity protein, and deep sleep lets the hippocampus consolidate memories into the neocortex."
+        }
+      ]
+    },
+    {
+      "part": 7,
+      "title": "The Living Mind: Emotions, Sleep, Language, Consciousness & Your Teen Brain",
+      "questions": [
+        {
+          "id": "p7q1",
+          "question": "Why do unpredictable game loot drops or surprise phone notifications tug at your attention far harder than predictable rewards?",
+          "options": [
+            "Notifications release melatonin straight into your eyes.",
+            "Dopamine neurons signal 'reward prediction error'—spiking strongest when a reward is uncertain or better than expected, fueling intense motivation to check again.",
+            "Predictable rewards shut down the prefrontal cortex permanently.",
+            "Dopamine is released only when you feel sleepy."
+          ],
+          "answerIndex": 1,
+          "explanation": "Dopamine isn't simply a pleasure button—it tracks prediction error and drives 'wanting' and exploration. Variable, uncertain rewards trigger stronger dopamine bursts than guaranteed outcomes."
+        },
+        {
+          "id": "p7q2",
+          "question": "How does caffeine actually trick your brain into feeling less tired?",
+          "options": [
+            "It turns directly into glucose inside your hippocampus.",
+            "It washes away all daytime waste just like eight hours of deep sleep.",
+            "It parks inside adenosine receptors and blocks them, masking rising sleep pressure without erasing the underlying adenosine buildup.",
+            "It switches off your brainstem's circadian clock permanently."
+          ],
+          "answerIndex": 2,
+          "explanation": "Adenosine builds up all day to signal sleepiness. Caffeine has a similar shape and blocks adenosine receptors—hiding fatigue temporarily, which is why a 'caffeine crash' hits once it wears off!"
+        },
+        {
+          "id": "p7q3",
+          "question": "Which critical brain-maintenance process ramps up dramatically during deep slow-wave (NREM Stage 3) sleep?",
+          "options": [
+            "The glymphatic system widens spaces between cells so cerebrospinal fluid flushes out metabolic waste while the hippocampus replays memories.",
+            "All neurons drop to 0 mV and stop communicating completely until morning.",
+            "The prefrontal cortex shrinks by half to conserve skull room.",
+            "Skeletal muscles act out vivid dreams at full strength."
+          ],
+          "answerIndex": 0,
+          "explanation": "Deep NREM slow-wave sleep runs two huge overnight upgrades: hippocampal memory replay for consolidation and the glymphatic 'dishwasher' flushing cellular waste. (And during REM dreaming, brainstem circuits actually trigger muscle atonia to keep your body still!)"
+        },
+        {
+          "id": "p7q4",
+          "question": "You're staring out the classroom window daydreaming (Default Mode Network) when the teacher calls your name, snapping your focus straight onto the board (Central Executive Network). Which network acts as the quick switch between them?",
+          "options": [
+            "The Reticular Vestibular Loop",
+            "The Olfactory Limbic Bridge",
+            "The Motor Homunculus Strip",
+            "The Salience Network"
+          ],
+          "answerIndex": 3,
+          "explanation": "Anchored by the insula and anterior cingulate cortex, the Salience Network constantly scans for what matters most right now and flips the toggle between inward daydreaming (DMN) and focused problem-solving (Central Executive Network)."
+        },
+        {
+          "id": "p7q5",
+          "question": "How do neuroscientists honestly view the 'hard problem' of consciousness—explaining how electrical spikes create personal subjective feelings (qualia)?",
+          "options": [
+            "It was completely solved in 1950 by discovering the amygdala.",
+            "It remains an active scientific frontier with leading hypotheses like Global Neuronal Workspace and Integrated Information Theory—not a solved fact yet.",
+            "Consciousness happens outside the nervous system in the lungs.",
+            "Only animals with smooth cortices experience qualia."
+          ],
+          "answerIndex": 1,
+          "explanation": "Good science stays honest about what we don't know yet! While theories like Global Neuronal Workspace (broadcasting across cortex) and Integrated Information Theory offer testable ideas, how physical brain activity becomes subjective experience is still one of science's grandest mysteries."
+        },
+        {
+          "id": "p7q6",
+          "question": "During junior high and the teen years, limbic reward circuits accelerate earlier than prefrontal executive brakes while synaptic pruning and myelination sweep back-to-front. What is the most accurate way to understand this stage?",
+          "options": [
+            "Teen brains are broken adult brains that cannot learn complex skills yet.",
+            "Synaptic pruning is harmful damage that should be prevented.",
+            "Adolescence is an evolutionary superpower window of peak neuroplasticity, curiosity, and rapid specialization—where what you practice literally sculpts your adult brain!",
+            "Once you hit age 13, your brain stops forming any new synapses."
+          ],
+          "answerIndex": 2,
+          "explanation": "Far from being defective, the adolescent brain is intentionally tuned for bold exploration, social learning, creativity, and high-speed rewiring. Healthy pruning and myelination make the circuits you practice faster for life."
+        }
+      ]
+    },
+    {
+      "part": 8,
+      "title": "When Wiring Changes, Brain Tools & the Future of Neuroscience",
+      "questions": [
+        {
+          "id": "p8q1",
+          "question": "Why do doctors stress both wearing helmets and taking structured rest before returning to sports after a concussion?",
+          "options": [
+            "Rapid head jolts can stretch and shear fragile axons (axonal shearing) and trigger an energy crisis, leaving healing circuits extra vulnerable to a second hit.",
+            "Concussions only affect the skull bone and never affect neurons.",
+            "Helmets completely eliminate inertia inside the brain so rest is unnecessary.",
+            "Running hard immediately after a concussion speeds up myelin repair."
+          ],
+          "answerIndex": 0,
+          "explanation": "Even without a skull fracture, sudden acceleration twists soft brain tissue, straining axons and disrupting ion balances. Guided recovery protects the healing brain from dangerous second-impact injuries."
+        },
+        {
+          "id": "p8q2",
+          "question": "Parkinson's disease causes slowed movement and tremors primarily because dopamine-producing neurons progressively degenerate in which midbrain region?",
+          "options": [
+            "The olfactory bulb",
+            "The occipital lobe",
+            "Broca's area",
+            "The substantia nigra"
+          ],
+          "answerIndex": 3,
+          "explanation": "Dopamine neurons in the substantia nigra normally tune the basal ganglia's 'Go/No-Go' movement gates. When those cells degenerate, initiating smooth voluntary movement becomes difficult."
+        },
+        {
+          "id": "p8q3",
+          "question": "How does contemporary neuroscience respectfully understand neurodevelopmental differences such as ADHD, autism, and dyslexia?",
+          "options": [
+            "As signs of poor effort or lack of intelligence.",
+            "As natural variations in human brain wiring (neurodiversity)—involving distinct attention, sensory, social, or reading-circuit differences rather than 'broken brains.'",
+            "As infectious diseases caught from too much screen time.",
+            "As identical conditions caused by the exact same single gene."
+          ],
+          "answerIndex": 1,
+          "explanation": "The neurodiversity framework combines rigorous brain science with respect: differences in prefrontal executive tuning, sensory integration, or phonological reading circuits bring both real challenges and real strengths."
+        },
+        {
+          "id": "p8q4",
+          "question": "Researcher A wants to capture the exact millisecond a brain reacts to a surprise drumbeat, while Researcher B wants to pinpoint within ~2 millimeters which cortical fold lights up during math. Which tools should each pick?",
+          "options": [
+            "Structural MRI for Researcher A; PET scan for Researcher B.",
+            "fMRI for Researcher A; EEG for Researcher B.",
+            "EEG (or MEG) for Researcher A's millisecond timing; fMRI for Researcher B's high spatial detail.",
+            "Optogenetics on healthy human volunteers for both studies."
+          ],
+          "answerIndex": 2,
+          "explanation": "Every neuroimaging tool trades off space vs. time: EEG/MEG track direct electrical/magnetic brain activity in milliseconds, while fMRI tracks slower BOLD blood-oxygen shifts with sharp millimeter location detail."
+        },
+        {
+          "id": "p8q5",
+          "question": "Why did the invention of optogenetics revolutionize brain circuit research in animal studies?",
+          "options": [
+            "By placing light-sensitive ion channels in specific neuron types, scientists can turn exact circuits ON or OFF with millisecond light pulses to prove true cause and effect.",
+            "It lets humans see in the dark without using rods or cones.",
+            "It replaces all MRI scanners in hospitals with flashlights.",
+            "It reads a person's exact secret thoughts from outside the skull."
+          ],
+          "answerIndex": 0,
+          "explanation": "Imaging tools like fMRI mostly show correlation (Region X was active during Behavior Y). Optogenetics allows researchers in model organisms to selectively flip specific neurons ON/OFF and test whether they truly cause the behavior."
+        },
+        {
+          "id": "p8q6",
+          "question": "Artificial neural networks were inspired by biological brains, yet how does your real brain still massively outperform today's largest AI systems?",
+          "options": [
+            "Human brains fire electrical signals faster than fiber-optic light.",
+            "AI models already run on less electricity than a single human neuron.",
+            "Biological neurons only store simple 1s and 0s with no chemistry.",
+            "Your brain learns continuously from tiny amounts of real-world experience on roughly 20 watts of power—compared to the massive datasets and megawatts of electricity needed to train huge AI models."
+          ],
+          "answerIndex": 3,
+          "explanation": "Powered by roughly 20 watts (less than a laptop!), your ~86 billion neurons use rich chemistry, neuroplasticity, sleep consolidation, and embodied senses to adapt flexibly from just a few examples."
+        }
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "term": "Neuron",
+      "part": 1,
+      "category": "Cells & Scale",
+      "simple": "An electrically excitable nerve cell that receives, integrates, and sends signals.",
+      "detail": "Your brain contains ~86 billion neurons linked by 100+ trillion synapses. Dendrites receive inputs, the soma integrates them, and the axon sends electrical spikes onward."
+    },
+    {
+      "term": "Glial Cells (Glia)",
+      "part": 1,
+      "category": "Cells & Scale",
+      "simple": "The brain's essential support crew—matching neurons at a roughly 1:1 ratio.",
+      "detail": "Includes astrocytes (fuel & cleanup), oligodendrocytes & Schwann cells (myelin insulation), microglia (immune patrol), and ependymal cells (CSF circulation). Modern science busted the old '10:1 glia' myth!"
+    },
+    {
+      "term": "Astrocyte",
+      "part": 1,
+      "category": "Cells & Scale",
+      "simple": "A star-shaped glial cell that feeds neurons, cleans stray ions, and supports the blood-brain barrier.",
+      "detail": "Think of astrocytes as the brain's stage crew: they regulate extracellular potassium, recycle leftover neurotransmitters, and shuttle energy to busy neurons."
+    },
+    {
+      "term": "Oligodendrocyte vs. Schwann Cell",
+      "part": 1,
+      "category": "Cells & Scale",
+      "simple": "The two myelin-making glial cells: oligodendrocytes in the CNS, Schwann cells in the PNS.",
+      "detail": "One oligodendrocyte wraps myelin around multiple brain/spinal axons at once, whereas each Schwann cell wraps one segment of a single peripheral axon and helps injured nerves regrow."
+    },
+    {
+      "term": "Microglia",
+      "part": 1,
+      "category": "Cells & Scale",
+      "simple": "The central nervous system's built-in immune patrol and synaptic cleanup crew.",
+      "detail": "Microglia scan brain tissue for pathogens and dead debris, and they also prune away weak or unused synapses during brain development."
+    },
+    {
+      "term": "Brain Energy Budget (2% / 20%)",
+      "part": 1,
+      "category": "Cells & Scale",
+      "simple": "Your brain is ~2% of your body weight yet uses ~20% of your resting energy and oxygen.",
+      "detail": "Running billions of ion pumps and 100+ trillion synapses costs serious fuel—one huge reason the 'we only use 10% of our brain' myth makes zero biological sense."
+    },
+    {
+      "term": "Resting Membrane Potential (-70 mV)",
+      "part": 2,
+      "category": "Signaling",
+      "simple": "A quiet neuron's baseline charge: about -70 mV inside compared to outside.",
+      "detail": "Maintained like a charged salty battery by potassium leak channels and the ATP-powered sodium-potassium pump moving 3 Na+ out for every 2 K+ in."
+    },
+    {
+      "term": "Action Potential",
+      "part": 2,
+      "category": "Signaling",
+      "simple": "An all-or-none electrical spike firing down an axon once voltage crosses -55 mV.",
+      "detail": "Voltage-gated Na+ channels open (depolarization up to +30/+40 mV), then inactivate while K+ channels open (repolarization back down past -70 mV to a brief ~-80 mV undershoot)."
+    },
+    {
+      "term": "Refractory Period",
+      "part": 2,
+      "category": "Signaling",
+      "simple": "The brief cooldown right after an action potential when a patch of axon can't easily refire.",
+      "detail": "Inactivated Na+ channels create an absolute refractory period, forcing action potentials to travel strictly one way from the axon hillock to the axon terminals."
+    },
+    {
+      "term": "Saltatory Conduction",
+      "part": 2,
+      "category": "Signaling",
+      "simple": "An action potential 'leaping' rapidly from one Node of Ranvier to the next along a myelinated axon.",
+      "detail": "Myelin prevents charge leakage between bare Nodes of Ranvier, boosting nerve conduction speeds from a slow crawl up to ~100 m/s (~220 mph)."
+    },
+    {
+      "term": "EPSP vs. IPSP",
+      "part": 2,
+      "category": "Signaling",
+      "simple": "EPSPs push a neuron closer to firing ('Yes' votes); IPSPs push it farther away ('No' votes).",
+      "detail": "A neuron adds up hundreds of excitatory (often Glutamate) and inhibitory (often GABA) votes at its axon hillock—if the total crosses -55 mV, it sparks!"
+    },
+    {
+      "term": "Glutamate vs. GABA",
+      "part": 2,
+      "category": "Signaling",
+      "simple": "Glutamate is the brain's main gas pedal (excitatory); GABA is its main brake pedal (inhibitory).",
+      "detail": "Healthy brain activity relies on a tight balance between excitation and inhibition—too little GABA risks runaway firing (seizures), while glutamate drives fast thought and LTP learning."
+    },
+    {
+      "term": "CNS vs. PNS",
+      "part": 3,
+      "category": "Brain Anatomy",
+      "simple": "CNS = brain + spinal cord (Headquarters); PNS = all nerves branching out to the body.",
+      "detail": "The PNS divides into the Somatic system (voluntary skeletal muscles & senses) and the Autonomic system (sympathetic accelerator, parasympathetic brake, and enteric gut brain)."
+    },
+    {
+      "term": "Cerebrospinal Fluid (CSF) & Blood-Brain Barrier",
+      "part": 3,
+      "category": "Brain Anatomy",
+      "simple": "The brain's liquid cushion and its microscopic VIP security wall.",
+      "detail": "CSF circulates through ventricles and meninges so the brain floats buoyantly; the blood-brain barrier's tight capillary walls admit nutrients while blocking most toxins and germs."
+    },
+    {
+      "term": "Brainstem (Midbrain, Pons, Medulla)",
+      "part": 3,
+      "category": "Brain Anatomy",
+      "simple": "The brain's life-support stalk controlling breathing, heart rate, sleep, and wakefulness.",
+      "detail": "The medulla runs breathing and heart rate, the pons bridges signals to the cerebellum and manages REM sleep, and the midbrain handles orienting reflexes and dopamine hubs."
+    },
+    {
+      "term": "Cerebellum",
+      "part": 3,
+      "category": "Brain Anatomy",
+      "simple": "The 'little brain' packing >50% of all brain neurons for timing, balance, and precision prediction.",
+      "detail": "Tucked at the back base of the skull, the cerebellum compares intended movements against real-time body feedback to correct errors mid-motion."
+    },
+    {
+      "term": "Thalamus vs. Hypothalamus",
+      "part": 3,
+      "category": "Brain Anatomy",
+      "simple": "Thalamus = Grand Central sensory relay (except smell!); Hypothalamus = homeostasis boss.",
+      "detail": "The thalamus routes vision, hearing, touch, and taste to the cortex, while the tiny hypothalamus underneath regulates temperature, hunger, thirst, circadian rhythm, and pituitary hormones."
+    },
+    {
+      "term": "Four Cerebral Lobes + Insula",
+      "part": 3,
+      "category": "Brain Anatomy",
+      "simple": "Frontal (planning/motion), Parietal (touch/space), Temporal (sound/language), Occipital (vision), Insula (inner body).",
+      "detail": "Both hemispheres share info nonstop via the corpus callosum—busting the 'left-brained vs. right-brained personality' myth even though specific tasks show real lateralization."
+    },
+    {
+      "term": "Transduction",
+      "part": 4,
+      "category": "Senses & Perception",
+      "simple": "Translating outside physical energy (light, sound, touch, molecules) into electrical neural signals.",
+      "detail": "Your brain lives inside a dark, silent skull—every sight, song, and taste begins when specialized sensory receptors perform transduction into action potentials."
+    },
+    {
+      "term": "Rods vs. Cones",
+      "part": 4,
+      "category": "Senses & Perception",
+      "simple": "Retinal photoreceptors: rods see dim light (no color); cones see bright color and crisp detail.",
+      "detail": "Cones pack tightly into the central fovea for sharp reading vision, while ultra-sensitive rods cover the surrounding retina so you can spot dim movement at night."
+    },
+    {
+      "term": "Optic Chiasm & Visual Streams",
+      "part": 4,
+      "category": "Senses & Perception",
+      "simple": "Half of each eye's fibers cross at the optic chiasm, routing visual fields to opposite V1 cortices.",
+      "detail": "From occipital V1, visual info splits into the Ventral ('What' object recognition) stream toward the temporal lobe and the Dorsal ('Where/How' spatial action) stream toward the parietal lobe."
+    },
+    {
+      "term": "Cochlea & Tonotopic Map",
+      "part": 4,
+      "category": "Senses & Perception",
+      "simple": "The snail-shaped inner ear organ where hair cells map high-to-low pitches along the basilar membrane.",
+      "detail": "Sound waves shake the eardrum and three tiny ossicles, sending fluid ripples down the cochlea that bend hair cells at frequency-specific places—like an internal piano keyboard."
+    },
+    {
+      "term": "Gate Control Theory of Pain",
+      "part": 4,
+      "category": "Senses & Perception",
+      "simple": "Fast non-painful touch signals can partially 'close the spinal gate' on slower incoming pain signals.",
+      "detail": "A-delta fibers carry fast sharp pain and C fibers carry dull aches, but rubbing a bumped spot fires fast touch mechanoreceptors that activate spinal inhibitory interneurons to turn pain down."
+    },
+    {
+      "term": "Proprioception & Olfactory Shortcut",
+      "part": 4,
+      "category": "Senses & Perception",
+      "simple": "Proprioception senses your body's position in space; smell takes a unique shortcut bypassing the thalamus.",
+      "detail": "Muscle spindles let you touch your nose eyes-closed, while olfactory bulb signals jump straight to the amygdala and hippocampus—explaining why scents trigger instant memories."
+    },
+    {
+      "term": "Motor Hierarchy & Corticospinal Tract",
+      "part": 5,
+      "category": "Movement & Motor",
+      "simple": "Voluntary moves flow from prefrontal goals -> premotor planning -> M1 -> spinal cord -> muscles.",
+      "detail": "Upper motor neurons in Primary Motor Cortex (M1) send axons down the corticospinal tract, crossing sides in the lower brainstem so left M1 commands right-side muscles."
+    },
+    {
+      "term": "Neuromuscular Junction",
+      "part": 5,
+      "category": "Movement & Motor",
+      "simple": "The specialized synapse where a lower motor neuron releases acetylcholine (ACh) to fire a muscle.",
+      "detail": "When ACh binds muscle receptors, it triggers electrical currents across the muscle fiber that cause microscopic filaments to contract and pull your bones."
+    },
+    {
+      "term": "Spinal Reflex Arc",
+      "part": 5,
+      "category": "Movement & Motor",
+      "simple": "An instant local spinal loop (like knee-jerk or hot-stove withdrawal) that acts before the cortex knows.",
+      "detail": "By wiring sensory neurons straight to motor neurons (or via one spinal interneuron), reflexes protect your body milliseconds faster than conscious thought."
+    },
+    {
+      "term": "Central Pattern Generator (CPG)",
+      "part": 5,
+      "category": "Movement & Motor",
+      "simple": "Automatic rhythm circuits in the spinal cord and brainstem driving walking, running, and chewing.",
+      "detail": "Higher brain centers simply tell CPGs when to start, stop, or change speed—freeing your conscious attention from micromanaging every step."
+    },
+    {
+      "term": "Basal Ganglia ('Go' vs. 'No-Go')",
+      "part": 5,
+      "category": "Movement & Motor",
+      "simple": "Deep action-selection gates using Direct ('Go') and Indirect ('No-Go') pathways tuned by dopamine.",
+      "detail": "They green-light the exact movement you want while suppressing competing twitches—and they help turn repeated sequences into smooth, automatic habits."
+    },
+    {
+      "term": "Efference Copy & Real 'Muscle Memory'",
+      "part": 5,
+      "category": "Movement & Motor",
+      "simple": "Efference copy explains why you can't tickle yourself; 'muscle memory' actually lives in brain circuits!",
+      "detail": "The cerebellum uses an internal copy of your motor command to predict self-touch and fix errors, while practice builds fast myelinated motor networks—not memories inside muscles."
+    },
+    {
+      "term": "Neuroplasticity & Hebb's Rule",
+      "part": 6,
+      "category": "Learning & Memory",
+      "simple": "Your brain physically rewires across your entire life: 'neurons that fire together, wire together.'",
+      "detail": "Repeated coordinated activity strengthens synapses, grows new dendritic spines, and myelinates pathways—proving your brain is living clay, not set in concrete."
+    },
+    {
+      "term": "LTP vs. LTD",
+      "part": 6,
+      "category": "Learning & Memory",
+      "simple": "LTP strengthens frequently co-active synapses; LTD weakens rarely used or mistimed ones.",
+      "detail": "Both are essential partners: LTP paves heavily used learning trails, while LTD clears clutter so you can update errors and keep circuits sharp."
+    },
+    {
+      "term": "NMDA Receptor (Coincidence Detector)",
+      "part": 6,
+      "category": "Learning & Memory",
+      "simple": "A magnesium-plugged glutamate receptor that opens only when sender and receiver fire together.",
+      "detail": "Only when glutamate binds AND postsynaptic depolarization ejects the Mg2+ plug does calcium (Ca2+) flow inside—triggering extra AMPA receptors to lock in LTP."
+    },
+    {
+      "term": "Working Memory",
+      "part": 6,
+      "category": "Learning & Memory",
+      "simple": "The prefrontal cortex's tiny mental whiteboard holding ~3–5 chunks for a few seconds.",
+      "detail": "Because working memory overflows easily, multitasking and frantic cramming wreck encoding—focused single-tasking wins every time."
+    },
+    {
+      "term": "Explicit vs. Implicit Memory",
+      "part": 6,
+      "category": "Learning & Memory",
+      "simple": "Explicit = conscious facts (semantic) & life events (episodic); Implicit = unconscious skills (procedural) & habits.",
+      "detail": "Patient H.M. proved these rely on separate brain systems: the hippocampus consolidates explicit memories into the neocortex, while the basal ganglia and cerebellum store procedural skills."
+    },
+    {
+      "term": "Active Recall, Spaced Repetition & Reconsolidation",
+      "part": 6,
+      "category": "Learning & Memory",
+      "simple": "Self-testing spaced over days—plus sleep and exercise (BDNF)—builds rock-solid engrams.",
+      "detail": "Remembering isn't video playback: pulling up a memory triggers reconsolidation, which both strengthens retrieval paths during active recall and lets memories subtly update."
+    },
+    {
+      "term": "Dopamine & Reward Prediction Error",
+      "part": 7,
+      "category": "Mind, Sleep & Teen Brain",
+      "simple": "Dopamine tracks whether an outcome beat expectations—driving motivation and learning, not just pleasure.",
+      "detail": "Running from the midbrain VTA to the Nucleus Accumbens, dopamine bursts for unexpected rewards and dips for disappointments, explaining why variable notifications hook attention."
+    },
+    {
+      "term": "HPA Axis & Cortisol",
+      "part": 7,
+      "category": "Mind, Sleep & Teen Brain",
+      "simple": "Your brain-to-adrenal stress hormone cascade that fuels quick energy during real challenges.",
+      "detail": "Short bursts of cortisol sharpen focus before a test or race, whereas chronic unrelieved stress can wear down synapses in the hippocampus and prefrontal cortex."
+    },
+    {
+      "term": "Circadian Rhythm, SCN & Adenosine",
+      "part": 7,
+      "category": "Mind, Sleep & Teen Brain",
+      "simple": "Two sleep drivers: your 24-hour SCN biological clock (light/melatonin) and rising daytime adenosine pressure.",
+      "detail": "Caffeine masks fatigue by blocking adenosine receptors, and teen circadian rhythms naturally shift later—making bright morning sunlight and dim screens at night super helpful."
+    },
+    {
+      "term": "Deep NREM (Glymphatic) vs. REM Sleep",
+      "part": 7,
+      "category": "Mind, Sleep & Teen Brain",
+      "simple": "Deep NREM replays memories and washes brain waste; REM runs vivid dreams with muscle paralysis (atonia).",
+      "detail": "During deep slow-wave sleep, the glymphatic system flushes metabolic debris with CSF; during REM, emotional memories integrate while brainstem circuits keep your muscles still."
+    },
+    {
+      "term": "DMN, Executive & Salience Networks",
+      "part": 7,
+      "category": "Mind, Sleep & Teen Brain",
+      "simple": "Three giant brain teams: Daydreaming (DMN), Focused Work (Executive), and the Switch (Salience).",
+      "detail": "Your brain never really idles—the Default Mode Network runs imagination and self-reflection until the Salience Network flips control over to the Central Executive Network."
+    },
+    {
+      "term": "Teen Brain Superpower (Pruning & Myelination)",
+      "part": 7,
+      "category": "Mind, Sleep & Teen Brain",
+      "simple": "Adolescence is peak neuroplasticity: fast limbic drive + back-to-front myelination + 'use-it-or-lose-it' pruning.",
+      "detail": "While prefrontal brakes keep maturing into the mid-20s, the teen brain's rapid rewiring makes junior high and high school an evolutionary superpower window for learning and identity."
+    },
+    {
+      "term": "Concussion & Stroke Basics",
+      "part": 8,
+      "category": "Health, Tools & Future",
+      "simple": "Concussions shear axons via sudden impact; strokes block (ischemic) or burst (hemorrhagic) brain blood vessels.",
+      "detail": "Knowing FAST stroke warning signs (Face, Arm, Speech, Time) saves lives, while helmets and proper post-concussion rest protect developing neural highways."
+    },
+    {
+      "term": "Alzheimer's vs. Parkinson's Disease",
+      "part": 8,
+      "category": "Health, Tools & Future",
+      "simple": "Alzheimer's targets memory (amyloid plaques/tau tangles, hippocampus); Parkinson's targets substantia nigra dopamine.",
+      "detail": "Both are neurodegenerative conditions affecting distinct neural circuits—showing how tightly specific symptoms match the brain regions affected."
+    },
+    {
+      "term": "Neurodiversity",
+      "part": 8,
+      "category": "Health, Tools & Future",
+      "simple": "Understanding ADHD, autism, and dyslexia as natural variations in brain wiring—not 'broken brains.'",
+      "detail": "Differences in prefrontal executive tuning, sensory processing, or reading circuits come with distinct support needs as well as unique perspectives and creative strengths."
+    },
+    {
+      "term": "EEG/MEG vs. fMRI/DTI",
+      "part": 8,
+      "category": "Health, Tools & Future",
+      "simple": "EEG & MEG nail millisecond timing ('when'); fMRI & DTI nail millimeter maps ('where' and wiring).",
+      "detail": "Remember fMRI's key limit: its BOLD signal measures slower blood-oxygen changes (an indirect correlation), so colorful brain scans are maps of blood work—not mind-reading!"
+    },
+    {
+      "term": "Optogenetics",
+      "part": 8,
+      "category": "Health, Tools & Future",
+      "simple": "Using light-sensitive ion channels in animal research to flip specific neuron types ON or OFF in milliseconds.",
+      "detail": "Unlike passive brain imaging, optogenetics lets scientists test direct cause and effect inside living neural circuits."
+    },
+    {
+      "term": "Brain-Computer Interface (BCI) & Real Brains vs. AI",
+      "part": 8,
+      "category": "Health, Tools & Future",
+      "simple": "BCIs decode neural signals to control tech; real brains beat huge AI on ~20 watts and few-shot learning!",
+      "detail": "BCIs already help paralyzed patients type and move robotic arms—raising big neuroethics questions about mental privacy—while biological brains remain vastly more energy-efficient than AI."
+    }
+  ]
+}
