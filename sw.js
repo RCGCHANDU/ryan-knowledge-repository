@@ -1,5 +1,5 @@
 /* Service Worker for Ryan's Knowledge Repository (subpath & offline safe) */
-const CACHE_NAME = "rkr-cache-v1";
+const CACHE_NAME = "rkr-cache-v3";
 
 const CORE_ASSETS = [
   "./",

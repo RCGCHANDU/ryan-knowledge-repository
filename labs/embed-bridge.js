@@ -103,6 +103,56 @@
       css: 'nav[aria-label="Game Theory Labs"] { flex-wrap: wrap !important; overflow-x: visible !important; white-space: normal !important; }',
       themes: { light: "light", sepia: "light", dark: "dark" },
     },
+    "applied-computing-ai": {
+      standalone: true,
+      css: '.tab-nav { flex-wrap: wrap !important; }',
+      themes: { light: "light", sepia: "light", dark: "dark" },
+    },
+    "chemistry": {
+      hide: "header.topbar, aside#sidebar, .sidebar-backdrop",
+      css: ".workspace { min-height: 100vh !important; } .main-stage { padding-top: 16px !important; }",
+      dynamicPillsFrom: "#labs-nav-list button",
+      themes: { light: "light", sepia: "light", dark: "dark" },
+    },
+    "material-science": {
+      hide: "header.site-header",
+      css: ".main-content { padding-top: 14px !important; }",
+      activate: "#nav-tab-labs",
+      pills: [
+        { label: "Interactive Labs", selector: "#nav-tab-labs" },
+        { label: "Study & Quizzes", selector: "#nav-tab-study" },
+      ],
+      themes: { light: "light", sepia: "light", dark: "dark" },
+    },
+    "earth-energy-systems": {
+      standalone: true,
+      cssVarsTheme: true,
+      css: 'nav.tab-strip { flex-wrap: wrap !important; overflow-x: visible !important; white-space: normal !important; }',
+    },
+    "genetics": {
+      standalone: true,
+      cssVarsTheme: true,
+      css: 'nav[aria-label="Genetics Lab Modules"] [role="tablist"], nav[aria-label="Genetics Lab Modules"] > div { flex-wrap: wrap !important; overflow-x: visible !important; white-space: normal !important; }',
+    },
+    "evolutionary-biology": {
+      standalone: true,
+      themes: { light: "light", sepia: "light", dark: "dark" },
+    },
+    "ecology": {
+      standalone: true,
+      cssVarsTheme: true,
+      css: '.tab-nav { flex-wrap: wrap !important; }',
+    },
+    "economics": {
+      hide: "header.topbar, aside#sidebar, .sidebar-backdrop",
+      css: ".workspace { margin-left: 0 !important; } .main-content { padding-top: 16px !important; }",
+      activate: '[data-view="labs"]',
+      pills: [
+        { label: "Interactive Simulators", selector: '[data-view="labs"]' },
+        { label: "Mastery Quiz", selector: '[data-view="quiz"]' },
+      ],
+      themes: { light: "light", sepia: "light", dark: "dark" },
+    },
   };
 
   var cfg = CONFIGS[labSlug] || {};
@@ -112,6 +162,13 @@
     var html = document.documentElement;
 
     if (cfg.cssVarsTheme) {
+      var varKeys = [
+        "--background", "--foreground", "--card", "--card-border", "--border",
+        "--secondary", "--secondary-foreground", "--muted-foreground", "--content",
+        "--link", "--code-foreground", "--primary", "--primary-foreground",
+        "--success", "--warning", "--error",
+        "--chart-1", "--chart-2", "--chart-3", "--chart-4", "--chart-5", "--chart-6"
+      ];
       if (theme === "dark") {
         html.style.setProperty("--background", "#111318");
         html.style.setProperty("--foreground", "#e6e8ec");
@@ -119,9 +176,22 @@
         html.style.setProperty("--card-border", "#2c313d");
         html.style.setProperty("--border", "#2c313d");
         html.style.setProperty("--secondary", "#222631");
+        html.style.setProperty("--secondary-foreground", "#e2e8f0");
         html.style.setProperty("--muted-foreground", "#a0a8b8");
+        html.style.setProperty("--content", "#151820");
+        html.style.setProperty("--link", "#60a5fa");
+        html.style.setProperty("--code-foreground", "#f1f5f9");
         html.style.setProperty("--primary", "#60a5fa");
         html.style.setProperty("--primary-foreground", "#0b1120");
+        html.style.setProperty("--success", "#22c55e");
+        html.style.setProperty("--warning", "#f59e0b");
+        html.style.setProperty("--error", "#f87171");
+        html.style.setProperty("--chart-1", "#60a5fa");
+        html.style.setProperty("--chart-2", "#2dd4bf");
+        html.style.setProperty("--chart-3", "#a78bfa");
+        html.style.setProperty("--chart-4", "#fbbf24");
+        html.style.setProperty("--chart-5", "#4ade80");
+        html.style.setProperty("--chart-6", "#f472b6");
       } else if (theme === "sepia") {
         html.style.setProperty("--background", "#f4ecd8");
         html.style.setProperty("--foreground", "#2b2118");
@@ -129,11 +199,24 @@
         html.style.setProperty("--card-border", "#d9cbb3");
         html.style.setProperty("--border", "#dfd2ba");
         html.style.setProperty("--secondary", "#ebe0ca");
+        html.style.setProperty("--secondary-foreground", "#2b2118");
         html.style.setProperty("--muted-foreground", "#6b5947");
+        html.style.setProperty("--content", "#efe6d2");
+        html.style.setProperty("--link", "#1d4ed8");
+        html.style.setProperty("--code-foreground", "#2b2118");
         html.style.setProperty("--primary", "#1d4ed8");
         html.style.setProperty("--primary-foreground", "#ffffff");
+        html.style.setProperty("--success", "#15803d");
+        html.style.setProperty("--warning", "#b45309");
+        html.style.setProperty("--error", "#b91c1c");
+        html.style.setProperty("--chart-1", "#1d4ed8");
+        html.style.setProperty("--chart-2", "#0f766e");
+        html.style.setProperty("--chart-3", "#6d28d9");
+        html.style.setProperty("--chart-4", "#b45309");
+        html.style.setProperty("--chart-5", "#15803d");
+        html.style.setProperty("--chart-6", "#be185d");
       } else {
-        ["--background", "--foreground", "--card", "--card-border", "--border", "--secondary", "--muted-foreground", "--primary", "--primary-foreground"].forEach(function (v) {
+        varKeys.forEach(function (v) {
           html.style.removeProperty(v);
         });
       }
@@ -209,6 +292,44 @@
     document.body.insertBefore(bar, document.body.firstChild);
   }
 
+  function injectDynamicPills() {
+    if (!cfg.dynamicPillsFrom || !document.body) return;
+    var attempts = 0;
+    var timer = setInterval(function () {
+      attempts += 1;
+      var sources = document.querySelectorAll(cfg.dynamicPillsFrom);
+      if (sources && sources.length) {
+        clearInterval(timer);
+        if (document.getElementById("rkr-embed-pills")) return;
+        var bar = document.createElement("div");
+        bar.id = "rkr-embed-pills";
+        bar.className = "rkr-embed-pills";
+        var btns = [];
+        sources.forEach(function (srcBtn, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "rkr-embed-pill" + (idx === 0 ? " active" : "");
+          btn.textContent = (srcBtn.textContent || ("Lab " + (idx + 1))).replace(/\s+/g, " ").trim();
+          btn.addEventListener("click", function () {
+            srcBtn.click();
+            btns.forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+          });
+          btns.push(btn);
+          bar.appendChild(btn);
+        });
+        document.body.insertBefore(bar, document.body.firstChild);
+        try {
+          sources[0].click();
+        } catch (err) {
+          // ignore
+        }
+      } else if (attempts >= 35) {
+        clearInterval(timer);
+      }
+    }, 60);
+  }
+
   function activateLabView() {
     if (cfg.standalone || !cfg.activate) return;
     var attempts = 0;
@@ -233,6 +354,7 @@
     injectEmbedStyles();
     applyTheme(params.get("theme") || "light");
     injectPillBar();
+    injectDynamicPills();
     activateLabView();
   }
 

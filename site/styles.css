@@ -446,6 +446,17 @@ html[data-focus="true"] .reader-toc { display: none; }
 }
 
 .chapter-nav-list { display: flex; flex-direction: column; gap: 3px; }
+.sidebar-section-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  padding: 10px 8px 4px;
+  margin-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+.sidebar-section-label:first-child { margin-top: 0; border-top: none; padding-top: 2px; }
 .chapter-nav-item {
   display: flex;
   align-items: flex-start;

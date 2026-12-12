@@ -349,9 +349,9 @@
       '<div class="container">' +
       '<section class="hero-banner">' +
       "<div>" +
-      '<div class="hero-kicker">Unified 4-Pillar Knowledge Repository</div>' +
+      '<div class="hero-kicker">Unified ' + CATALOG.pillars.length + '-Pillar Knowledge Repository</div>' +
       "<h1>" + esc(CATALOG.site.title || "Ryan's Knowledge Repository") + "</h1>" +
-      '<p class="hero-desc">All 13 learning journeys unified into one calm, offline-first polymath atlas — 174 chapters, interactive simulations across every discipline, cross-domain concept bridges, unified glossary, and spaced review.</p>' +
+      '<p class="hero-desc">All ' + CATALOG.stats.courses + ' learning journeys unified into one calm, offline-first polymath atlas — ' + CATALOG.stats.chapters + ' chapters, interactive simulations across every discipline, cross-domain concept bridges, unified glossary, and spaced review.</p>' +
       '<div class="hero-actions">' +
       '<a class="btn btn-primary" href="#/paths">Explore Interdisciplinary Paths</a>' +
       '<a class="btn" href="#/graph">Knowledge Graph</a>' +
@@ -360,7 +360,7 @@
       "</div>" +
       '<div class="stats-grid">' +
       '<div class="stat-card"><div class="stat-val">' + ov.done + " / " + ov.total + '</div><div class="stat-lbl">Chapters Completed (' + ov.pct + "%)</div></div>" +
-      '<div class="stat-card"><div class="stat-val">' + CATALOG.stats.courses + '</div><div class="stat-lbl">Courses Across 4 Pillars</div></div>' +
+      '<div class="stat-card"><div class="stat-val">' + CATALOG.stats.courses + '</div><div class="stat-lbl">Courses Across ' + CATALOG.pillars.length + ' Pillars</div></div>' +
       '<div class="stat-card"><div class="stat-val">' + CATALOG.stats.glossaryTerms.toLocaleString() + '</div><div class="stat-lbl">Glossary Terms (' + CATALOG.stats.glossaryBridges + " Bridges)</div></div>" +
       '<div class="stat-card"><div class="stat-val">' + masteredCards + " / " + FLASHCARDS.length + '</div><div class="stat-lbl">Flashcards Mastered</div></div>' +
       "</div>" +
@@ -403,10 +403,17 @@
           chapterSlug: chData.slug,
         };
 
+        var lastSec = null;
         var sidebarItems = cMeta.chapters.map(function (item) {
           var done = isCompleted(courseSlug, item.slug);
           var isAct = item.slug === chData.slug;
+          var secHdr = "";
+          if (item.section && item.section !== lastSec) {
+            lastSec = item.section;
+            secHdr = '<div class="sidebar-section-label">' + esc(item.section) + "</div>";
+          }
           return (
+            secHdr +
             '<a class="chapter-nav-item ' + (isAct ? "active" : "") + '" href="#/course/' + esc(courseSlug) + "/" + esc(item.slug) + '" data-ch-title="' + esc(item.title.toLowerCase()) + '">' +
             '<span class="ch-tick ' + (done ? "done" : "") + '">' + (done ? "✓" : item.index) + "</span>" +
             '<span>' + esc(item.title) + "</span>" +
@@ -534,6 +541,9 @@
         if (filterInput) {
           filterInput.addEventListener("input", function () {
             var q = filterInput.value.trim().toLowerCase();
+            document.querySelectorAll("#sidebar-ch-list .sidebar-section-label").forEach(function (lbl) {
+              lbl.style.display = q ? "none" : "";
+            });
             document.querySelectorAll("#sidebar-ch-list .chapter-nav-item").forEach(function (el) {
               var t = el.getAttribute("data-ch-title") || "";
               el.style.display = !q || t.indexOf(q) !== -1 ? "" : "none";
@@ -634,7 +644,7 @@
       stage.innerHTML =
         '<div class="container">' +
         '<h1 style="font-family:Georgia,serif;margin-top:0;">Interactive Simulations & Labs Gallery</h1>' +
-        '<p style="color:var(--ink-muted);margin-bottom:24px;">All 13 courses include hands-on interactive sandboxes, simulations, timelines, and visualizers running 100% offline.</p>' +
+        '<p style="color:var(--ink-muted);margin-bottom:24px;">All ' + CATALOG.courses.length + ' courses include hands-on interactive sandboxes, simulations, timelines, and visualizers running 100% offline.</p>' +
         sections +
         "</div>";
       return;
@@ -679,7 +689,7 @@
     updateActiveNav("glossary");
 
     var letters = ["ALL", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"];
-    var courseOpts = ['<option value="ALL">All 13 Courses</option>'].concat(
+    var courseOpts = ['<option value="ALL">All ' + CATALOG.courses.length + ' Courses</option>'].concat(
       CATALOG.courses.map(function (c) {
         return '<option value="' + esc(c.slug) + '">' + esc(c.shortTitle) + "</option>";
       })
@@ -688,7 +698,7 @@
     stage.innerHTML =
       '<div class="container">' +
       '<h1 style="font-family:Georgia,serif;margin-top:0;">Unified Master Glossary</h1>' +
-      '<p style="color:var(--ink-muted);">' + GLOSSARY.length.toLocaleString() + " plain-English concepts across all 13 courses, highlighting <strong>" + CATALOG.stats.glossaryBridges + " cross-domain bridge concepts</strong> shared across multiple disciplines.</p>" +
+      '<p style="color:var(--ink-muted);">' + GLOSSARY.length.toLocaleString() + " plain-English concepts across all " + CATALOG.courses.length + " courses, highlighting <strong>" + CATALOG.stats.glossaryBridges + " cross-domain bridge concepts</strong> shared across multiple disciplines.</p>" +
       '<div class="toolbar-row">' +
       '<input type="search" id="gloss-search" class="input-field" style="flex:1;min-width:220px;" placeholder="Filter glossary terms or definitions..." />' +
       '<select id="gloss-course" class="input-field">' + courseOpts + "</select>" +
@@ -783,7 +793,7 @@
     var filterPillar = "ALL";
 
     var svgW = 960;
-    var svgH = Math.max(660, bridges.length * 29 + 60);
+    var svgH = Math.max(760, Math.max(courses.length * 36, bridges.length * 29) + 70);
 
     var coursePos = {};
     courses.forEach(function (c, i) {
@@ -846,8 +856,8 @@
 
       return (
         '<svg class="graph-svg" viewBox="0 0 ' + svgW + " " + svgH + '" role="img" aria-label="Cross-domain knowledge graph">' +
-        '<text x="18" y="20" font-size="11" font-weight="700" fill="var(--ink-muted)">13 COURSES (CLICK TO FOCUS)</text>' +
-        '<text x="668" y="20" font-size="11" font-weight="700" fill="var(--ink-muted)">22 CROSS-DOMAIN BRIDGES</text>' +
+        '<text x="18" y="20" font-size="11" font-weight="700" fill="var(--ink-muted)">' + courses.length + ' COURSES (CLICK TO FOCUS)</text>' +
+        '<text x="668" y="20" font-size="11" font-weight="700" fill="var(--ink-muted)">' + bridges.length + ' CROSS-DOMAIN BRIDGES</text>' +
         edgesSvg.join("") +
         courseNodes +
         bridgeNodes +
@@ -908,7 +918,7 @@
     stage.innerHTML =
       '<div class="container">' +
       '<h1 style="font-family:Georgia,serif;margin-top:0;">Interactive Knowledge Graph</h1>' +
-      '<p style="color:var(--ink-muted);">Click any Course or Bridge Concept to inspect how ideas weave across Physics, Math, Computation, Neuroscience, Philosophy, History, and Rhetoric.</p>' +
+      '<p style="color:var(--ink-muted);">Click any Course or Bridge Concept to inspect how ideas weave across Math, Computing &amp; AI, Physics, Chemistry, Biology, Psychology, Economics, History, and Rhetoric.</p>' +
       '<div class="toolbar-row" id="graph-pillar-bar">' + pillarBtns + "</div>" +
       '<div class="graph-layout">' +
       '<div class="graph-canvas-wrap" id="graph-canvas-wrap"></div>' +
@@ -995,7 +1005,7 @@
     stage.innerHTML =
       '<div class="container-narrow">' +
       '<h1 style="font-family:Georgia,serif;margin-top:0;">Interdisciplinary Learning Paths</h1>' +
-      '<p style="color:var(--ink-muted);margin-bottom:24px;">Five curated routes weaving across the 4 Pillars so ideas reinforce each other naturally.</p>' +
+      '<p style="color:var(--ink-muted);margin-bottom:24px;">' + CATALOG.learningPaths.length + ' curated routes weaving across all ' + CATALOG.pillars.length + ' Pillars so ideas reinforce each other naturally.</p>' +
       cards +
       "</div>";
   }
@@ -1006,7 +1016,7 @@
     activeReaderContext = null;
     updateActiveNav("flashcards");
 
-    var courseOpts = ['<option value="ALL">All 13 Courses</option>'].concat(
+    var courseOpts = ['<option value="ALL">All ' + CATALOG.courses.length + ' Courses</option>'].concat(
       CATALOG.courses.map(function (c) {
         return '<option value="' + esc(c.slug) + '">' + esc(c.shortTitle) + "</option>";
       })
@@ -1015,7 +1025,7 @@
     stage.innerHTML =
       '<div class="container-narrow">' +
       '<h1 style="font-family:Georgia,serif;margin-top:0;">Spaced-Review Flashcards</h1>' +
-      '<p style="color:var(--ink-muted);">Built from all 13 glossaries plus quizzes (' + FLASHCARDS.length.toLocaleString() + ' cards). Press <kbd>Space</kbd> to flip, <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> to rate.</p>' +
+      '<p style="color:var(--ink-muted);">Built from all ' + CATALOG.courses.length + ' glossaries plus quizzes (' + FLASHCARDS.length.toLocaleString() + ' cards). Press <kbd>Space</kbd> to flip, <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> to rate.</p>' +
       '<div class="toolbar-row">' +
       '<select id="fc-course" class="input-field">' + courseOpts + "</select>" +
       '<select id="fc-mode" class="input-field">' +

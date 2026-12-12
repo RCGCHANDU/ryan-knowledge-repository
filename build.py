@@ -54,10 +54,19 @@ def strip_md_inline(text: str) -> str:
     t = re.sub(r"\$\$[\s\S]*?\$\$", " ", t)
     t = re.sub(r"`([^`]+)`", r"\1", t)
     t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
-    t = re.sub(r"[*_~#>]+", "", t)
+    t = re.sub(r"(?m)^>\s*", "", t)
+    t = re.sub(r"[*_~#]+", "", t)
     t = re.sub(r"\\\$", "$", t)
     t = re.sub(r"\s+", " ", t).strip()
     return t
+
+
+def clean_heading_text(raw_restored: str) -> str:
+    s = re.sub(r"</?(?:code|span|strong|em|del|a|sub|sup|kbd)[^>]*>", "", raw_restored, flags=re.I)
+    s = html.unescape(s)
+    s = re.sub(r"\$\$([^$]+)\$\$", r"\1", s)
+    s = re.sub(r"\$([^$]+)\$", r"\1", s)
+    return strip_md_inline(s)
 
 
 def extract_title_and_summary(md_text: str, fallback: str) -> tuple[str, str]:
@@ -122,11 +131,20 @@ def looks_like_inline_math(inner: str, next_char: str) -> bool:
 
 
 class MarkdownCompiler:
-    def __init__(self, course_slug: str, chapter_rel: str, chapter_map: dict[str, str]):
+    def __init__(
+        self,
+        course_slug: str,
+        chapter_rel: str,
+        chapter_map: dict[str, str],
+        content_dir: str = "",
+        disable_inline_math: bool = False,
+    ):
         self.course_slug = course_slug
         self.chapter_rel = chapter_rel
         self.chapter_dir = Path(chapter_rel).parent
         self.chapter_map = chapter_map
+        self.content_dir = content_dir.strip("/")
+        self.disable_inline_math = disable_inline_math
         self.toc: list[dict[str, Any]] = []
         self.used_ids: set[str] = set()
         self.placeholders: dict[str, str] = {}
@@ -189,8 +207,9 @@ class MarkdownCompiler:
 
         text = icode_re.sub(repl_icode, text)
 
-        # 4. Inline math $...$ with currency-safe matching
-        # Walk line by line so multi-currency prose on one line is evaluated accurately
+        # 4. Inline math $...$ with currency-safe matching (optional skip for currency-heavy courses)
+        if self.disable_inline_math:
+            return text
         out_lines = []
         for line in text.splitlines():
             out_lines.append(self._protect_inline_math_line(line))
@@ -239,6 +258,13 @@ class MarkdownCompiler:
         base_part, anchor = (url.split("#", 1) + [""])[:2]
         if base_part.lower().endswith(".html"):
             return f"#/labs/{self.course_slug}", False, ""
+        if base_part.lower().endswith(".py") and self.content_dir:
+            norm_py = os.path.normpath(os.path.join(str(self.chapter_dir), base_part)).replace("\\", "/")
+            if norm_py.startswith("./"):
+                norm_py = norm_py[2:]
+            if (REPO_ROOT / self.content_dir / norm_py).is_file():
+                return f"./{self.content_dir}/{norm_py}", True, ""
+            return "./build.py", True, ""
         if base_part.lower().endswith(".md"):
             norm_rel = os.path.normpath(os.path.join(str(self.chapter_dir), base_part)).replace("\\", "/")
             if norm_rel.startswith("./"):
@@ -511,7 +537,7 @@ class MarkdownCompiler:
             if h_m:
                 level = len(h_m.group(1))
                 raw_title = h_m.group(2)
-                plain_title = strip_md_inline(self._restore_placeholders(raw_title))
+                plain_title = clean_heading_text(self._restore_placeholders(raw_title))
                 hid = slugify(plain_title, self.used_ids)
                 if collect_toc and level in (2, 3):
                     self.toc.append({"level": level, "id": hid, "text": plain_title})
@@ -684,35 +710,47 @@ def extract_course_glossary(course: dict[str, Any], content_dir: Path, chapter_m
             })
 
     bullet_re = re.compile(r"^(?:-|\*|\d+\.)\s+\*\*(.+?)\*\*\s*(.*)$")
-    sub_bullet_re = re.compile(r"^\s+(?:-|\*)\s+(.*)$")
+    sub_bullet_re = re.compile(r"^\s*(?:-|\*)\s+(.*)$")
+    def_col = int(course.get("glossaryDefCol", 1))
     pending_term: str | None = None
     pending_parts: list[str] = []
     pending_ref: str = ""
+    heading_term_mode = False
 
     def flush_pending() -> None:
-        nonlocal pending_term, pending_parts, pending_ref
+        nonlocal pending_term, pending_parts, pending_ref, heading_term_mode
         if pending_term and pending_parts:
             add_entry(pending_term, " ".join(pending_parts), pending_ref)
         pending_term = None
         pending_parts = []
         pending_ref = ""
+        heading_term_mode = False
 
     for line in section_lines:
         s = line.strip()
         if not s:
             continue
 
-        # Indented sub-bullets (e.g. Institutional History Definition / Everyday Analogy / Historical Example)
-        if line.startswith(("  ", "\t")):
+        # Indented sub-bullets OR direct sub-bullets under a ### Term heading
+        is_indented = line.startswith(("  ", "\t"))
+        if is_indented or (heading_term_mode and pending_term and (s.startswith("- ") or s.startswith("* "))):
             if pending_term:
                 sm = sub_bullet_re.match(line)
                 sub_raw = sm.group(1).strip() if sm else s
-                # Extract [Part X](...) links into pending_ref before stripping
-                refs_found = re.findall(r"\[(Part\s+\d+[^]]*)\]\([^)]+\)", sub_raw)
+                # Extract [Part X](...) or [Module X](...) links into pending_ref before stripping
+                refs_found = re.findall(r"\[((?:Part|Module|Unit|Ch(?:apter)?)\s+\d+[^]]*)\]\([^)]+\)", sub_raw, re.I)
                 if refs_found and not pending_ref:
                     pending_ref = ", ".join(dict.fromkeys(refs_found))
                 sub_clean = strip_md_inline(sub_raw)
-                sub_clean = re.sub(r"^Definition:\s*", "", sub_clean, flags=re.I)
+                # Skip pronunciation lines in Evolutionary Biology glossary
+                if re.match(r"^Pronunciation:\s*", sub_clean, re.I):
+                    continue
+                m_mod = re.match(r"^(?:Module|Unit|Part|Chapter):\s*(.+)$", sub_clean, re.I)
+                if m_mod:
+                    if not pending_ref:
+                        pending_ref = m_mod.group(1).strip()
+                    continue
+                sub_clean = re.sub(r"^(?:Definition|Plain-English Definition|Meaning):\s*", "", sub_clean, flags=re.I)
                 sub_clean = re.sub(r"\s*\((?:Part\s+\d+[^)]*)\)\.?\s*$", ".", sub_clean).strip()
                 if sub_clean:
                     pending_parts.append(sub_clean)
@@ -720,6 +758,17 @@ def extract_course_glossary(course: dict[str, Any], content_dir: Path, chapter_m
 
         if s.startswith("#"):
             flush_pending()
+            hm3 = re.match(r"^###\s+(.+?)\s*$", s)
+            if hm3:
+                htxt3 = clean_term_display(hm3.group(1))
+                is_letter_or_module = bool(
+                    re.match(r"^(?:[A-Z0-9](?:\s*[–-]\s*[A-Z0-9])?|Module\s+\d+.*)$", htxt3, re.I)
+                )
+                if htxt3 and not is_letter_or_module:
+                    pending_term = hm3.group(1).strip()
+                    pending_parts = []
+                    pending_ref = ""
+                    heading_term_mode = True
             continue
 
         # Format 1 & 2: Top-level bullet or numbered "**Term** ..."
@@ -736,21 +785,30 @@ def extract_course_glossary(course: dict[str, Any], content_dir: Path, chapter_m
                 pending_term = raw_term
                 pending_parts = []
                 pending_ref = ""
+                heading_term_mode = False
             continue
 
-        # Format 3: Pipe table row "| **Term** | Definition | ... |"
+        # Format 3: Pipe table row "| **Term** | ... | Definition | ... |"
         if s.startswith("|") and "**" in s:
             flush_pending()
             cells = [c.strip() for c in s.strip("|").split("|")]
-            if len(cells) >= 2:
+            if len(cells) > def_col:
                 c0 = cells[0]
-                if c0.lower() in ("term", "concept", "symbol", "**term**") or set(c0) <= set("-: "):
+                c0_low = c0.lower()
+                if c0_low.startswith(("term", "concept", "symbol", "**term")) or set(c0) <= set("-: "):
                     continue
                 m_t = re.match(r"^\*\*(.+?)\*\*(.*)$", c0)
                 if m_t:
                     raw_t = m_t.group(1) + (" " + m_t.group(2).strip() if m_t.group(2).strip() else "")
-                    ref = strip_md_inline(cells[2]) if len(cells) >= 3 else ""
-                    add_entry(raw_t, cells[1], ref)
+                    # For Ecology 4-col tables, col 0 has "(M1)", col 3 has hook; pick trailing ref cleanly
+                    ref = ""
+                    if def_col == 1 and len(cells) >= 3:
+                        ref = strip_md_inline(cells[2])
+                    elif def_col >= 2:
+                        ref_m = re.search(r"\(([A-Z]\d+(?:,\s*[A-Z]?\d+)*)\)$", raw_t)
+                        if ref_m:
+                            ref = ref_m.group(1)
+                    add_entry(raw_t, cells[def_col], ref)
 
     flush_pending()
     return entries
@@ -777,7 +835,7 @@ def build_flashcards(
             parts = [f"[{e['courseTitle']}] {e['definition']}" for e in item["entries"][:3]]
             back = "\n\n".join(parts)
         cards.append({
-            "id": f"gl-{cid}",
+            "id": f"gl-{item['id']}",
             "kind": "glossary",
             "front": item["term"],
             "back": back,
@@ -789,8 +847,13 @@ def build_flashcards(
         cid += 1
 
     # 2. Neuroscience quizzes.json
-    neuro_quiz_path = REPO_ROOT / "content" / "pillar-3-mind-brain-truth" / "neuroscience" / "quizzes.json"
-    if neuro_quiz_path.exists():
+    neuro_meta = course_meta_map.get("neuroscience")
+    neuro_quiz_path = (
+        REPO_ROOT / neuro_meta["contentDir"] / neuro_meta["quizFile"]
+        if neuro_meta and neuro_meta.get("quizFile")
+        else None
+    )
+    if neuro_quiz_path and neuro_quiz_path.exists():
         nq = json.loads(neuro_quiz_path.read_text(encoding="utf-8"))
         for fc in nq.get("flashcards", []):
             front = fc.get("front") or fc.get("question") or ""
@@ -801,7 +864,7 @@ def build_flashcards(
                     "kind": "quiz",
                     "front": front.strip(),
                     "back": back.strip(),
-                    "pillar": "pillar-3-mind-brain-truth",
+                    "pillar": neuro_meta["pillar"],
                     "courses": ["neuroscience"],
                     "isBridge": False,
                     "hint": "Neuroscience Concept Card",
@@ -822,7 +885,7 @@ def build_flashcards(
                         "kind": "quiz",
                         "front": qtext,
                         "back": back,
-                        "pillar": "pillar-3-mind-brain-truth",
+                        "pillar": neuro_meta["pillar"],
                         "courses": ["neuroscience"],
                         "isBridge": False,
                         "hint": f"Neuroscience Part {ch.get('part', '')}",
@@ -1003,6 +1066,12 @@ def write_docs(
 
     (REPO_ROOT / "INDEX.md").write_text("\n".join(lines), encoding="utf-8")
 
+    pillar_lines = []
+    for p in manifest["pillars"]:
+        cnames = ", ".join(course_meta_map[cs]["shortTitle"] for cs in p["courses"] if cs in course_meta_map)
+        pillar_lines.append(f"- **{p['title']}:** {cnames}")
+    pillars_md = "\n".join(pillar_lines)
+
     readme = f"""# {manifest['site']['title']}
 
 {manifest['site']['subtitle']}
@@ -1017,22 +1086,19 @@ def write_docs(
 
 ```text
 ryan-knowledge-repository/
-├── index.html          # Unified offline-first web portal
-├── INDEX.md            # Auto-generated Markdown catalog of all 174 chapters & 13 labs
+├── index.html          # Unified offline-first web portal + PWA shell
+├── INDEX.md            # Auto-generated Markdown catalog of all {stats['chapters']} chapters & {stats['labs']} labs
 ├── courses.json        # Declarative manifest (pillars, courses, learning paths, concept bridges)
 ├── build.py            # Reproducible stdlib-only Python generator
-├── content/            # Organized 4-pillar Markdown library ({stats['chapters']} chapters, ~{stats['words']:,} words)
-├── labs/               # Offline-bundled copies of all 13 interactive HTML labs + embed-bridge.js
-├── site/               # SPA assets, local KaTeX + Mermaid v10 vendor libs, compiled JS bundles
-└── tests/              # Automated build, link, math, glossary, and offline checks
+├── content/            # Organized {stats['pillars']}-pillar Markdown library ({stats['chapters']} chapters, ~{stats['words']:,} words)
+├── labs/               # Offline-bundled copies of all {stats['labs']} interactive HTML labs + embed-bridge.js
+├── site/               # SPA assets, sync, local KaTeX + Mermaid v10 vendor libs, compiled JS bundles
+└── tests/              # Automated build, link, math, glossary, privacy, and offline checks
 ```
 
-## The 4 Pillars
+## The {stats['pillars']} Pillars
 
-- **Pillar I — Formal & Analytical Engines:** Mathematics, Computation & Information Theory, Probability/Causal Inference/Decision Theory, Game Theory
-- **Pillar II — Physical & Complex Systems:** Theoretical Physics, Systems Dynamics
-- **Pillar III — Mind, Brain & Truth:** Neuroscience, Psychology, Cognitive Sciences & Applied Epistemology, Philosophy
-- **Pillar IV — Society, History & Expression:** World History, History & Institutional Dynamics, Rhetoric, Writing & Negotiation
+{pillars_md}
 
 ## Deploy to GitHub Pages (Access Anywhere & Any Device)
 
@@ -1044,7 +1110,7 @@ This repository includes `.nojekyll`, a **GitHub Actions** workflow ([`.github/w
 4. **Install on Phone / Tablet:** Open that URL in Safari (iOS/iPadOS) or Chrome/Edge (Android/Desktop) and tap **Add to Home Screen / Install** to read and practice offline anytime.
 5. **Sync Across Devices:** Use **Dashboard → Cross-Device Sync** to move progress either with a zero-login **Quick Sync Code** (`RKR1:...`) or via an optional **Private GitHub Gist** token (kept strictly in each browser's `localStorage`).
 
-## Adding a 14th Course
+## Adding Another Course
 
 1. Place the course's Markdown chapters under `content/<pillar>/<new-slug>/` and its interactive lab HTML under `labs/<new-slug>/index.html`.
 2. Add `<script src="../embed-bridge.js" data-rkr-lab="<new-slug>"></script>` before `</body>` in the lab HTML.
@@ -1094,6 +1160,29 @@ def build() -> dict[str, Any]:
             used_ch_slugs.add(cs)
             chapter_map[rel] = cs
 
+        parent_dirs = {Path(rel).parent.as_posix() for rel in chapter_order}
+        use_sections = len(parent_dirs) >= 2
+
+        def humanize_section(rel_str: str) -> str:
+            if not use_sections:
+                return ""
+            pdir = Path(rel_str).parent.as_posix()
+            if pdir in ("", "."):
+                return "Overview"
+            if pdir == "chapters":
+                return "Core Chapters"
+            if pdir == "units":
+                return "Core Units"
+            if pdir == "reference":
+                return "Reference & Toolkits"
+            m_part = re.match(r"^part(\d+)[-_](.+)$", pdir, re.I)
+            if m_part:
+                return f"Part {m_part.group(1)} · {m_part.group(2).replace('-', ' ').title()}"
+            m_num = re.match(r"^(\d+)[-_](.+)$", pdir)
+            if m_num:
+                return f"{m_num.group(1)} · {m_num.group(2).replace('-', ' ').title()}"
+            return pdir.replace("-", " ").replace("_", " ").title()
+
         compiled_chapters: list[dict[str, Any]] = []
         for idx, rel in enumerate(chapter_order):
             md_path = content_dir / rel
@@ -1106,7 +1195,13 @@ def build() -> dict[str, Any]:
             total_words += words
             read_mins = max(2, round(words / 210))
 
-            compiler = MarkdownCompiler(slug, rel, chapter_map)
+            compiler = MarkdownCompiler(
+                slug,
+                rel,
+                chapter_map,
+                content_dir=course["contentDir"],
+                disable_inline_math=bool(course.get("disableInlineMath", False)),
+            )
             ch_html, toc = compiler.compile(md_text)
             plain_text = strip_md_inline(md_text)
 
@@ -1114,6 +1209,7 @@ def build() -> dict[str, Any]:
                 "index": idx + 1,
                 "slug": ch_slug,
                 "relPath": rel,
+                "section": humanize_section(rel),
                 "courseSlug": slug,
                 "pillar": course["pillar"],
                 "title": title,
@@ -1189,6 +1285,7 @@ def build() -> dict[str, Any]:
                 "index": ch["index"],
                 "slug": ch["slug"],
                 "relPath": ch["relPath"],
+                "section": ch.get("section", ""),
                 "title": ch["title"],
                 "summary": ch["summary"],
                 "wordCount": ch["wordCount"],
@@ -1235,6 +1332,7 @@ def build() -> dict[str, Any]:
                 {
                     "index": x["index"],
                     "slug": x["slug"],
+                    "section": x.get("section", ""),
                     "title": x["title"],
                     "summary": x["summary"],
                     "wordCount": x["wordCount"],

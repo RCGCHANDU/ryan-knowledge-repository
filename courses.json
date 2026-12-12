@@ -1,41 +1,59 @@
 {
   "site": {
     "title": "Ryan's Knowledge Repository",
-    "subtitle": "Unified 4-Pillar Polymath Library — 13 Courses, 174 Chapters, Interactive Labs & Cross-Domain Synthesis",
-    "version": "1.0.0"
+    "subtitle": "Unified 5-Pillar Polymath Library — 21 Courses, 302 Chapters, Interactive Labs & Cross-Domain Synthesis",
+    "version": "2.0.0"
   },
   "pillars": [
     {
       "id": "pillar-1-formal-engines",
-      "title": "Pillar I — Formal & Analytical Engines",
-      "shortTitle": "Formal Engines",
-      "description": "The mathematical, computational, probabilistic, causal, and strategic foundations for modeling truth, uncertainty, and incentives.",
+      "title": "Pillar I — Formal, Computing & Analytical Engines",
+      "shortTitle": "Formal & Computing",
+      "description": "Mathematics, computation theory, software & AI engineering, probability, causality, decision theory, and strategic game theory.",
       "accent": "#2563eb",
       "accentDark": "#60a5fa",
       "icon": "∑",
       "courses": [
         "mathematics",
         "computation-info",
+        "applied-computing-ai",
         "probability-causality-decisions",
         "game-theory"
       ]
     },
     {
       "id": "pillar-2-physical-complex-systems",
-      "title": "Pillar II — Physical & Complex Systems",
-      "shortTitle": "Physical & Systems",
-      "description": "From mechanics, relativity, and quantum fields to stocks, flows, feedback loops, nonlinear tipping points, and system leverage.",
+      "title": "Pillar II — Matter, Energy & Complex Systems",
+      "shortTitle": "Matter & Systems",
+      "description": "From theoretical physics, chemistry, and material science to planetary Earth/energy systems and feedback dynamics.",
       "accent": "#0d9488",
       "accentDark": "#2dd4bf",
       "icon": "⚛",
       "courses": [
         "theoretical-physics",
+        "chemistry",
+        "material-science",
+        "earth-energy-systems",
         "systems-dynamics"
       ]
     },
     {
-      "id": "pillar-3-mind-brain-truth",
-      "title": "Pillar III — Mind, Brain & Truth",
+      "id": "pillar-3-life-evolution-biosphere",
+      "title": "Pillar III — Life, Evolution & Biosphere",
+      "shortTitle": "Life & Biosphere",
+      "description": "DNA and molecular genetics, evolutionary mechanisms and the tree of life, and ecosystems, biodiversity, and planetary sustainability.",
+      "accent": "#16a34a",
+      "accentDark": "#4ade80",
+      "icon": "🧬",
+      "courses": [
+        "genetics",
+        "evolutionary-biology",
+        "ecology"
+      ]
+    },
+    {
+      "id": "pillar-4-mind-brain-truth",
+      "title": "Pillar IV — Mind, Brain & Truth",
       "shortTitle": "Mind & Truth",
       "description": "How biological neurons give rise to perception, memory, behavior, bias, rigorous epistemology, and 2,600 years of philosophy.",
       "accent": "#7c3aed",
@@ -49,16 +67,17 @@
       ]
     },
     {
-      "id": "pillar-4-society-history-expression",
-      "title": "Pillar IV — Society, History & Expression",
-      "shortTitle": "Society & Expression",
-      "description": "How human societies evolved, why institutions succeed or fail, and how clear writing, rhetoric, and negotiation move people.",
+      "id": "pillar-5-society-economy-expression",
+      "title": "Pillar V — Society, Economy & Expression",
+      "shortTitle": "Society & Economy",
+      "description": "World history, institutional rules, micro/macroeconomics and markets, and clear writing, rhetoric, and negotiation.",
       "accent": "#d97706",
       "accentDark": "#fbbf24",
       "icon": "🏛",
       "courses": [
         "world-history",
         "institutional-history",
+        "economics",
         "rhetoric-writing-negotiation"
       ]
     }
@@ -123,6 +142,63 @@
         "chapters/13_kolmogorov_algorithmic_info.md",
         "chapters/14_crypto_physics_quantum.md",
         "chapters/15_big_map_glossary.md"
+      ]
+    },
+    {
+      "slug": "applied-computing-ai",
+      "pillar": "pillar-1-formal-engines",
+      "title": "Applied Computing & Modern AI",
+      "shortTitle": "Applied Computing & AI",
+      "tagline": "From hardware, OS, data structures, databases, cloud, DevOps, and system design to ML, CNNs, Transformers, LLMs, RAG, and AI agents (plus 7 runnable Python labs).",
+      "contentDir": "content/pillar-1-formal-engines/applied-computing-ai",
+      "labDir": "labs/applied-computing-ai",
+      "labTitle": "Applied Computing & AI Interactive Portal",
+      "labDescription": "Full-stack layer explorer, binary/UTF-8 playground, Big-O race visualizer, ML loss playground, and self-attention inspector.",
+      "labType": "standalone",
+      "glossaryFile": "00-start-here/03-plain-english-glossary.md",
+      "glossaryHeading": "# 0.3 — The Plain-English A-to-Z Glossary",
+      "prerequisites": ["computation-info"],
+      "chapterOrder": [
+        "README.md",
+        "00-start-here/01-the-big-map.md",
+        "00-start-here/02-how-to-learn-without-overwhelm.md",
+        "00-start-here/03-plain-english-glossary.md",
+        "00-start-here/04-12-month-builder-roadmap.md",
+        "01-inside-the-machine/01-electricity-binary-and-data.md",
+        "01-inside-the-machine/02-logic-gates-and-boolean-magic.md",
+        "01-inside-the-machine/03-cpu-memory-storage-and-gpu.md",
+        "01-inside-the-machine/04-operating-systems-and-command-line.md",
+        "02-programming-and-algorithms/01-programming-languages-and-core-concepts.md",
+        "02-programming-and-algorithms/02-data-structures-organizing-information.md",
+        "02-programming-and-algorithms/03-algorithms-and-big-o-intuition.md",
+        "03-networks-data-cloud-security/01-how-the-internet-works.md",
+        "03-networks-data-cloud-security/02-databases-sql-and-nosql.md",
+        "03-networks-data-cloud-security/03-cloud-containers-and-distributed-systems.md",
+        "03-networks-data-cloud-security/04-cybersecurity-and-cryptography.md",
+        "04-software-engineering-core/01-software-lifecycle-and-agile.md",
+        "04-software-engineering-core/02-clean-code-modularity-and-refactoring.md",
+        "04-software-engineering-core/03-software-architecture-and-design-patterns.md",
+        "04-software-engineering-core/04-system-design-at-real-scale.md",
+        "05-engineering-craft-and-devops/01-git-github-and-team-workflow.md",
+        "05-engineering-craft-and-devops/02-testing-debugging-and-observability.md",
+        "05-engineering-craft-and-devops/03-devops-cicd-and-production-ops.md",
+        "05-engineering-craft-and-devops/04-ux-accessibility-and-engineering-ethics.md",
+        "06-ai-and-math-intuition/01-what-ai-is-search-rules-vs-learning.md",
+        "06-ai-and-math-intuition/02-friendly-math-for-ai.md",
+        "07-classical-machine-learning/01-how-machines-learn-from-data.md",
+        "07-classical-machine-learning/02-supervised-learning.md",
+        "07-classical-machine-learning/03-unsupervised-learning-and-recommenders.md",
+        "07-classical-machine-learning/04-reinforcement-learning.md",
+        "07-classical-machine-learning/05-evaluating-models-without-getting-fooled.md",
+        "08-deep-learning/01-neural-networks-and-backpropagation.md",
+        "08-deep-learning/02-computer-vision-and-cnns.md",
+        "08-deep-learning/03-sequences-embeddings-and-language-before-transformers.md",
+        "09-modern-ai-llms-agents/01-transformers-and-self-attention.md",
+        "09-modern-ai-llms-agents/02-large-language-models-and-alignment.md",
+        "09-modern-ai-llms-agents/03-diffusion-multimodal-and-audio-ai.md",
+        "09-modern-ai-llms-agents/04-applied-ai-rag-tools-and-agents.md",
+        "09-modern-ai-llms-agents/05-mlops-ai-safety-and-your-future.md",
+        "labs/README.md"
       ]
     },
     {
@@ -224,6 +300,104 @@
       ]
     },
     {
+      "slug": "chemistry",
+      "pillar": "pillar-2-physical-complex-systems",
+      "title": "Complete Chemistry",
+      "shortTitle": "Chemistry",
+      "tagline": "Atoms, quantum orbitals, chemical bonding, stoichiometry, thermodynamics, kinetics, equilibrium, electrochemistry, organic chemistry, and biochemistry.",
+      "contentDir": "content/pillar-2-physical-complex-systems/chemistry",
+      "labDir": "labs/chemistry",
+      "labTitle": "Chemistry Interactive Study Labs",
+      "labDescription": "Atomic shell & periodic explorer, molecular geometry builder, stoichiometry balancer, reaction kinetics/equilibrium simulator, and pH titration lab.",
+      "labType": "embedded-tab",
+      "glossaryFile": "reference/complete-glossary.md",
+      "glossaryHeading": "# Complete Chemistry Glossary (A to Z)",
+      "prerequisites": ["mathematics"],
+      "chapterOrder": [
+        "00_START_HERE_ROADMAP.md",
+        "part1-foundations/ch01-what-is-matter.md",
+        "part1-foundations/ch02-inside-the-atom.md",
+        "part1-foundations/ch03-electrons-and-quantum-hotel.md",
+        "part1-foundations/ch04-periodic-table-secret-code.md",
+        "part2-bonding/ch05-chemical-bonds.md",
+        "part2-bonding/ch06-chemical-formulas-and-naming.md",
+        "part2-bonding/ch07-molecular-shapes-and-lewis.md",
+        "part2-bonding/ch08-intermolecular-forces-and-phases.md",
+        "part3-reactions/ch09-the-mole-and-counting-atoms.md",
+        "part3-reactions/ch10-chemical-equations-and-reaction-types.md",
+        "part3-reactions/ch11-stoichiometry-and-solutions.md",
+        "part4-physical/ch12-thermochemistry-and-thermodynamics.md",
+        "part4-physical/ch13-chemical-kinetics.md",
+        "part4-physical/ch14-chemical-equilibrium.md",
+        "part4-physical/ch15-acids-bases-and-electrochemistry.md",
+        "part5-organic/ch16-carbon-and-hydrocarbons.md",
+        "part5-organic/ch17-functional-groups.md",
+        "part5-organic/ch18-organic-reactions-and-polymers.md",
+        "part6-frontiers/ch19-biochemistry.md",
+        "part6-frontiers/ch20-inorganic-and-coordination-chemistry.md",
+        "part6-frontiers/ch21-nuclear-chemistry.md",
+        "part6-frontiers/ch22-analytical-environmental-and-green-chemistry.md",
+        "part7-mastery/ch23-how-chemists-think-and-everyday-mysteries.md",
+        "part7-mastery/ch24-grand-unified-chemistry-and-final-quest.md",
+        "reference/math-survival-kit.md",
+        "reference/chemistry-cheat-sheets.md",
+        "reference/complete-glossary.md"
+      ]
+    },
+    {
+      "slug": "material-science",
+      "pillar": "pillar-2-physical-complex-systems",
+      "title": "Material Science",
+      "shortTitle": "Material Science",
+      "tagline": "Atomic Lego, crystal defects, phase diagrams, stress-strain mechanics, metals/ceramics/polymers/composites/semiconductors, and smart processing.",
+      "contentDir": "content/pillar-2-physical-complex-systems/material-science",
+      "labDir": "labs/material-science",
+      "labTitle": "Material Science Interactive Labs & Quizzes",
+      "labDescription": "Crystal lattice & defect explorer, interactive phase diagram explorer, stress-strain tensile tester, band gap simulator, and mastery quizzes.",
+      "labType": "embedded-tab",
+      "glossaryFile": "reference/glossary.md",
+      "glossaryHeading": "# Plain-English A–Z Material Science Glossary",
+      "prerequisites": ["chemistry", "theoretical-physics"],
+      "chapterOrder": [
+        "00-START-HERE.md",
+        "units/unit-01-big-picture-and-atomic-lego.md",
+        "units/unit-02-crystals-glass-and-imperfections.md",
+        "units/unit-03-atoms-on-the-move-and-phase-diagrams.md",
+        "units/unit-04-push-pull-bend-and-break.md",
+        "units/unit-05-five-great-families.md",
+        "units/unit-06-invisible-superpowers.md",
+        "units/unit-07-real-world-processing-and-future.md",
+        "reference/kitchen-labs.md",
+        "reference/mastery-quizzes.md",
+        "reference/glossary.md"
+      ]
+    },
+    {
+      "slug": "earth-energy-systems",
+      "pillar": "pillar-2-physical-complex-systems",
+      "title": "Earth & Energy Systems",
+      "shortTitle": "Earth & Energy",
+      "tagline": "Solar radiation, plate tectonics, atmosphere & ocean circulation, biogeochemical cycles, climate feedbacks, and human energy transitions.",
+      "contentDir": "content/pillar-2-physical-complex-systems/earth-energy-systems",
+      "labDir": "labs/earth-energy-systems",
+      "labTitle": "Earth & Energy Interactive Lab",
+      "labDescription": "Planetary albedo & greenhouse energy balance simulator, clean energy mix planner, and carbon cycle flux sandbox.",
+      "labType": "standalone",
+      "glossaryFile": "07-master-synthesis-and-challenges.md",
+      "glossaryHeading": "## Part 3: The Plain-English Jargon Decoder (60 Key Terms by Module)",
+      "prerequisites": ["theoretical-physics", "chemistry"],
+      "chapterOrder": [
+        "00-start-here-roadmap.md",
+        "01-energy-and-sun.md",
+        "02-geosphere-internal-engine.md",
+        "03-atmosphere-hydrosphere.md",
+        "04-biosphere-cycles.md",
+        "05-climate-feedbacks.md",
+        "06-human-energy-systems.md",
+        "07-master-synthesis-and-challenges.md"
+      ]
+    },
+    {
       "slug": "systems-dynamics",
       "pillar": "pillar-2-physical-complex-systems",
       "title": "Systems Dynamics for Beginners",
@@ -254,12 +428,95 @@
       ]
     },
     {
+      "slug": "genetics",
+      "pillar": "pillar-3-life-evolution-biosphere",
+      "title": "Complete Genetics",
+      "shortTitle": "Genetics",
+      "tagline": "DNA structure, transcription & translation, Mendelian & non-Mendelian inheritance, mutations, population genetics, genomics, and CRISPR.",
+      "contentDir": "content/pillar-3-life-evolution-biosphere/genetics",
+      "labDir": "labs/genetics",
+      "labTitle": "Genetics Interactive Lab",
+      "labDescription": "DNA-to-protein codon translator, interactive Punnett square & pedigree builder, allele drift simulator, and mastery puzzles.",
+      "labType": "standalone",
+      "glossaryFile": "08-mastery-challenges-and-glossary.md",
+      "glossaryHeading": "## 4. Complete A-to-Z Genetics Glossary",
+      "prerequisites": ["chemistry"],
+      "chapterOrder": [
+        "00-roadmap.md",
+        "01-dna-and-chromosomes.md",
+        "02-copying-and-reading-dna.md",
+        "03-mendelian-inheritance.md",
+        "04-beyond-mendel.md",
+        "05-mutations-and-variation.md",
+        "06-population-genetics-and-evolution.md",
+        "07-biotech-genomics-and-crispr.md",
+        "08-mastery-challenges-and-glossary.md"
+      ]
+    },
+    {
+      "slug": "evolutionary-biology",
+      "pillar": "pillar-3-life-evolution-biosphere",
+      "title": "Evolutionary Biology",
+      "shortTitle": "Evolutionary Biology",
+      "tagline": "Darwin to modern synthesis: natural selection, genetic drift, speciation, the tree of life, evo-devo, coevolution, and human origins.",
+      "contentDir": "content/pillar-3-life-evolution-biosphere/evolutionary-biology",
+      "labDir": "labs/evolutionary-biology",
+      "labTitle": "Evolution Explorer Interactive Lab",
+      "labDescription": "Natural selection & drift simulator, phylogenetic tree explorer, adaptive landscape playground, and evolutionary misconception quizzes.",
+      "labType": "standalone",
+      "glossaryFile": "reference/master-glossary.md",
+      "glossaryHeading": "# Master Glossary of Evolutionary Biology (A–Z)",
+      "prerequisites": ["genetics"],
+      "chapterOrder": [
+        "README.md",
+        "chapters/01-big-idea-and-history.md",
+        "chapters/02-evidence-for-evolution.md",
+        "chapters/03-genetics-and-variation.md",
+        "chapters/04-mechanisms-of-microevolution.md",
+        "chapters/05-speciation-and-tree-of-life.md",
+        "chapters/06-history-of-life-and-evo-devo.md",
+        "chapters/07-behavior-coevolution-and-ecology.md",
+        "chapters/08-human-evolution-and-modern-world.md",
+        "reference/misconceptions-field-guide.md",
+        "reference/master-quiz-and-answer-key.md",
+        "reference/master-glossary.md"
+      ]
+    },
+    {
+      "slug": "ecology",
+      "pillar": "pillar-3-life-evolution-biosphere",
+      "title": "Complete Ecology",
+      "shortTitle": "Ecology",
+      "tagline": "Energy flow and food webs, nutrient cycling, population growth & carrying capacity, symbiosis, Earth's biomes, biodiversity, and conservation.",
+      "contentDir": "content/pillar-3-life-evolution-biosphere/ecology",
+      "labDir": "labs/ecology",
+      "labTitle": "Ecology Interactive Field Lab",
+      "labDescription": "Trophic pyramid & food-web cascade simulator, logistic population & predator-prey graphs, biome explorer, and field quiz.",
+      "labType": "standalone",
+      "glossaryFile": "09-ecology-field-glossary-and-cheat-sheets.md",
+      "glossaryHeading": "## Part 1: Complete A–Z Ecology Field Glossary (85 Essential Terms)",
+      "glossaryDefCol": 2,
+      "prerequisites": ["evolutionary-biology", "earth-energy-systems"],
+      "chapterOrder": [
+        "00-START-HERE-ROADMAP.md",
+        "01-what-is-ecology-and-levels-of-life.md",
+        "02-energy-flow-and-food-webs.md",
+        "03-natures-recycling-cycles.md",
+        "04-populations-how-numbers-grow-and-crash.md",
+        "05-species-interactions-and-communities.md",
+        "06-biomes-and-aquatic-worlds.md",
+        "07-biodiversity-evolution-and-adaptation.md",
+        "08-humans-earth-and-conservation.md",
+        "09-ecology-field-glossary-and-cheat-sheets.md"
+      ]
+    },
+    {
       "slug": "neuroscience",
-      "pillar": "pillar-3-mind-brain-truth",
+      "pillar": "pillar-4-mind-brain-truth",
       "title": "Complete Neuroscience",
       "shortTitle": "Neuroscience",
       "tagline": "From ion channels, action potentials, and brain anatomy to sensory/motor pathways, synaptic plasticity, sleep, emotion, and neurotechnology.",
-      "contentDir": "content/pillar-3-mind-brain-truth/neuroscience",
+      "contentDir": "content/pillar-4-mind-brain-truth/neuroscience",
       "labDir": "labs/neuroscience",
       "labTitle": "Neuroscience Interactive Atlas & Labs",
       "labDescription": "Action potential neuron firing simulator, interactive brain region atlas, synaptic circuit & memory plasticity lab, and diagnostic quiz arena.",
@@ -284,11 +541,11 @@
     },
     {
       "slug": "psychology",
-      "pillar": "pillar-3-mind-brain-truth",
+      "pillar": "pillar-4-mind-brain-truth",
       "title": "Complete Psychology",
       "shortTitle": "Psychology",
       "tagline": "Research methods, conditioning, memory architecture, cognition, motivation, personality, social influence, clinical psychology, and debunked myths.",
-      "contentDir": "content/pillar-3-mind-brain-truth/psychology",
+      "contentDir": "content/pillar-4-mind-brain-truth/psychology",
       "labDir": "labs/psychology",
       "labTitle": "Psychology Interactive Study Labs & Practice",
       "labDescription": "Classical/operant conditioning simulators, Stroop & cognitive bias experiments, memory forgetting curve lab, and active-recall practice.",
@@ -315,11 +572,11 @@
     },
     {
       "slug": "cognitive-epistemology",
-      "pillar": "pillar-3-mind-brain-truth",
+      "pillar": "pillar-4-mind-brain-truth",
       "title": "Cognitive Sciences & Applied Epistemology",
       "shortTitle": "Mind & Truth",
       "tagline": "Attention, heuristics and biases, Bayesian reasoning, scientific causality, digital media literacy, and practical epistemic hygiene.",
-      "contentDir": "content/pillar-3-mind-brain-truth/cognitive-epistemology",
+      "contentDir": "content/pillar-4-mind-brain-truth/cognitive-epistemology",
       "labDir": "labs/cognitive-epistemology",
       "labTitle": "Mind & Truth Interactive Labs",
       "labDescription": "Cognitive bias detectors, Bayesian belief-updating workbench, argument mapping, and epistemic calibration exercises.",
@@ -346,11 +603,11 @@
     },
     {
       "slug": "philosophy",
-      "pillar": "pillar-3-mind-brain-truth",
+      "pillar": "pillar-4-mind-brain-truth",
       "title": "Complete Philosophy",
       "shortTitle": "Philosophy",
       "tagline": "Formal logic, metaphysics, epistemology, ethics, political philosophy, Eastern & global traditions, and famous thought experiments.",
-      "contentDir": "content/pillar-3-mind-brain-truth/philosophy",
+      "contentDir": "content/pillar-4-mind-brain-truth/philosophy",
       "labDir": "labs/philosophy",
       "labTitle": "Philosophy Explorer & Thought Experiment Lab",
       "labDescription": "Interactive thought experiment simulator (Trolley, Ship of Theseus, Experience Machine), global timeline, philosopher map, flashcards & quiz.",
@@ -376,11 +633,11 @@
     },
     {
       "slug": "world-history",
-      "pillar": "pillar-4-society-history-expression",
+      "pillar": "pillar-5-society-economy-expression",
       "title": "World History in Social Sciences",
       "shortTitle": "World History",
       "tagline": "Big-picture human narrative from prehistory and classical empires to global exchange, industrial revolutions, the 20th century, and today.",
-      "contentDir": "content/pillar-4-society-history-expression/world-history",
+      "contentDir": "content/pillar-5-society-economy-expression/world-history",
       "labDir": "labs/world-history",
       "labTitle": "World History Interactive Timeline & Quiz",
       "labDescription": "Cross-civilization interactive anchor-date timeline explorer and active-recall world history mastery quiz.",
@@ -403,11 +660,11 @@
     },
     {
       "slug": "institutional-history",
-      "pillar": "pillar-4-society-history-expression",
+      "pillar": "pillar-5-society-economy-expression",
       "title": "History & Institutional Dynamics",
       "shortTitle": "Institutional Dynamics",
       "tagline": "Why civilizations rise, stall, or collapse through the 6 Institutional Gears: incentives, property rights, information flows, coalitions, and norms.",
-      "contentDir": "content/pillar-4-society-history-expression/institutional-history",
+      "contentDir": "content/pillar-5-society-economy-expression/institutional-history",
       "labDir": "labs/institutional-history",
       "labTitle": "Institutional Dynamics Study Hub & Analyzer",
       "labDescription": "Interactive 6-Gears Institutional Analyzer, cross-era historical map, causal timeline, and diagnostic practice arena.",
@@ -429,12 +686,40 @@
       ]
     },
     {
+      "slug": "economics",
+      "pillar": "pillar-5-society-economy-expression",
+      "title": "Complete Economics",
+      "shortTitle": "Economics",
+      "tagline": "Opportunity cost, supply & demand, market failures, GDP & growth, money & central banking, trade, behavioral finance, and major debates.",
+      "contentDir": "content/pillar-5-society-economy-expression/economics",
+      "labDir": "labs/economics",
+      "labTitle": "Economics Interactive Simulators & Quiz",
+      "labDescription": "Supply & demand equilibrium shifter, price-floor/ceiling deadweight-loss lab, monetary policy simulator, and mastery quizzes.",
+      "labType": "embedded-tab",
+      "glossaryFile": "glossary.md",
+      "glossaryHeading": "# Master Economics Glossary",
+      "disableInlineMath": true,
+      "prerequisites": ["mathematics", "game-theory"],
+      "chapterOrder": [
+        "README.md",
+        "chapters/01-foundations.md",
+        "chapters/02-supply-demand-markets.md",
+        "chapters/03-firms-competition-failures.md",
+        "chapters/04-macro-gdp-growth.md",
+        "chapters/05-money-banking-policy.md",
+        "chapters/06-international-trade-finance.md",
+        "chapters/07-modern-behavioral-finance.md",
+        "chapters/08-history-debates-capstone.md",
+        "glossary.md"
+      ]
+    },
+    {
       "slug": "rhetoric-writing-negotiation",
-      "pillar": "pillar-4-society-history-expression",
+      "pillar": "pillar-5-society-economy-expression",
       "title": "Mastering Rhetoric, Writing & Negotiation",
       "shortTitle": "Rhetoric & Negotiation",
       "tagline": "Classical rhetoric and fallacy defense, crystal-clear writing craft, and principled win-win negotiation united into one communication OS.",
-      "contentDir": "content/pillar-4-society-history-expression/rhetoric-writing-negotiation",
+      "contentDir": "content/pillar-5-society-economy-expression/rhetoric-writing-negotiation",
       "labDir": "labs/rhetoric-writing-negotiation",
       "labTitle": "Rhetoric, Writing & Negotiation Practice Lab",
       "labDescription": "Argument & BATNA/ZOPA builders, rhetorical device sandboxes, branching negotiation dialogue scenarios, and flashcards.",
@@ -465,19 +750,21 @@
     {
       "id": "polymath-sequence",
       "title": "The Complete Polymath Sequence",
-      "subtitle": "Grand tour across all four pillars — how reality, life, minds, and civilizations fit together",
-      "description": "Start with first-principles logic and systems thinking, connect physics to computation and biology, then apply truth-seeking and strategic communication to human history.",
+      "subtitle": "Grand tour across all 5 Pillars — from math, matter, and life to minds, economies, and civilizations",
+      "description": "See the entire architecture of reality in 12 anchor chapters: formal reasoning, computing & AI, physics, chemistry, genetics & ecology, brains & truth, markets, and human institutions.",
       "milestones": [
-        { "course": "mathematics", "chapter": "readme", "note": "Map the mathematical toolkit that powers science and decisions." },
-        { "course": "theoretical-physics", "chapter": "00-start-here-and-map", "note": "See how nature's laws unify from mechanics to quantum fields." },
-        { "course": "systems-dynamics", "chapter": "01-what-is-a-system", "note": "Learn to spot stocks, flows, and feedback loops in everything." },
+        { "course": "mathematics", "chapter": "readme", "note": "Map the mathematical language powering every quantitative field." },
         { "course": "computation-info", "chapter": "03_entropy_surprise", "note": "Connect physical uncertainty to bits, surprise, and Shannon entropy." },
-        { "course": "neuroscience", "chapter": "02-electricity-and-chemistry", "note": "Understand how biological neurons compute and learn." },
-        { "course": "cognitive-epistemology", "chapter": "07_probability_and_bayesian_thinking", "note": "Upgrade human intuition with Bayesian belief updating." },
-        { "course": "probability-causality-decisions", "chapter": "ch06-correlation-causation-and-ladder", "note": "Separate correlation from genuine causal intervention." },
-        { "course": "game-theory", "chapter": "01-foundations-and-normal-form", "note": "Model multi-agent incentives and Nash equilibria." },
-        { "course": "institutional-history", "chapter": "01_foundations_and_toolkit", "note": "See how institutions encode incentives across centuries." },
-        { "course": "rhetoric-writing-negotiation", "chapter": "01-the-unified-system", "note": "Turn clear thinking into persuasive writing and wise agreements." }
+        { "course": "applied-computing-ai", "chapter": "01-the-big-map", "note": "See how transistors, networks, software, and AI form one unified stack." },
+        { "course": "theoretical-physics", "chapter": "00-start-here-and-map", "note": "Trace nature's fundamental laws from mechanics to quantum fields." },
+        { "course": "chemistry", "chapter": "ch05-chemical-bonds", "note": "Understand how electron sharing builds molecules, water, and life." },
+        { "course": "systems-dynamics", "chapter": "01-what-is-a-system", "note": "Spot stocks, flows, delays, and feedback loops in any system." },
+        { "course": "genetics", "chapter": "01-dna-and-chromosomes", "note": "Read biology's digital 4-letter information code." },
+        { "course": "ecology", "chapter": "02-energy-flow-and-food-webs", "note": "Follow solar energy and matter cycling through living food webs." },
+        { "course": "neuroscience", "chapter": "02-electricity-and-chemistry", "note": "Watch ion channels and synapses turn chemistry into thought." },
+        { "course": "probability-causality-decisions", "chapter": "ch06-correlation-causation-and-ladder", "note": "Separate mere correlation from true causal intervention." },
+        { "course": "economics", "chapter": "01-foundations", "note": "Analyze scarcity, incentives, tradeoffs, and market coordination." },
+        { "course": "institutional-history", "chapter": "01_foundations_and_toolkit", "note": "Uncover the institutional rules shaping centuries of human history." }
       ]
     },
     {
@@ -494,6 +781,54 @@
         { "course": "computation-info", "chapter": "08_turing_machines_church", "note": "Explore universal computation and the limits of algorithms." },
         { "course": "computation-info", "chapter": "11_p_np_completeness", "note": "Understand tractability and computational hardness." },
         { "course": "systems-dynamics", "chapter": "09-the-math-behind-the-curtain", "note": "Bridge calculus differential equations to numerical simulation." }
+      ]
+    },
+    {
+      "id": "matter-materials-energy",
+      "title": "Matter to Materials & Energy",
+      "subtitle": "Physics, Chemistry, Material Science & Earth/Energy Systems",
+      "description": "Follow the physical ladder from quantum electrons and chemical bonds to crystal structures, semiconductors, planetary heat engines, and clean energy transitions.",
+      "milestones": [
+        { "course": "theoretical-physics", "chapter": "09-quantum-foundations", "note": "Discover wavefunctions, quantized energy levels, and atomic orbitals." },
+        { "course": "chemistry", "chapter": "ch03-electrons-and-quantum-hotel", "note": "See how quantum shells dictate the Periodic Table." },
+        { "course": "chemistry", "chapter": "ch05-chemical-bonds", "note": "Compare ionic, covalent, and metallic bonding forces." },
+        { "course": "chemistry", "chapter": "ch12-thermochemistry-and-thermodynamics", "note": "Predict reaction energy, enthalpy, and Gibbs free energy." },
+        { "course": "material-science", "chapter": "unit-02-crystals-glass-and-imperfections", "note": "Learn why tiny crystal defects govern steel strength and silicon chips." },
+        { "course": "material-science", "chapter": "unit-06-invisible-superpowers", "note": "Explore band gaps, semiconductors, magnets, and optics." },
+        { "course": "earth-energy-systems", "chapter": "01-energy-and-sun", "note": "Balance Earth's incoming solar budget and greenhouse radiation." },
+        { "course": "earth-energy-systems", "chapter": "06-human-energy-systems", "note": "Evaluate grids, storage, nuclear, renewables, and decarbonization." }
+      ]
+    },
+    {
+      "id": "code-of-life-biosphere",
+      "title": "Code of Life & Biosphere",
+      "subtitle": "Genetics, Evolutionary Biology, Ecology & Neuroscience",
+      "description": "Trace life across scales: how 4-base DNA mutates and adapts via natural selection, scales into ecological food webs, and wires thinking brains.",
+      "milestones": [
+        { "course": "chemistry", "chapter": "ch19-biochemistry", "note": "Meet amino acids, proteins, ATP, and nucleic acids." },
+        { "course": "genetics", "chapter": "02-copying-and-reading-dna", "note": "Follow DNA replication, RNA transcription, and protein translation." },
+        { "course": "genetics", "chapter": "07-biotech-genomics-and-crispr", "note": "Explore sequencing, gene editing, and CRISPR mechanisms." },
+        { "course": "evolutionary-biology", "chapter": "04-mechanisms-of-microevolution", "note": "Compare selection, drift, mutation, and gene flow." },
+        { "course": "evolutionary-biology", "chapter": "05-speciation-and-tree-of-life", "note": "Trace how species split and branch across deep time." },
+        { "course": "ecology", "chapter": "04-populations-how-numbers-grow-and-crash", "note": "Model exponential growth, carrying capacity, and predator-prey cycles." },
+        { "course": "ecology", "chapter": "08-humans-earth-and-conservation", "note": "Apply ecological science to biodiversity and biosphere resilience." },
+        { "course": "neuroscience", "chapter": "06-learning-memory-plasticity", "note": "See how evolution sculpted plastic, self-rewiring brains." }
+      ]
+    },
+    {
+      "id": "modern-builder-ai-markets",
+      "title": "Modern Builder, AI & Markets",
+      "subtitle": "Computation, Applied Computing & AI, Game Theory & Economics",
+      "description": "Combine software engineering, neural architectures, strategic game theory, and economic incentives to understand how digital products, AI agents, and markets work.",
+      "milestones": [
+        { "course": "applied-computing-ai", "chapter": "02-data-structures-organizing-information", "note": "Organize data cleanly using arrays, hash maps, trees, and graphs." },
+        { "course": "applied-computing-ai", "chapter": "04-system-design-at-real-scale", "note": "Design reliable APIs, caches, databases, and distributed systems." },
+        { "course": "applied-computing-ai", "chapter": "01-neural-networks-and-backpropagation", "note": "Watch gradient descent and backpropagation train neural layers." },
+        { "course": "applied-computing-ai", "chapter": "01-transformers-and-self-attention", "note": "Demystify self-attention, embeddings, and modern LLMs." },
+        { "course": "applied-computing-ai", "chapter": "04-applied-ai-rag-tools-and-agents", "note": "Build grounded AI workflows with retrieval, tools, and guardrails." },
+        { "course": "game-theory", "chapter": "06-mechanism-design-auctions-voting", "note": "Design market & platform rules where truth-telling pays off." },
+        { "course": "economics", "chapter": "02-supply-demand-markets", "note": "See how prices coordinate decentralized information across millions." },
+        { "course": "economics", "chapter": "03-firms-competition-failures", "note": "Analyze network effects, monopolies, externalities, and public goods." }
       ]
     },
     {
@@ -515,16 +850,16 @@
     {
       "id": "civilizations-and-power",
       "title": "How Civilizations & Power Work",
-      "subtitle": "World History, Institutional Dynamics, Systems & Game Theory",
-      "description": "Look beneath historical dates to uncover the feedback loops, cooperation games, and institutional rules that explain why societies flourish or collapse.",
+      "subtitle": "World History, Institutional Dynamics, Economics, Systems & Game Theory",
+      "description": "Look beneath historical dates to uncover the markets, feedback loops, cooperation games, and institutional rules that explain why societies flourish or collapse.",
       "milestones": [
         { "course": "world-history", "chapter": "01_how_history_works", "note": "Learn historical causation, primary sources, and scale shifts." },
         { "course": "institutional-history", "chapter": "02_ancient_states_and_early_institutions", "note": "Trace taxation, writing, and early state capacity." },
         { "course": "world-history", "chapter": "05_early_modern_global_collision", "note": "Follow global trade networks, empires, and institutions colliding." },
+        { "course": "economics", "chapter": "06-international-trade-finance", "note": "Understand comparative advantage, trade, and global finance." },
         { "course": "institutional-history", "chapter": "05_early_modern_states_and_revolutions", "note": "See how checks on power and property rights sparked growth." },
         { "course": "systems-dynamics", "chapter": "07-system-archetypes", "note": "Recognize Tragedy of the Commons and Escalation in history." },
         { "course": "game-theory", "chapter": "04-repeated-games-and-evolution", "note": "Discover why trust and cooperation survive repeated interaction." },
-        { "course": "game-theory", "chapter": "06-mechanism-design-auctions-voting", "note": "Design voting rules and institutions that align incentives." },
         { "course": "institutional-history", "chapter": "07_contemporary_dynamics_and_grand_synthesis", "note": "Apply institutional lenses to modern global dynamics." }
       ]
     },
@@ -549,58 +884,58 @@
     {
       "id": "entropy-information",
       "title": "Entropy, Surprise & Information",
-      "summary": "From thermodynamic disorder and statistical microstates in physics to Shannon bits, surprise, and Kolmogorov compression in computation.",
-      "keywords": ["entropy", "shannon", "boltzmann", "information theory", "compression", "kolmogorov", "thermodynamics", "microstate"],
-      "courses": ["theoretical-physics", "computation-info", "probability-causality-decisions", "mathematics"]
+      "summary": "From thermodynamic disorder and chemical Gibbs energy to Shannon bits, surprise, and Kolmogorov compression.",
+      "keywords": ["entropy", "shannon", "boltzmann", "information theory", "compression", "kolmogorov", "thermodynamics", "gibbs", "microstate"],
+      "courses": ["theoretical-physics", "chemistry", "computation-info", "probability-causality-decisions", "mathematics"]
     },
     {
       "id": "bayes-belief-updating",
       "title": "Bayes' Theorem & Belief Updating",
-      "summary": "Updating degrees of belief proportionally to evidence — uniting probability math, causal decisions, game-theoretic signaling, and human epistemology.",
+      "summary": "Updating degrees of belief proportionally to evidence — uniting probability math, causal decisions, game signaling, ML, and human epistemology.",
       "keywords": ["bayes", "bayesian", "posterior", "prior", "likelihood", "conditional probability", "base rate"],
-      "courses": ["mathematics", "probability-causality-decisions", "cognitive-epistemology", "game-theory", "philosophy"]
+      "courses": ["mathematics", "probability-causality-decisions", "cognitive-epistemology", "game-theory", "applied-computing-ai", "philosophy"]
     },
     {
       "id": "feedback-homeostasis",
       "title": "Feedback Loops & Homeostasis",
-      "summary": "Reinforcing amplification and balancing regulation governing thermostats, neural circuits, emotions, biological stress, and societal dynamics.",
+      "summary": "Reinforcing amplification and balancing regulation governing thermostats, climate albedo, ecosystems, neural circuits, and economic markets.",
       "keywords": ["feedback loop", "reinforcing", "balancing", "homeostasis", "negative feedback", "equilibrium", "oscillation", "delay"],
-      "courses": ["systems-dynamics", "neuroscience", "psychology", "institutional-history", "theoretical-physics"]
+      "courses": ["systems-dynamics", "earth-energy-systems", "ecology", "neuroscience", "psychology", "institutional-history"]
     },
     {
       "id": "nash-incentives",
       "title": "Nash Equilibrium & Institutional Incentives",
       "summary": "Stable strategic outcomes where no player wants to deviate unilaterally — explaining market failures, social dilemmas, and historical institutions.",
-      "keywords": ["nash equilibrium", "incentive", "prisoner", "dominant strategy", "collective action", "free rider", "tragedy of the commons"],
-      "courses": ["game-theory", "institutional-history", "systems-dynamics", "probability-causality-decisions", "rhetoric-writing-negotiation"]
+      "keywords": ["nash equilibrium", "incentive", "prisoner", "dominant strategy", "collective action", "free rider", "tragedy of the commons", "externality"],
+      "courses": ["game-theory", "economics", "institutional-history", "systems-dynamics", "probability-causality-decisions", "rhetoric-writing-negotiation"]
     },
     {
       "id": "causality-counterfactuals",
       "title": "Causality, Confounders & Counterfactuals",
-      "summary": "Distinguishing passive observation from active intervention using DAGs, randomized experiments, and causal models across science and history.",
+      "summary": "Distinguishing passive observation from active intervention using DAGs, randomized experiments, and causal models across science and economics.",
       "keywords": ["causality", "causal", "confound", "counterfactual", "correlation", "intervention", "do-calculus", "d-separation"],
-      "courses": ["probability-causality-decisions", "cognitive-epistemology", "psychology", "world-history", "philosophy"]
+      "courses": ["probability-causality-decisions", "cognitive-epistemology", "psychology", "economics", "world-history", "philosophy"]
     },
     {
       "id": "bounded-rationality-biases",
-      "title": "Bounded Rationality & Cognitive Biases",
-      "summary": "How brain shortcuts, loss aversion, anchoring, and framing diverge from ideal expected-utility agents — and how negotiators and institutions account for them.",
-      "keywords": ["cognitive bias", "heuristic", "loss aversion", "anchoring", "framing", "bounded rationality", "prospect theory", "kahneman"],
-      "courses": ["psychology", "cognitive-epistemology", "probability-causality-decisions", "game-theory", "systems-dynamics", "rhetoric-writing-negotiation"]
+      "title": "Bounded Rationality & Behavioral Economics",
+      "summary": "How brain shortcuts, loss aversion, anchoring, and framing diverge from ideal agents — transforming psychology, finance, negotiation, and systems.",
+      "keywords": ["cognitive bias", "heuristic", "loss aversion", "anchoring", "framing", "bounded rationality", "prospect theory", "behavioral"],
+      "courses": ["psychology", "cognitive-epistemology", "economics", "probability-causality-decisions", "game-theory", "rhetoric-writing-negotiation"]
     },
     {
       "id": "limits-formal-systems",
       "title": "Limits of Formal Systems & Computation",
-      "summary": "Gödel incompleteness, Turing's Halting Problem, NP-completeness, and Arrow's impossibility — structural boundaries on what logic, algorithms, and votes can achieve.",
-      "keywords": ["halting", "turing", "undecidable", "incompleteness", "gödel", "np-complete", "arrow's impossibility", "computability"],
-      "courses": ["computation-info", "mathematics", "philosophy", "game-theory"]
+      "summary": "Gödel incompleteness, Turing's Halting Problem, NP-completeness, and Arrow's impossibility — structural boundaries on logic, code, and voting.",
+      "keywords": ["halting", "turing", "undecidable", "incompleteness", "gödel", "np-complete", "arrow's impossibility", "computability", "big-o"],
+      "courses": ["computation-info", "applied-computing-ai", "mathematics", "philosophy", "game-theory"]
     },
     {
       "id": "emergence-complexity",
       "title": "Emergence & Complex Systems",
-      "summary": "Macro-level patterns — from phase transitions and consciousness to cities and economies — arising from simple interacting parts.",
+      "summary": "Macro-level patterns — from crystal phases and ecosystems to consciousness, markets, and cities — arising from simple interacting parts.",
       "keywords": ["emergence", "emergent", "complex system", "phase transition", "nonlinearity", "tipping point", "self-organization"],
-      "courses": ["theoretical-physics", "systems-dynamics", "neuroscience", "institutional-history", "philosophy"]
+      "courses": ["theoretical-physics", "systems-dynamics", "ecology", "material-science", "neuroscience", "institutional-history"]
     },
     {
       "id": "memory-plasticity-learning",
@@ -612,93 +947,163 @@
     {
       "id": "optimization-least-action",
       "title": "Optimization, Gradients & Least Action",
-      "summary": "Finding extrema with calculus and Lagrange multipliers — uniting physics trajectories, linear algebra projections, and expected utility maximization.",
-      "keywords": ["optimization", "lagrangian", "least action", "derivative", "gradient", "maximize", "minimize", "expected utility"],
-      "courses": ["mathematics", "theoretical-physics", "probability-causality-decisions", "game-theory"]
+      "summary": "Finding extrema with calculus, gradients, and Lagrange multipliers — uniting physics trajectories, neural backpropagation, and utility maximization.",
+      "keywords": ["optimization", "lagrangian", "least action", "derivative", "gradient", "gradient descent", "backpropagation", "expected utility"],
+      "courses": ["mathematics", "theoretical-physics", "applied-computing-ai", "probability-causality-decisions", "economics"]
     },
     {
       "id": "logic-argumentation",
       "title": "Logic, Argumentation & Fallacies",
-      "summary": "Deductive validity, inductive strength, and rhetorical argument design alongside recognizing informal fallacies and bad-faith manipulation.",
-      "keywords": ["deductive", "inductive", "abduction", "fallacy", "syllogism", "validity", "soundness", "toulmin", "modus ponens"],
-      "courses": ["philosophy", "rhetoric-writing-negotiation", "cognitive-epistemology", "mathematics"]
+      "summary": "Deductive validity, Boolean logic gates, and rhetorical argument design alongside recognizing informal fallacies and bad-faith manipulation.",
+      "keywords": ["deductive", "inductive", "abduction", "fallacy", "syllogism", "validity", "boolean", "toulmin", "modus ponens"],
+      "courses": ["philosophy", "rhetoric-writing-negotiation", "cognitive-epistemology", "mathematics", "computation-info"]
     },
     {
       "id": "signaling-asymmetric-info",
       "title": "Signaling, Asymmetric Information & Trust",
-      "summary": "Costly signals, adverse selection, moral hazard, and credibility cues across economics, biology, digital media, and everyday negotiation.",
+      "summary": "Costly signals, adverse selection, moral hazard, and credibility cues across markets, evolutionary biology, digital media, and negotiation.",
       "keywords": ["signaling", "adverse selection", "moral hazard", "asymmetric information", "cheap talk", "credibility", "batna"],
-      "courses": ["game-theory", "rhetoric-writing-negotiation", "institutional-history", "cognitive-epistemology"]
+      "courses": ["game-theory", "economics", "evolutionary-biology", "rhetoric-writing-negotiation", "institutional-history"]
     },
     {
       "id": "probability-randomness",
       "title": "Probability, Distributions & Randomness",
-      "summary": "From counting and normal/power-law distributions to quantum amplitudes, statistical mechanics ensembles, and algorithmic randomness.",
+      "summary": "From counting and normal/power-law distributions to quantum amplitudes, genetic drift, and Monte Carlo AI sampling.",
       "keywords": ["probability", "distribution", "variance", "markov", "random variable", "expected value", "law of large numbers", "central limit"],
-      "courses": ["mathematics", "probability-causality-decisions", "theoretical-physics", "computation-info"]
+      "courses": ["mathematics", "probability-causality-decisions", "theoretical-physics", "computation-info", "genetics"]
     },
     {
       "id": "sequential-trees-induction",
       "title": "Sequential Trees & Backward Induction",
-      "summary": "Thinking ahead and reasoning backward across decision trees, dynamic games, dynamic programming, and negotiation concessions.",
-      "keywords": ["backward induction", "game tree", "decision tree", "subgame", "sequential", "value of information", "credible threat"],
-      "courses": ["game-theory", "probability-causality-decisions", "rhetoric-writing-negotiation", "computation-info"]
+      "summary": "Thinking ahead and reasoning backward across decision trees, dynamic games, search algorithms, and evolutionary phylogenies.",
+      "keywords": ["backward induction", "game tree", "decision tree", "subgame", "sequential", "value of information", "search"],
+      "courses": ["game-theory", "probability-causality-decisions", "applied-computing-ai", "rhetoric-writing-negotiation"]
     },
     {
       "id": "ethics-social-contracts",
       "title": "Ethics, Justice & Social Contracts",
-      "summary": "Utilitarianism, deontology, virtue ethics, and Rawlsian fairness applied to governance, cooperative coalitions, and ethical negotiation.",
-      "keywords": ["utilitarian", "deontology", "virtue ethics", "social contract", "justice", "fairness", "rights", "normative"],
-      "courses": ["philosophy", "institutional-history", "world-history", "rhetoric-writing-negotiation", "game-theory"]
+      "summary": "Utilitarianism, deontology, virtue ethics, AI alignment, and Rawlsian fairness applied to governance, markets, and negotiation.",
+      "keywords": ["utilitarian", "deontology", "virtue ethics", "social contract", "justice", "fairness", "rights", "alignment"],
+      "courses": ["philosophy", "institutional-history", "world-history", "economics", "applied-computing-ai", "rhetoric-writing-negotiation"]
     },
     {
       "id": "consciousness-mind-brain",
       "title": "Consciousness, Perception & Neural Coding",
       "summary": "The hard problem of consciousness, predictive brain processing, sensory illusions, and debates over biological vs. artificial minds.",
       "keywords": ["consciousness", "qualia", "perception", "predictive processing", "functionalism", "dualism", "attention", "illusion"],
-      "courses": ["neuroscience", "psychology", "cognitive-epistemology", "philosophy"]
+      "courses": ["neuroscience", "psychology", "cognitive-epistemology", "philosophy", "applied-computing-ai"]
     },
     {
       "id": "networks-diffusion-history",
       "title": "Networks, Trade & Cultural Diffusion",
-      "summary": "How physical geography, Silk Roads, information networks, and institutional rules spread technology, ideas, and epidemics across civilizations.",
-      "keywords": ["network", "silk road", "diffusion", "trade", "empire", "institution", "urbanization", "globalization"],
-      "courses": ["world-history", "institutional-history", "systems-dynamics", "computation-info"]
+      "summary": "How physical geography, Silk Roads, Internet packets, and institutional rules spread technology, ideas, trade, and epidemics.",
+      "keywords": ["network", "silk road", "diffusion", "trade", "empire", "institution", "internet", "globalization"],
+      "courses": ["world-history", "institutional-history", "economics", "applied-computing-ai", "systems-dynamics"]
     },
     {
       "id": "scientific-method-falsification",
       "title": "Scientific Method, Falsification & Models",
       "summary": "Popperian falsifiability, hypothesis testing, controlled experiments, and building simplified models without mistaking the map for the territory.",
       "keywords": ["falsifi", "hypothesis", "experiment", "control group", "scientific method", "replication", "p-value", "model"],
-      "courses": ["cognitive-epistemology", "philosophy", "psychology", "systems-dynamics", "probability-causality-decisions"]
+      "courses": ["cognitive-epistemology", "philosophy", "psychology", "systems-dynamics", "probability-causality-decisions", "evolutionary-biology"]
     },
     {
       "id": "mechanism-design-governance",
       "title": "Mechanism Design, Voting & Governance",
-      "summary": "Reverse-engineering rules of auctions, parliaments, checks and balances, and constitutional design so self-interest produces public good.",
-      "keywords": ["mechanism design", "vickrey", "voting", "constitution", "property rights", "rule of law", "accountability", "checks and balances"],
-      "courses": ["game-theory", "institutional-history", "world-history", "philosophy"]
+      "summary": "Reverse-engineering rules of auctions, parliaments, central banks, and constitutional checks so self-interest produces public good.",
+      "keywords": ["mechanism design", "vickrey", "voting", "constitution", "property rights", "rule of law", "accountability", "policy"],
+      "courses": ["game-theory", "economics", "institutional-history", "world-history", "philosophy"]
     },
     {
       "id": "language-meaning-persuasion",
       "title": "Language, Semantics & Persuasion",
-      "summary": "How syntax, framing, metaphor, and ethos/pathos/logos shape both human reasoning and persuasive writing.",
-      "keywords": ["rhetoric", "ethos", "pathos", "logos", "metaphor", "syntax", "semantics", "pragmatics", "persuasion"],
-      "courses": ["rhetoric-writing-negotiation", "philosophy", "psychology", "cognitive-epistemology"]
+      "summary": "How syntax, embeddings, framing, metaphor, and ethos/pathos/logos shape both human reasoning, AI transformers, and persuasive writing.",
+      "keywords": ["rhetoric", "ethos", "pathos", "logos", "metaphor", "syntax", "semantics", "embedding", "transformer"],
+      "courses": ["rhetoric-writing-negotiation", "applied-computing-ai", "philosophy", "psychology", "cognitive-epistemology"]
     },
     {
       "id": "action-potential-computation",
-      "title": "Action Potentials, Logic Gates & Neural Computation",
-      "summary": "Comparing all-or-none biological neural spikes and synapses with digital Boolean logic gates, Turing computation, and AI networks.",
-      "keywords": ["action potential", "neuron", "logic gate", "boolean", "axon", "neurotransmitter", "neural network", "threshold"],
-      "courses": ["neuroscience", "computation-info", "cognitive-epistemology"]
+      "title": "Biological vs. Artificial Neural Computation",
+      "summary": "Comparing all-or-none biological action potentials and synaptic plasticity with digital logic gates, backpropagation, and deep neural networks.",
+      "keywords": ["action potential", "neuron", "logic gate", "boolean", "axon", "neurotransmitter", "neural network", "backpropagation"],
+      "courses": ["neuroscience", "applied-computing-ai", "computation-info", "cognitive-epistemology"]
     },
     {
       "id": "leverage-points-change",
-      "title": "System Leverage Points & Historical Transitions",
-      "summary": "Why small parameter tweaks barely move stubborn systems while changing rules, goals, and paradigms transforms entire institutions.",
-      "keywords": ["leverage point", "paradigm", "structural", "revolution", "reform", "path dependence", "tipping point"],
-      "courses": ["systems-dynamics", "institutional-history", "world-history", "rhetoric-writing-negotiation"]
+      "title": "System Leverage Points & Transitions",
+      "summary": "Why small parameter tweaks barely move stubborn systems while changing rules, energy grids, and paradigms transforms entire civilizations.",
+      "keywords": ["leverage point", "paradigm", "structural", "revolution", "reform", "path dependence", "tipping point", "transition"],
+      "courses": ["systems-dynamics", "earth-energy-systems", "institutional-history", "world-history", "rhetoric-writing-negotiation"]
+    },
+    {
+      "id": "dna-information-code",
+      "title": "DNA, Genetic Code & Molecular Information",
+      "summary": "How 4-letter DNA codons encode proteins via error-correcting molecular machinery — bridging biochemistry, Shannon information, and inheritance.",
+      "keywords": ["dna", "rna", "codon", "transcription", "translation", "mutation", "allele", "crispr", "genome"],
+      "courses": ["genetics", "evolutionary-biology", "chemistry", "computation-info"]
+    },
+    {
+      "id": "selection-evolutionary-games",
+      "title": "Natural Selection & Evolutionary Games",
+      "summary": "Differential survival, fitness landscapes, kin selection, and evolutionarily stable strategies uniting Darwinian biology with repeated game theory.",
+      "keywords": ["natural selection", "fitness", "adaptation", "speciation", "genetic drift", "coevolution", "evolutionarily stable", "altruism"],
+      "courses": ["evolutionary-biology", "genetics", "ecology", "game-theory"]
+    },
+    {
+      "id": "atomic-bonds-materials",
+      "title": "Atomic Bonds, Crystals & Engineered Materials",
+      "summary": "How quantum orbitals and ionic/covalent/metallic bonds dictate crystal lattices, polymers, semiconductors, and aerospace composites.",
+      "keywords": ["covalent", "ionic", "crystal", "lattice", "polymer", "semiconductor", "band gap", "alloy", "stress", "strain"],
+      "courses": ["chemistry", "material-science", "theoretical-physics"]
+    },
+    {
+      "id": "chemical-kinetics-equilibrium",
+      "title": "Chemical Kinetics, Catalysis & Equilibrium",
+      "summary": "Activation energy, reaction rates, Le Chatelier's principle, enzymes, and phase diagrams governing chemistry, materials, and living cells.",
+      "keywords": ["kinetics", "activation energy", "catalyst", "enzyme", "le chatelier", "phase diagram", "equilibrium", "diffusion"],
+      "courses": ["chemistry", "material-science", "genetics", "systems-dynamics"]
+    },
+    {
+      "id": "energy-carbon-biosphere",
+      "title": "Energy Flow, Carbon & Planetary Cycles",
+      "summary": "Tracing solar Joules, photosynthesis, ATP respiration, food webs, and Earth's carbon/nitrogen cycles across physics, chemistry, ecology, and climate.",
+      "keywords": ["photosynthesis", "respiration", "carbon cycle", "nitrogen cycle", "trophic", "albedo", "greenhouse", "joule", "fossil fuel"],
+      "courses": ["earth-energy-systems", "ecology", "chemistry", "theoretical-physics"]
+    },
+    {
+      "id": "populations-carrying-capacity",
+      "title": "Populations, Carrying Capacity & Commons",
+      "summary": "Logistic growth, overshoot, predator-prey oscillations, and shared resource management linking ecology, systems dynamics, and economics.",
+      "keywords": ["carrying capacity", "logistic growth", "predator", "prey", "biodiversity", "sustainability", "commons", "overshoot"],
+      "courses": ["ecology", "systems-dynamics", "evolutionary-biology", "economics"]
+    },
+    {
+      "id": "markets-prices-coordination",
+      "title": "Markets, Prices & Comparative Advantage",
+      "summary": "How scarcity, marginal thinking, supply/demand, and comparative advantage coordinate millions of strangers — alongside central banking and trade.",
+      "keywords": ["supply", "demand", "opportunity cost", "marginal", "inflation", "gdp", "comparative advantage", "elasticity"],
+      "courses": ["economics", "game-theory", "institutional-history", "world-history"]
+    },
+    {
+      "id": "software-scale-architecture",
+      "title": "Algorithms, Systems Architecture & Reliability",
+      "summary": "Bridging asymptotic Big-O complexity, data structures, databases, distributed fault tolerance, testing, and CI/CD engineering.",
+      "keywords": ["algorithm", "data structure", "database", "distributed", "cache", "latency", "api", "testing", "devops"],
+      "courses": ["applied-computing-ai", "computation-info", "systems-dynamics"]
+    },
+    {
+      "id": "climate-energy-institutions",
+      "title": "Climate Tipping Points, Energy & Policy",
+      "summary": "Why planetary warming feedbacks, clean-energy transitions, carbon pricing, and global governance depend equally on physics, economics, and institutions.",
+      "keywords": ["climate", "renewable", "solar", "grid", "carbon", "tipping point", "emissions", "decarboniz"],
+      "courses": ["earth-energy-systems", "ecology", "economics", "institutional-history", "systems-dynamics"]
+    },
+    {
+      "id": "applied-ai-society",
+      "title": "AI Alignment, Safety & Epistemic Hygiene",
+      "summary": "Connecting transformer mechanics, alignment, hallucination, and RAG grounding with epistemic truth-seeking and ethical philosophy.",
+      "keywords": ["transformer", "attention", "llm", "hallucination", "alignment", "ai safety", "rag", "deepfake"],
+      "courses": ["applied-computing-ai", "cognitive-epistemology", "philosophy", "game-theory"]
     }
   ]
 }

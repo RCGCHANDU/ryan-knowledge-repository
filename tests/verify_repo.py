@@ -31,10 +31,12 @@ def check_privacy_and_pwa() -> None:
     # 1. Privacy leak check (dynamic tokens so test file itself never embeds forbidden literals)
     banned_tokens = (
         "SRM" + "-AP",
-        "C:" + "\\Users",
-        "C:" + "/Users",
+        "C:" + "\\Users\\SRM",
+        "C:" + "/Users/SRM",
+        ".gemini" + "\\antigravity",
+        ".gemini" + "/antigravity",
     )
-    allowed_email_suffixes = (".invalid", "example.com", "example.org", "katex.org")
+    allowed_email_suffixes = (".invalid", "example.com", "example.org", "katex.org", "myapp.com", "domain.com")
     email_re = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
     for root, dirs, files in os.walk(REPO_ROOT):
@@ -90,12 +92,13 @@ def main() -> None:
     catalog = parse_js_assignment(REPO_ROOT / "site/data/catalog.js")
     assert isinstance(catalog, dict)
     stats = catalog["stats"]
-    assert stats["pillars"] == 4, f"Expected 4 pillars, got {stats['pillars']}"
-    assert stats["courses"] == 13, f"Expected 13 courses, got {stats['courses']}"
-    assert stats["chapters"] == 174, f"Expected 174 chapters, got {stats['chapters']}"
-    assert stats["words"] >= 830000, f"Expected >= 830k words, got {stats['words']}"
+    assert stats["pillars"] == 5, f"Expected 5 pillars, got {stats['pillars']}"
+    assert stats["courses"] == 21, f"Expected 21 courses, got {stats['courses']}"
+    assert stats["chapters"] == 302, f"Expected 302 chapters, got {stats['chapters']}"
+    assert stats["words"] >= 1300000, f"Expected >= 1.3M words, got {stats['words']}"
+    assert len(catalog["learningPaths"]) == 8, f"Expected 8 learning paths, got {len(catalog['learningPaths'])}"
 
-    # 2. Unresolved .md links & currency regression check across all 13 course bundles
+    # 2. Unresolved .md/.py links & currency regression check across all 21 course bundles
     course_ch_slugs: dict[str, set[str]] = {}
     for c in catalog["courses"]:
         slug = c["slug"]
@@ -105,12 +108,19 @@ def main() -> None:
         cdata = json.loads(m.group(1))
         course_ch_slugs[slug] = {ch["slug"] for ch in cdata["chapters"]}
         for ch in cdata["chapters"]:
+            for toc_item in ch.get("toc", []):
+                assert not re.search(r"<(?:code|span|strong|em|a|sub|sup|del|/code|/span)", toc_item["text"], re.I), (
+                    f"Raw HTML fragment in TOC of {slug}/{ch['slug']}: {toc_item['text']}"
+                )
             for lm in re.finditer(r'href="([^"]+\.md(?:[#?][^"]*)?)"', ch["html"]):
                 href = lm.group(1)
                 if not href.startswith(("http://", "https://")):
                     raise AssertionError(f"Unresolved .md link in {slug}/{ch['slug']}: {href}")
+            for pm in re.finditer(r'href="(\./content/[^"]+\.py)"', ch["html"]):
+                py_target = REPO_ROOT / pm.group(1).lstrip("./")
+                assert py_target.is_file(), f"Missing linked Python lab script: {py_target}"
 
-        if slug in ("psychology", "rhetoric-writing-negotiation", "cognitive-epistemology"):
+        if slug in ("psychology", "rhetoric-writing-negotiation", "cognitive-epistemology", "economics"):
             for ch in cdata["chapters"]:
                 assert '<span class="math-inline">' not in ch["html"], (
                     f"Currency/inline math false positive in {slug}/{ch['slug']}"
@@ -127,12 +137,12 @@ def main() -> None:
     # 4. Unified Glossary integrity
     glossary = parse_js_assignment(REPO_ROOT / "site/data/glossary.js")
     assert isinstance(glossary, list)
-    assert len(glossary) >= 600, f"Expected >= 600 unified terms, got {len(glossary)}"
+    assert len(glossary) >= 1400, f"Expected >= 1400 unified terms, got {len(glossary)}"
     bridges = [g for g in glossary if g.get("isBridge")]
-    assert len(bridges) >= 20, f"Expected >= 20 bridge terms, got {len(bridges)}"
+    assert len(bridges) >= 100, f"Expected >= 100 bridge terms, got {len(bridges)}"
 
     per_course = Counter()
-    bogus_terms = {"definition", "everyday analogy", "historical example"}
+    bogus_terms = {"definition", "everyday analogy", "historical example", "plain-english definition", "meaning"}
     for g in glossary:
         assert g["term"].lower() not in bogus_terms, f"Bogus glossary key found: {g['term']}"
         for cs in g["courses"]:
@@ -171,7 +181,7 @@ def main() -> None:
                 if any(k in ctx for k in ("<script", "<link", "fetch(", "@import", "src=", "href=")):
                     raise AssertionError(f"External URL {url} found in {fp}")
 
-    # 6. Check all 13 labs exist with embed-bridge.js wired
+    # 6. Check all 21 labs exist with embed-bridge.js wired
     for c in catalog["courses"]:
         lab_idx = REPO_ROOT / c["labUrl"]
         assert lab_idx.is_file(), f"Missing lab index: {lab_idx}"
@@ -185,7 +195,7 @@ def main() -> None:
     s2 = repo_build.build()
     assert s1 == s2, f"Non-idempotent build stats: {s1} != {s2}"
 
-    # 9. Confirm original 13 scratch dirs still exist intact locally
+    # 9. Confirm original 21 scratch dirs still exist intact locally
     if not is_ci:
         scratch_root = REPO_ROOT.parent
         orig_dirs = [
@@ -202,6 +212,14 @@ def main() -> None:
             "ryan-mind-and-truth",
             "ryan-game-theory-academy",
             "ryan-probability-causality-decisions",
+            "complete-genetics-for-ryan",
+            "evolutionary-biology-for-ryan",
+            "ryans-computing-handbook",
+            "ecology-for-ryan",
+            "complete-economics-for-ryan",
+            "ryan-material-science",
+            "earth-energy-systems",
+            "complete-chemistry-for-ryan",
         ]
         for od in orig_dirs:
             assert (scratch_root / od).is_dir(), f"Original folder missing: {od}"

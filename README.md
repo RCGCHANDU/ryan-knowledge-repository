@@ -1,6 +1,6 @@
 # Ryan's Knowledge Repository
 
-Unified 4-Pillar Polymath Library — 13 Courses, 174 Chapters, Interactive Labs & Cross-Domain Synthesis
+Unified 5-Pillar Polymath Library — 21 Courses, 302 Chapters, Interactive Labs & Cross-Domain Synthesis
 
 ## Quick Start (100% Offline, Zero Server)
 
@@ -12,22 +12,23 @@ Unified 4-Pillar Polymath Library — 13 Courses, 174 Chapters, Interactive Labs
 
 ```text
 ryan-knowledge-repository/
-├── index.html          # Unified offline-first web portal
-├── INDEX.md            # Auto-generated Markdown catalog of all 174 chapters & 13 labs
+├── index.html          # Unified offline-first web portal + PWA shell
+├── INDEX.md            # Auto-generated Markdown catalog of all 302 chapters & 21 labs
 ├── courses.json        # Declarative manifest (pillars, courses, learning paths, concept bridges)
 ├── build.py            # Reproducible stdlib-only Python generator
-├── content/            # Organized 4-pillar Markdown library (174 chapters, ~832,647 words)
-├── labs/               # Offline-bundled copies of all 13 interactive HTML labs + embed-bridge.js
-├── site/               # SPA assets, local KaTeX + Mermaid v10 vendor libs, compiled JS bundles
-└── tests/              # Automated build, link, math, glossary, and offline checks
+├── content/            # Organized 5-pillar Markdown library (302 chapters, ~1,323,268 words)
+├── labs/               # Offline-bundled copies of all 21 interactive HTML labs + embed-bridge.js
+├── site/               # SPA assets, sync, local KaTeX + Mermaid v10 vendor libs, compiled JS bundles
+└── tests/              # Automated build, link, math, glossary, privacy, and offline checks
 ```
 
-## The 4 Pillars
+## The 5 Pillars
 
-- **Pillar I — Formal & Analytical Engines:** Mathematics, Computation & Information Theory, Probability/Causal Inference/Decision Theory, Game Theory
-- **Pillar II — Physical & Complex Systems:** Theoretical Physics, Systems Dynamics
-- **Pillar III — Mind, Brain & Truth:** Neuroscience, Psychology, Cognitive Sciences & Applied Epistemology, Philosophy
-- **Pillar IV — Society, History & Expression:** World History, History & Institutional Dynamics, Rhetoric, Writing & Negotiation
+- **Pillar I — Formal, Computing & Analytical Engines:** Mathematics, Computation & Info, Applied Computing & AI, Probability & Decisions, Game Theory
+- **Pillar II — Matter, Energy & Complex Systems:** Theoretical Physics, Chemistry, Material Science, Earth & Energy, Systems Dynamics
+- **Pillar III — Life, Evolution & Biosphere:** Genetics, Evolutionary Biology, Ecology
+- **Pillar IV — Mind, Brain & Truth:** Neuroscience, Psychology, Mind & Truth, Philosophy
+- **Pillar V — Society, Economy & Expression:** World History, Institutional Dynamics, Economics, Rhetoric & Negotiation
 
 ## Deploy to GitHub Pages (Access Anywhere & Any Device)
 
@@ -39,7 +40,7 @@ This repository includes `.nojekyll`, a **GitHub Actions** workflow ([`.github/w
 4. **Install on Phone / Tablet:** Open that URL in Safari (iOS/iPadOS) or Chrome/Edge (Android/Desktop) and tap **Add to Home Screen / Install** to read and practice offline anytime.
 5. **Sync Across Devices:** Use **Dashboard → Cross-Device Sync** to move progress either with a zero-login **Quick Sync Code** (`RKR1:...`) or via an optional **Private GitHub Gist** token (kept strictly in each browser's `localStorage`).
 
-## Adding a 14th Course
+## Adding Another Course
 
 1. Place the course's Markdown chapters under `content/<pillar>/<new-slug>/` and its interactive lab HTML under `labs/<new-slug>/index.html`.
 2. Add `<script src="../embed-bridge.js" data-rkr-lab="<new-slug>"></script>` before `</body>` in the lab HTML.
