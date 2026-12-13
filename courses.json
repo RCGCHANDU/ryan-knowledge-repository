@@ -1,8 +1,8 @@
 {
   "site": {
     "title": "Ryan's Knowledge Repository",
-    "subtitle": "Unified 5-Pillar Polymath Library — 22 Courses, 314 Chapters, Interactive Labs & Cross-Domain Synthesis",
-    "version": "2.1.0"
+    "subtitle": "Unified 6-Pillar Polymath & Personal Research Library — 24 Courses, 326 Chapters, Interactive Labs & Cross-Domain Synthesis",
+    "version": "2.2.0"
   },
   "pillars": [
     {
@@ -80,6 +80,19 @@
         "institutional-history",
         "economics",
         "rhetoric-writing-negotiation"
+      ]
+    },
+    {
+      "id": "pillar-6-personal-research",
+      "title": "Pillar VI — Personal Research",
+      "shortTitle": "Personal Research",
+      "description": "Deep-dive research specializations in multimodal representation learning, cross-modal alignment & fusion, and modern neural & classical information retrieval.",
+      "accent": "#e11d48",
+      "accentDark": "#fb7185",
+      "icon": "🔬",
+      "courses": [
+        "multimodal-representation-learning",
+        "information-retrieval"
       ]
     }
   ],
@@ -774,6 +787,52 @@
         "synthesis/01-the-unified-system.md",
         "synthesis/02-cheat-sheets-and-glossary.md"
       ]
+    },
+    {
+      "slug": "multimodal-representation-learning",
+      "pillar": "pillar-6-personal-research",
+      "title": "Multimodal Representation Learning",
+      "shortTitle": "Multimodal Learning",
+      "tagline": "From sensory modalities and embeddings to CLIP contrastive alignment, cross-attention fusion, discrete/generative models, missing-modality robustness, and foundation models.",
+      "contentDir": "content/pillar-6-personal-research/multimodal-representation-learning",
+      "labDir": "labs/multimodal-representation-learning",
+      "labTitle": "Multimodal Representation Learning Interactive Lab",
+      "labDescription": "Interactive 2D Meaning Map, CLIP matching game, Fusion Kitchen, Cross-Attention Spotlight, and Mastery Check-In.",
+      "labType": "standalone",
+      "glossaryFile": "part4_frontiers.md",
+      "glossaryHeading": "### Secret Decoder Glossary",
+      "prerequisites": ["applied-computing-ai", "mathematics"],
+      "chapterOrder": [
+        "part1_foundations.md",
+        "part2_alignment.md",
+        "part3_fusion.md",
+        "part4_frontiers.md"
+      ]
+    },
+    {
+      "slug": "information-retrieval",
+      "pillar": "pillar-6-personal-research",
+      "title": "Information Retrieval & Modern Search",
+      "shortTitle": "Information Retrieval",
+      "tagline": "Text processing, inverted indexes, TF-IDF & BM25 ranking, nDCG/MAP evaluation, web crawling & PageRank, dense vector search, hybrid reranking, and RAG systems.",
+      "contentDir": "content/pillar-6-personal-research/information-retrieval",
+      "labDir": "labs/information-retrieval",
+      "labTitle": "IR Discovery Lab — Information Retrieval Playground",
+      "labDescription": "Live text tokenizer/stemmer, inverted index builder, TF-IDF/BM25 tuner, Precision/Recall/nDCG grader, PageRank simulator, Hybrid Neural+RAG lab, and Mastery Quiz.",
+      "labType": "standalone",
+      "glossaryFile": "part-7-real-world-systems-and-mastery.md",
+      "glossaryHeading": "## 4. The Complete Plain-English A-Z IR Glossary",
+      "prerequisites": ["applied-computing-ai", "probability-causality-decisions"],
+      "chapterOrder": [
+        "README.md",
+        "part-1-foundations-and-text.md",
+        "part-2-indexes-and-boolean.md",
+        "part-3-ranking-classical.md",
+        "part-4-evaluation-and-feedback.md",
+        "part-5-web-search-and-ltr.md",
+        "part-6-modern-neural-ir-and-rag.md",
+        "part-7-real-world-systems-and-mastery.md"
+      ]
     }
   ],
   "learningPaths": [
@@ -859,6 +918,8 @@
         { "course": "applied-computing-ai", "chapter": "01-neural-networks-and-backpropagation", "note": "Watch gradient descent and backpropagation train neural layers." },
         { "course": "applied-computing-ai", "chapter": "01-transformers-and-self-attention", "note": "Demystify self-attention, embeddings, and modern LLMs." },
         { "course": "applied-computing-ai", "chapter": "04-applied-ai-rag-tools-and-agents", "note": "Build grounded AI workflows with retrieval, tools, and guardrails." },
+        { "course": "multimodal-representation-learning", "chapter": "part2_alignment", "note": "Align images, text, and audio into a shared contrastive embedding space." },
+        { "course": "information-retrieval", "chapter": "part-6-modern-neural-ir-and-rag", "note": "Combine BM25, dense embeddings, rerankers, and RAG into grounded AI search." },
         { "course": "game-theory", "chapter": "06-mechanism-design-auctions-voting", "note": "Design market & platform rules where truth-telling pays off." },
         { "course": "economics", "chapter": "02-supply-demand-markets", "note": "See how prices coordinate decentralized information across millions." },
         { "course": "economics", "chapter": "03-firms-competition-failures", "note": "Analyze network effects, monopolies, externalities, and public goods." }
@@ -929,6 +990,24 @@
         { "course": "applied-computing-ai", "chapter": "05-evaluating-models-without-getting-fooled", "note": "Apply empirical holdouts and honest metrics so ML benchmarks don't lie." },
         { "course": "empirical-data-craft", "chapter": "unit-07-inference-pitfalls-and-stress-testing", "note": "Defeat p-hacking, garden of forking paths, and cherry-picked stopping." },
         { "course": "empirical-data-craft", "chapter": "unit-08-reproducibility-and-scientific-craft", "note": "Close the file drawer with pre-registration, open code, and replication." }
+      ]
+    },
+    {
+      "id": "personal-research-multimodal-ir",
+      "title": "Personal Research: Multimodal AI & Information Retrieval",
+      "subtitle": "Foundational Math & Transformers through Cross-Modal Embeddings, Fusion & Modern Search",
+      "description": "Connect linear algebra, entropy, Transformers, and empirical evaluation directly into your two core research pillars: Multimodal Representation Learning (alignment, fusion, foundation models) and Information Retrieval (BM25, PageRank, dense retrieval, and RAG).",
+      "milestones": [
+        { "course": "mathematics", "chapter": "vol06-linear-algebra", "note": "Master vector spaces, dot products, projections, and orthogonality behind every embedding." },
+        { "course": "computation-info", "chapter": "03_entropy_surprise", "note": "Connect Shannon entropy and cross-entropy directly to contrastive and ranking losses." },
+        { "course": "applied-computing-ai", "chapter": "01-transformers-and-self-attention", "note": "See how self-attention contextualizes tokens before cross-modal and dense retrieval." },
+        { "course": "empirical-data-craft", "chapter": "unit-07-inference-pitfalls-and-stress-testing", "note": "Avoid evaluation leakage, multiple-testing traps, and misleading retrieval benchmarks." },
+        { "course": "multimodal-representation-learning", "chapter": "part1_foundations", "note": "Turn pixels, text, and sound waveforms into geometry-preserving embeddings." },
+        { "course": "multimodal-representation-learning", "chapter": "part2_alignment", "note": "Contrast joint vs. coordinated spaces and master CLIP/SigLIP/ImageBind alignment." },
+        { "course": "multimodal-representation-learning", "chapter": "part3_fusion", "note": "Combine senses with early, late, gated, and cross-attention bottlenecks." },
+        { "course": "multimodal-representation-learning", "chapter": "part4_frontiers", "note": "Explore VQ discrete tokens, missing-modality co-learning, any-to-any models, and evaluation." },
+        { "course": "information-retrieval", "chapter": "part-3-ranking-classical", "note": "Build TF-IDF, cosine vector scoring, and BM25 lexical ranking baselines." },
+        { "course": "information-retrieval", "chapter": "part-6-modern-neural-ir-and-rag", "note": "Compare bi-encoders vs. cross-encoders, HNSW vector search, hybrid fusion, and RAG." }
       ]
     }
   ],
@@ -1071,7 +1150,7 @@
       "title": "Language, Semantics & Persuasion",
       "summary": "How syntax, embeddings, framing, metaphor, and ethos/pathos/logos shape both human reasoning, AI transformers, and persuasive writing.",
       "keywords": ["rhetoric", "ethos", "pathos", "logos", "metaphor", "syntax", "semantics", "embedding", "transformer"],
-      "courses": ["rhetoric-writing-negotiation", "applied-computing-ai", "philosophy", "psychology", "cognitive-epistemology"]
+      "courses": ["rhetoric-writing-negotiation", "applied-computing-ai", "multimodal-representation-learning", "information-retrieval", "philosophy", "psychology", "cognitive-epistemology"]
     },
     {
       "id": "action-potential-computation",
@@ -1141,7 +1220,7 @@
       "title": "Algorithms, Systems Architecture & Reliability",
       "summary": "Bridging asymptotic Big-O complexity, data structures, databases, distributed fault tolerance, testing, and CI/CD engineering.",
       "keywords": ["algorithm", "data structure", "database", "distributed", "cache", "latency", "api", "testing", "devops"],
-      "courses": ["applied-computing-ai", "computation-info", "systems-dynamics"]
+      "courses": ["applied-computing-ai", "computation-info", "information-retrieval", "systems-dynamics"]
     },
     {
       "id": "climate-energy-institutions",
@@ -1155,7 +1234,7 @@
       "title": "AI Alignment, Safety & Epistemic Hygiene",
       "summary": "Connecting transformer mechanics, alignment, hallucination, and RAG grounding with epistemic truth-seeking and ethical philosophy.",
       "keywords": ["transformer", "attention", "llm", "hallucination", "alignment", "ai safety", "rag", "deepfake"],
-      "courses": ["applied-computing-ai", "cognitive-epistemology", "philosophy", "game-theory"]
+      "courses": ["applied-computing-ai", "multimodal-representation-learning", "information-retrieval", "cognitive-epistemology", "philosophy", "game-theory"]
     },
     {
       "id": "randomization-controls-confounding",
@@ -1184,6 +1263,34 @@
       "summary": "Structuring one-variable-per-column tidy datasets, auditing missing data, preventing ML leakage, and avoiding distorted axes or Simpson's paradox.",
       "keywords": ["tidy data", "missing data", "data hygiene", "data leakage", "simpson", "outlier", "visualization", "exploratory data analysis"],
       "courses": ["empirical-data-craft", "applied-computing-ai", "probability-causality-decisions", "rhetoric-writing-negotiation"]
+    },
+    {
+      "id": "cross-modal-alignment-embeddings",
+      "title": "Cross-Modal Alignment & Contrastive Embeddings",
+      "summary": "Projecting images, text, audio, and queries onto shared hyperspheres where cosine similarity and InfoNCE contrastive loss measure semantic closeness.",
+      "keywords": ["contrastive", "clip", "siglip", "cosine similarity", "embedding", "infonce", "zero-shot", "bi-encoder", "coordinated space"],
+      "courses": ["multimodal-representation-learning", "information-retrieval", "applied-computing-ai", "mathematics"]
+    },
+    {
+      "id": "multimodal-fusion-cross-attention",
+      "title": "Multimodal Fusion & Cross-Attention",
+      "summary": "Letting one stream query another via Q/K/V cross-attention, gating, bottlenecks, and biological multi-sensory binding across brains and deep networks.",
+      "keywords": ["cross-attention", "fusion", "bottleneck", "disentangled", "co-learning", "gating", "multimodal", "sensory integration"],
+      "courses": ["multimodal-representation-learning", "applied-computing-ai", "neuroscience", "cognitive-epistemology"]
+    },
+    {
+      "id": "inverted-indexes-bm25-ranking",
+      "title": "Inverted Indexes, BM25 & Lexical Search",
+      "summary": "Sub-millisecond postings intersection, Zipf compression, TF-IDF saturation, document-length normalization, and BM25 ranking foundations.",
+      "keywords": ["inverted index", "bm25", "tf-idf", "postings list", "tokenization", "zipf", "boolean retrieval", "pagerank"],
+      "courses": ["information-retrieval", "computation-info", "applied-computing-ai", "probability-causality-decisions"]
+    },
+    {
+      "id": "dense-retrieval-reranking-rag",
+      "title": "Dense Retrieval, Reranking & Grounded RAG",
+      "summary": "Closing the vocabulary mismatch gap with HNSW approximate nearest neighbors, Reciprocal Rank Fusion, cross-encoder rerankers, nDCG grading, and cited RAG.",
+      "keywords": ["dense retrieval", "hnsw", "reranker", "rag", "ndcg", "reciprocal rank fusion", "hybrid search", "hallucination"],
+      "courses": ["information-retrieval", "multimodal-representation-learning", "applied-computing-ai", "empirical-data-craft"]
     }
   ]
 }

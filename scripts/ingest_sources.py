@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy all 22 courses' Markdown chapters and interactive lab runtimes cleanly
+"""Copy all 24 courses' Markdown chapters and interactive lab runtimes cleanly
 from the untouched original scratch directories into the unified repository.
 """
 
@@ -10,7 +10,7 @@ import os
 import shutil
 from pathlib import Path
 
-SKIP_MD = {"COMPLETE_TEXTBOOK.md", "master-guide-draft.md"}
+SKIP_MD = {"COMPLETE_TEXTBOOK.md", "master-guide-draft.md", "complete_multimodal_guide.md"}
 
 COURSE_SPECS = [
     # Pillar I — Formal, Computing & Analytical Engines
@@ -239,6 +239,25 @@ COURSE_SPECS = [
         "lab_files": ["practice-lab.html"],
         "lab_rename": {"practice-lab.html": "index.html"},
     },
+    # Pillar VI — Personal Research
+    {
+        "slug": "multimodal-representation-learning",
+        "pillar": "pillar-6-personal-research",
+        "src_dir": "multimodal-learning-guide",
+        "extra_content": [],
+        "lab_src_subdir": ".",
+        "lab_files": ["multimodal_lab.html"],
+        "lab_rename": {"multimodal_lab.html": "index.html"},
+    },
+    {
+        "slug": "information-retrieval",
+        "pillar": "pillar-6-personal-research",
+        "src_dir": "complete-information-retrieval",
+        "extra_content": [],
+        "lab_src_subdir": ".",
+        "lab_files": ["ir-playground.html"],
+        "lab_rename": {"ir-playground.html": "index.html"},
+    },
 ]
 
 
@@ -296,8 +315,8 @@ def ingest(source_root: Path, repo_root: Path, only_new: bool = True) -> None:
 
     total_md_in_repo = sum(1 for _ in (repo_root / "content").rglob("*.md"))
     print(f"\nIngested {ingested_md} new md, {ingested_labs} lab files. Total repo .md files: {total_md_in_repo}")
-    if total_md_in_repo != 314:
-        raise AssertionError(f"Expected 314 total Markdown files in content/, got {total_md_in_repo}")
+    if total_md_in_repo != 326:
+        raise AssertionError(f"Expected 326 total Markdown files in content/, got {total_md_in_repo}")
 
 
 def main() -> None:
@@ -317,7 +336,7 @@ def main() -> None:
     parser.add_argument(
         "--all",
         action="store_true",
-        help="Re-copy all 22 courses instead of only newly added ones",
+        help="Re-copy all 24 courses instead of only newly added ones",
     )
     args = parser.parse_args()
     ingest(args.source_root, args.repo_root, only_new=not args.all)

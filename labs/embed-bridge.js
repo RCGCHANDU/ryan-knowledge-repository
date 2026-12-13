@@ -168,6 +168,18 @@
       ],
       themes: { light: "light", sepia: "light", dark: "dark" },
     },
+    "multimodal-representation-learning": {
+      standalone: true,
+      cssVarsTheme: true,
+      dispatchThemeEvent: "themechange",
+      css: 'nav[aria-label="Lab sections"] { overflow-x: visible !important; white-space: normal !important; } nav[aria-label="Lab sections"] [role="tablist"] { display: flex !important; flex-wrap: wrap !important; }',
+    },
+    "information-retrieval": {
+      standalone: true,
+      hide: "header.topbar .topbar-inner",
+      css: '.tabs-wrap { padding-top: 8px !important; } .tabs-nav { flex-wrap: wrap !important; overflow-x: visible !important; }',
+      themes: { light: "light", sepia: "light", dark: "dark" },
+    },
   };
 
   var cfg = CONFIGS[labSlug] || {};
@@ -235,29 +247,21 @@
           html.style.removeProperty(v);
         });
       }
-      return;
-    }
-
-    if (cfg.bodyDarkClass) {
+    } else if (cfg.bodyDarkClass) {
       if (document.body) {
         document.body.classList.toggle("dark", theme === "dark");
       }
       html.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
-      return;
-    }
-
-    if (cfg.htmlDarkClass) {
+    } else if (cfg.htmlDarkClass) {
       var mappedGt = (cfg.themes && cfg.themes[theme]) || "light";
       html.setAttribute("data-theme", mappedGt);
       html.classList.toggle("dark", mappedGt === "dark");
       html.classList.toggle("light", mappedGt !== "dark");
-      return;
-    }
-
-    if (cfg.themes) {
+    } else if (cfg.themes) {
       var mapped = cfg.themes[theme] || cfg.themes.light || "light";
       html.setAttribute("data-theme", mapped);
     }
+
     if (cfg.dispatchThemeEvent) {
       try {
         window.dispatchEvent(new CustomEvent(cfg.dispatchThemeEvent, { detail: { theme: theme } }));

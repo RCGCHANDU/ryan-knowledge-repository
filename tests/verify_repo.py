@@ -92,11 +92,11 @@ def main() -> None:
     catalog = parse_js_assignment(REPO_ROOT / "site/data/catalog.js")
     assert isinstance(catalog, dict)
     stats = catalog["stats"]
-    assert stats["pillars"] == 5, f"Expected 5 pillars, got {stats['pillars']}"
-    assert stats["courses"] == 22, f"Expected 22 courses, got {stats['courses']}"
-    assert stats["chapters"] == 314, f"Expected 314 chapters, got {stats['chapters']}"
-    assert stats["words"] >= 1350000, f"Expected >= 1.35M words, got {stats['words']}"
-    assert len(catalog["learningPaths"]) == 9, f"Expected 9 learning paths, got {len(catalog['learningPaths'])}"
+    assert stats["pillars"] == 6, f"Expected 6 pillars, got {stats['pillars']}"
+    assert stats["courses"] == 24, f"Expected 24 courses, got {stats['courses']}"
+    assert stats["chapters"] == 326, f"Expected 326 chapters, got {stats['chapters']}"
+    assert stats["words"] >= 1450000, f"Expected >= 1.45M words, got {stats['words']}"
+    assert len(catalog["learningPaths"]) == 10, f"Expected 10 learning paths, got {len(catalog['learningPaths'])}"
 
     # 2. Unresolved .md/.py links & currency regression check across all 21 course bundles
     course_ch_slugs: dict[str, set[str]] = {}
@@ -248,6 +248,8 @@ def main() -> None:
             "earth-energy-systems",
             "complete-chemistry-for-ryan",
             "empirical-data-craft-for-ryan",
+            "multimodal-learning-guide",
+            "complete-information-retrieval",
         ]
         for od in orig_dirs:
             assert (scratch_root / od).is_dir(), f"Original folder missing: {od}"

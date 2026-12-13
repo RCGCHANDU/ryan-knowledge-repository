@@ -1,6 +1,6 @@
 # Ryan's Knowledge Repository — Master Index
 
-> **Total Scope:** 5 Pillars · 22 Courses · 314 Chapters · ~1,389,852 Words · 2156 Glossary Terms · 2250 Flashcards · 13 Interactive Labs
+> **Total Scope:** 6 Pillars · 24 Courses · 326 Chapters · ~1,475,812 Words · 2231 Glossary Terms · 2325 Flashcards · 13 Interactive Labs
 
 Browse in the unified offline Web Portal by opening [`index.html`](./index.html), or jump directly into any raw Markdown chapter or interactive lab below.
 
@@ -469,3 +469,31 @@ World history, institutional rules, micro/macroeconomics and markets, and clear 
   13. [Negotiation Chapter 4: Hard Negotiations and Ethics](./content/pillar-5-society-economy-expression/rhetoric-writing-negotiation/negotiation/04-hard-negotiations-and-ethics.md) *(~21 min)*
   14. [The Unified System: Rhetoric, Writing, and Negotiation Together](./content/pillar-5-society-economy-expression/rhetoric-writing-negotiation/synthesis/01-the-unified-system.md) *(~18 min)*
   15. [Pocket Cheat Sheets, A-to-Z Glossary & 30-Day Mastery Roadmap](./content/pillar-5-society-economy-expression/rhetoric-writing-negotiation/synthesis/02-cheat-sheets-and-glossary.md) *(~25 min)*
+
+## Pillar VI — Personal Research
+
+Deep-dive research specializations in multimodal representation learning, cross-modal alignment & fusion, and modern neural & classical information retrieval.
+
+### Multimodal Representation Learning (4 chapters · ~36,502 words)
+
+- **Interactive Lab:** [Multimodal Representation Learning Interactive Lab](./labs/multimodal-representation-learning/index.html)
+- **Tagline:** From sensory modalities and embeddings to CLIP contrastive alignment, cross-attention fusion, discrete/generative models, missing-modality robustness, and foundation models.
+
+  1. [Multimodal Representation Learning: A Complete Guide](./content/pillar-6-personal-research/multimodal-representation-learning/part1_foundations.md) *(~39 min)*
+  2. [Part 2: Alignment — Teaching Different Senses to Share One Map](./content/pillar-6-personal-research/multimodal-representation-learning/part2_alignment.md) *(~47 min)*
+  3. [Part 3: Fusion — How Senses Combine and Reason Together](./content/pillar-6-personal-research/multimodal-representation-learning/part3_fusion.md) *(~33 min)*
+  4. [Part 4 — Frontiers: Generating, Surviving, Unifying & Thinking Like a Researcher](./content/pillar-6-personal-research/multimodal-representation-learning/part4_frontiers.md) *(~55 min)*
+
+### Information Retrieval & Modern Search (8 chapters · ~49,458 words)
+
+- **Interactive Lab:** [IR Discovery Lab — Information Retrieval Playground](./labs/information-retrieval/index.html)
+- **Tagline:** Text processing, inverted indexes, TF-IDF & BM25 ranking, nDCG/MAP evaluation, web crawling & PageRank, dense vector search, hybrid reranking, and RAG systems.
+
+  1. [Welcome Ryan! Your Calm Roadmap to Complete Information Retrieval](./content/pillar-6-personal-research/information-retrieval/README.md) *(~6 min)*
+  2. [Part 1: What Is Information Retrieval & How Computers Read Text](./content/pillar-6-personal-research/information-retrieval/part-1-foundations-and-text.md) *(~23 min)*
+  3. [Part 2: Finding Anything in Milliseconds — Inverted Indexes & Boolean Search](./content/pillar-6-personal-research/information-retrieval/part-2-indexes-and-boolean.md) *(~36 min)*
+  4. [Part 3: Ranking the Best Answers — TF-IDF, Vectors, BM25 & Language Models](./content/pillar-6-personal-research/information-retrieval/part-3-ranking-classical.md) *(~35 min)*
+  5. [Part 4: Grading a Search Engine — Evaluation Metrics & Relevance Feedback](./content/pillar-6-personal-research/information-retrieval/part-4-evaluation-and-feedback.md) *(~27 min)*
+  6. [Part 5: Searching the Whole Internet — Crawlers, PageRank & Learning to Rank](./content/pillar-6-personal-research/information-retrieval/part-5-web-search-and-ltr.md) *(~31 min)*
+  7. [Part 6: Modern AI Search — Embeddings, Vector Search, Hybrid & RAG](./content/pillar-6-personal-research/information-retrieval/part-6-modern-neural-ir-and-rag.md) *(~26 min)*
+  8. [Part 7: Real-World Search Engines, Ethics, A-Z Glossary & Mastery Challenge](./content/pillar-6-personal-research/information-retrieval/part-7-real-world-systems-and-mastery.md) *(~52 min)*
