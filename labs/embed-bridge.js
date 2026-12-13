@@ -58,6 +58,21 @@
       ],
       bodyDarkClass: true,
     },
+    "empirical-data-craft": {
+      hide: "header.topbar, nav#sidebar, #scrim, aside#toc, .read-progress",
+      css: ".layout, .layout.no-toc { display: block !important; min-height: 100vh !important; } .main { padding: 18px 24px 64px !important; } .view, .view.wide { max-width: 1120px !important; }",
+      initialHash: "#/lab/1",
+      pills: [
+        { label: "Lab 1: Dartboard of Truth", hash: "#/lab/1" },
+        { label: "Lab 2: Confounder Buster", hash: "#/lab/2" },
+        { label: "Lab 3: P-Hacking Casino", hash: "#/lab/3" },
+        { label: "Lab 4: Chart Lie Detector", hash: "#/lab/4" },
+        { label: "Lab 5: Replication Simulator", hash: "#/lab/5" },
+        { label: "Mastery Quiz", hash: "#/quiz" },
+      ],
+      themes: { light: "light", sepia: "light", dark: "dark" },
+      dispatchThemeEvent: "edc-theme",
+    },
     "neuroscience": {
       hide: "header.topbar, aside.sidebar, #sidebarBackdrop",
       css: ".main-column { margin-left: 0 !important; } .main-content { padding-top: 18px !important; }",
@@ -243,6 +258,13 @@
       var mapped = cfg.themes[theme] || cfg.themes.light || "light";
       html.setAttribute("data-theme", mapped);
     }
+    if (cfg.dispatchThemeEvent) {
+      try {
+        window.dispatchEvent(new CustomEvent(cfg.dispatchThemeEvent, { detail: { theme: theme } }));
+      } catch (err) {
+        // ignore
+      }
+    }
   }
 
   function injectEmbedStyles() {
@@ -274,20 +296,39 @@
     bar.className = "rkr-embed-pills";
 
     var buttons = [];
+    var hasHashPills = false;
+    function syncHashPills() {
+      var h = window.location.hash || "";
+      cfg.pills.forEach(function (pill, idx) {
+        if (!pill.hash) return;
+        buttons[idx].classList.toggle("active", h === pill.hash);
+      });
+    }
+
     cfg.pills.forEach(function (pill, idx) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "rkr-embed-pill" + (idx === 0 ? " active" : "");
       btn.textContent = pill.label;
+      if (pill.hash) hasHashPills = true;
       btn.addEventListener("click", function () {
-        var target = document.querySelector(pill.selector);
-        if (target) target.click();
+        if (pill.hash) {
+          window.location.hash = pill.hash;
+        } else if (pill.selector) {
+          var target = document.querySelector(pill.selector);
+          if (target) target.click();
+        }
         buttons.forEach(function (b) { b.classList.remove("active"); });
         btn.classList.add("active");
       });
       buttons.push(btn);
       bar.appendChild(btn);
     });
+
+    if (hasHashPills) {
+      window.addEventListener("hashchange", syncHashPills);
+      syncHashPills();
+    }
 
     document.body.insertBefore(bar, document.body.firstChild);
   }
@@ -353,6 +394,9 @@
   function init() {
     injectEmbedStyles();
     applyTheme(params.get("theme") || "light");
+    if (cfg.initialHash && (!window.location.hash || window.location.hash === "#/home" || window.location.hash === "#")) {
+      window.location.hash = cfg.initialHash;
+    }
     injectPillBar();
     injectDynamicPills();
     activateLabView();

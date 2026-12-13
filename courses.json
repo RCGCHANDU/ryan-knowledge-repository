@@ -1,15 +1,15 @@
 {
   "site": {
     "title": "Ryan's Knowledge Repository",
-    "subtitle": "Unified 5-Pillar Polymath Library — 21 Courses, 302 Chapters, Interactive Labs & Cross-Domain Synthesis",
-    "version": "2.0.0"
+    "subtitle": "Unified 5-Pillar Polymath Library — 22 Courses, 314 Chapters, Interactive Labs & Cross-Domain Synthesis",
+    "version": "2.1.0"
   },
   "pillars": [
     {
       "id": "pillar-1-formal-engines",
       "title": "Pillar I — Formal, Computing & Analytical Engines",
       "shortTitle": "Formal & Computing",
-      "description": "Mathematics, computation theory, software & AI engineering, probability, causality, decision theory, and strategic game theory.",
+      "description": "Mathematics, computation theory, software & AI engineering, probability, causality, decision theory, empirical data craft & experimental practice, and strategic game theory.",
       "accent": "#2563eb",
       "accentDark": "#60a5fa",
       "icon": "∑",
@@ -18,6 +18,7 @@
         "computation-info",
         "applied-computing-ai",
         "probability-causality-decisions",
+        "empirical-data-craft",
         "game-theory"
       ]
     },
@@ -234,6 +235,35 @@
         "part4-synthesis/ch15-the-unified-thinking-engine.md",
         "part4-synthesis/glossary-and-cheat-sheet.md",
         "part4-synthesis/mastery-workbook-and-solutions.md"
+      ]
+    },
+    {
+      "slug": "empirical-data-craft",
+      "pillar": "pillar-1-formal-engines",
+      "title": "Empirical Data Craft & Experimental Practice",
+      "shortTitle": "Empirical Data Craft",
+      "tagline": "From operationalizing sharp questions, measurement error, randomization, and clean tidy data to honest EDA, avoiding p-hacking, and reproducible experiments.",
+      "contentDir": "content/pillar-1-formal-engines/empirical-data-craft",
+      "labDir": "labs/empirical-data-craft",
+      "labTitle": "Empirical Data Craft Labs & Mastery Quiz",
+      "labDescription": "Dartboard bias/noise simulator, Confounder Buster randomization studio, P-Hacking Casino, Chart Lie & Simpson's Paradox detector, Replication funnel simulator, and Mastery Quiz.",
+      "labType": "embedded-tab",
+      "glossaryFile": "reference/glossary-and-cheat-sheet.md",
+      "glossaryHeading": "Part A: A–Z Plain-English Glossary",
+      "prerequisites": ["probability-causality-decisions"],
+      "chapterOrder": [
+        "00-START-HERE.md",
+        "units/unit-01-questions-and-operationalization.md",
+        "units/unit-02-measurement-error-and-uncertainty.md",
+        "units/unit-03-experimental-design-core.md",
+        "units/unit-04-sampling-field-and-ethics.md",
+        "units/unit-05-data-hygiene-and-tidy-craft.md",
+        "units/unit-06-eda-and-honest-visualization.md",
+        "units/unit-07-inference-pitfalls-and-stress-testing.md",
+        "units/unit-08-reproducibility-and-scientific-craft.md",
+        "reference/hands-on-experiments.md",
+        "reference/mastery-workbook-and-solutions.md",
+        "reference/glossary-and-cheat-sheet.md"
       ]
     },
     {
@@ -751,7 +781,7 @@
       "id": "polymath-sequence",
       "title": "The Complete Polymath Sequence",
       "subtitle": "Grand tour across all 5 Pillars — from math, matter, and life to minds, economies, and civilizations",
-      "description": "See the entire architecture of reality in 12 anchor chapters: formal reasoning, computing & AI, physics, chemistry, genetics & ecology, brains & truth, markets, and human institutions.",
+      "description": "See the entire architecture of reality in 13 anchor chapters: formal reasoning, computing & AI, empirical science, physics, chemistry, genetics & ecology, brains & truth, markets, and human institutions.",
       "milestones": [
         { "course": "mathematics", "chapter": "readme", "note": "Map the mathematical language powering every quantitative field." },
         { "course": "computation-info", "chapter": "03_entropy_surprise", "note": "Connect physical uncertainty to bits, surprise, and Shannon entropy." },
@@ -763,6 +793,7 @@
         { "course": "ecology", "chapter": "02-energy-flow-and-food-webs", "note": "Follow solar energy and matter cycling through living food webs." },
         { "course": "neuroscience", "chapter": "02-electricity-and-chemistry", "note": "Watch ion channels and synapses turn chemistry into thought." },
         { "course": "probability-causality-decisions", "chapter": "ch06-correlation-causation-and-ladder", "note": "Separate mere correlation from true causal intervention." },
+        { "course": "empirical-data-craft", "chapter": "unit-03-experimental-design-core", "note": "Design randomized, blinded experiments that resist bias and confounders." },
         { "course": "economics", "chapter": "01-foundations", "note": "Analyze scarcity, incentives, tradeoffs, and market coordination." },
         { "course": "institutional-history", "chapter": "01_foundations_and_toolkit", "note": "Uncover the institutional rules shaping centuries of human history." }
       ]
@@ -770,14 +801,15 @@
     {
       "id": "first-principles-stem",
       "title": "First Principles STEM",
-      "subtitle": "Mathematics, Physics, Computation & Systems Dynamics",
-      "description": "Build an ironclad analytical engine: calculus and linear algebra feed directly into analytical mechanics, thermodynamics, information theory, and dynamic simulation.",
+      "subtitle": "Mathematics, Physics, Computation, Measurement & Systems Dynamics",
+      "description": "Build an ironclad analytical engine: calculus and linear algebra feed directly into analytical mechanics, thermodynamics, measurement precision, information theory, and dynamic simulation.",
       "milestones": [
         { "course": "mathematics", "chapter": "vol04-logic-sets-and-discrete", "note": "Master proofs, sets, logic, and discrete structures." },
         { "course": "mathematics", "chapter": "vol05-calculus", "note": "Understand rates of change and accumulation." },
         { "course": "mathematics", "chapter": "vol06-linear-algebra", "note": "Learn vectors, matrices, and transformations." },
         { "course": "theoretical-physics", "chapter": "03-analytical-mechanics", "note": "Discover Lagrangians and the Principle of Least Action." },
         { "course": "theoretical-physics", "chapter": "08-thermodynamics-and-stat-mech", "note": "Connect microscopic randomness to entropy and temperature." },
+        { "course": "empirical-data-craft", "chapter": "unit-02-measurement-error-and-uncertainty", "note": "Quantify bias, random error, calibration, and propagated uncertainty." },
         { "course": "computation-info", "chapter": "08_turing_machines_church", "note": "Explore universal computation and the limits of algorithms." },
         { "course": "computation-info", "chapter": "11_p_np_completeness", "note": "Understand tractability and computational hardness." },
         { "course": "systems-dynamics", "chapter": "09-the-math-behind-the-curtain", "note": "Bridge calculus differential equations to numerical simulation." }
@@ -822,6 +854,7 @@
       "description": "Combine software engineering, neural architectures, strategic game theory, and economic incentives to understand how digital products, AI agents, and markets work.",
       "milestones": [
         { "course": "applied-computing-ai", "chapter": "02-data-structures-organizing-information", "note": "Organize data cleanly using arrays, hash maps, trees, and graphs." },
+        { "course": "empirical-data-craft", "chapter": "unit-05-data-hygiene-and-tidy-craft", "note": "Keep datasets tidy, leak-free, schema-checked, and provenance-tracked for ML." },
         { "course": "applied-computing-ai", "chapter": "04-system-design-at-real-scale", "note": "Design reliable APIs, caches, databases, and distributed systems." },
         { "course": "applied-computing-ai", "chapter": "01-neural-networks-and-backpropagation", "note": "Watch gradient descent and backpropagation train neural layers." },
         { "course": "applied-computing-ai", "chapter": "01-transformers-and-self-attention", "note": "Demystify self-attention, embeddings, and modern LLMs." },
@@ -844,6 +877,7 @@
         { "course": "cognitive-epistemology", "chapter": "04_judgment_decisions_and_biases", "note": "Audit real-world cognitive biases in action." },
         { "course": "philosophy", "chapter": "03-epistemology", "note": "Question what counts as justified belief and truth." },
         { "course": "probability-causality-decisions", "chapter": "ch02-conditional-and-bayes", "note": "Quantify belief revision with Bayes' theorem." },
+        { "course": "empirical-data-craft", "chapter": "unit-07-inference-pitfalls-and-stress-testing", "note": "Spot p-hacking, overfitting, multiple testing traps, and statistical illusions." },
         { "course": "probability-causality-decisions", "chapter": "ch15-the-unified-thinking-engine", "note": "Fuse probability, causality, and utility into clear decisions." }
       ]
     },
@@ -877,6 +911,24 @@
         { "course": "rhetoric-writing-negotiation", "chapter": "01-writing-as-clear-thinking", "note": "Sharpen thought through disciplined prose." },
         { "course": "rhetoric-writing-negotiation", "chapter": "02-preparation-and-leverage", "note": "Prepare BATNA, reservation points, and creative value." },
         { "course": "rhetoric-writing-negotiation", "chapter": "04-hard-negotiations-and-ethics", "note": "Handle pressure tactics cleanly without sacrificing integrity." }
+      ]
+    },
+    {
+      "id": "empirical-scientist-data-craft",
+      "title": "The Empirical Scientist & Data Craft",
+      "subtitle": "Questions, Measurement, Experiments, Tidy Data, Honest Visuals & Reproducibility",
+      "description": "Learn the complete craft of turning messy reality into trustworthy evidence: sharpen P-C-O-T questions, tame bias and confounders, clean data cleanly, evaluate ML & statistical models honestly, and build reproducible open-science workflows.",
+      "milestones": [
+        { "course": "empirical-data-craft", "chapter": "unit-01-questions-and-operationalization", "note": "Turn vague curiosity into testable P-C-O-T questions and valid metrics." },
+        { "course": "empirical-data-craft", "chapter": "unit-02-measurement-error-and-uncertainty", "note": "Separate random noise from systematic bias and calibrate instruments." },
+        { "course": "empirical-data-craft", "chapter": "unit-03-experimental-design-core", "note": "Use control groups, randomization, and blinding to kill confounding." },
+        { "course": "probability-causality-decisions", "chapter": "ch08-potential-outcomes-and-experiments", "note": "Formalize randomized experiments with counterfactual potential outcomes." },
+        { "course": "empirical-data-craft", "chapter": "unit-04-sampling-field-and-ethics", "note": "Avoid survivorship/selection bias and navigate natural experiments ethically." },
+        { "course": "empirical-data-craft", "chapter": "unit-05-data-hygiene-and-tidy-craft", "note": "Structure tidy tables, audit missingness, and preserve raw-data provenance." },
+        { "course": "empirical-data-craft", "chapter": "unit-06-eda-and-honest-visualization", "note": "Plot full distributions, avoid misleading axes, and catch Simpson's paradox." },
+        { "course": "applied-computing-ai", "chapter": "05-evaluating-models-without-getting-fooled", "note": "Apply empirical holdouts and honest metrics so ML benchmarks don't lie." },
+        { "course": "empirical-data-craft", "chapter": "unit-07-inference-pitfalls-and-stress-testing", "note": "Defeat p-hacking, garden of forking paths, and cherry-picked stopping." },
+        { "course": "empirical-data-craft", "chapter": "unit-08-reproducibility-and-scientific-craft", "note": "Close the file drawer with pre-registration, open code, and replication." }
       ]
     }
   ],
@@ -914,7 +966,7 @@
       "title": "Causality, Confounders & Counterfactuals",
       "summary": "Distinguishing passive observation from active intervention using DAGs, randomized experiments, and causal models across science and economics.",
       "keywords": ["causality", "causal", "confound", "counterfactual", "correlation", "intervention", "do-calculus", "d-separation"],
-      "courses": ["probability-causality-decisions", "cognitive-epistemology", "psychology", "economics", "world-history", "philosophy"]
+      "courses": ["probability-causality-decisions", "empirical-data-craft", "cognitive-epistemology", "psychology", "economics", "world-history", "philosophy"]
     },
     {
       "id": "bounded-rationality-biases",
@@ -970,7 +1022,7 @@
       "title": "Probability, Distributions & Randomness",
       "summary": "From counting and normal/power-law distributions to quantum amplitudes, genetic drift, and Monte Carlo AI sampling.",
       "keywords": ["probability", "distribution", "variance", "markov", "random variable", "expected value", "law of large numbers", "central limit"],
-      "courses": ["mathematics", "probability-causality-decisions", "theoretical-physics", "computation-info", "genetics"]
+      "courses": ["mathematics", "probability-causality-decisions", "empirical-data-craft", "theoretical-physics", "computation-info", "genetics"]
     },
     {
       "id": "sequential-trees-induction",
@@ -1005,7 +1057,7 @@
       "title": "Scientific Method, Falsification & Models",
       "summary": "Popperian falsifiability, hypothesis testing, controlled experiments, and building simplified models without mistaking the map for the territory.",
       "keywords": ["falsifi", "hypothesis", "experiment", "control group", "scientific method", "replication", "p-value", "model"],
-      "courses": ["cognitive-epistemology", "philosophy", "psychology", "systems-dynamics", "probability-causality-decisions", "evolutionary-biology"]
+      "courses": ["cognitive-epistemology", "philosophy", "psychology", "systems-dynamics", "probability-causality-decisions", "empirical-data-craft", "evolutionary-biology"]
     },
     {
       "id": "mechanism-design-governance",
@@ -1104,6 +1156,34 @@
       "summary": "Connecting transformer mechanics, alignment, hallucination, and RAG grounding with epistemic truth-seeking and ethical philosophy.",
       "keywords": ["transformer", "attention", "llm", "hallucination", "alignment", "ai safety", "rag", "deepfake"],
       "courses": ["applied-computing-ai", "cognitive-epistemology", "philosophy", "game-theory"]
+    },
+    {
+      "id": "randomization-controls-confounding",
+      "title": "Randomization, Controls & Confounding",
+      "summary": "How randomized assignment, blinding, placebos, and matched blocks break confounding forks across empirical science, psychology, and causal inference.",
+      "keywords": ["randomization", "control group", "blinding", "placebo", "confound", "within-subjects", "between-subjects", "randomized"],
+      "courses": ["empirical-data-craft", "probability-causality-decisions", "psychology", "genetics", "economics"]
+    },
+    {
+      "id": "measurement-error-calibration",
+      "title": "Measurement Error, Calibration & Uncertainty",
+      "summary": "Separating random precision noise (sigma / sqrt(n)) from systematic bias, calibration drift, validity vs. reliability across physics, chemistry, and empirical labs.",
+      "keywords": ["measurement error", "calibration", "accuracy", "precision", "reliability", "validity", "standard error", "systematic bias"],
+      "courses": ["empirical-data-craft", "theoretical-physics", "chemistry", "mathematics"]
+    },
+    {
+      "id": "phacking-replication-open-science",
+      "title": "p-Hacking, Winner's Curse & Replication",
+      "summary": "Why multiple comparisons, peeking, file-drawer publication bias, and the winner's curse distort literature — and how pre-registration and replication restore truth.",
+      "keywords": ["p-hacking", "multiple comparisons", "bonferroni", "file-drawer", "publication bias", "winner's curse", "replication", "pre-registration"],
+      "courses": ["empirical-data-craft", "probability-causality-decisions", "cognitive-epistemology", "psychology"]
+    },
+    {
+      "id": "tidy-data-honest-visualization",
+      "title": "Tidy Data, Visualization & Honest Framing",
+      "summary": "Structuring one-variable-per-column tidy datasets, auditing missing data, preventing ML leakage, and avoiding distorted axes or Simpson's paradox.",
+      "keywords": ["tidy data", "missing data", "data hygiene", "data leakage", "simpson", "outlier", "visualization", "exploratory data analysis"],
+      "courses": ["empirical-data-craft", "applied-computing-ai", "probability-causality-decisions", "rhetoric-writing-negotiation"]
     }
   ]
 }

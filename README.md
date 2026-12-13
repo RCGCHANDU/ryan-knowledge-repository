@@ -1,6 +1,6 @@
 # Ryan's Knowledge Repository
 
-Unified 5-Pillar Polymath Library — 21 Courses, 302 Chapters, Interactive Labs & Cross-Domain Synthesis
+Unified 5-Pillar Polymath Library — 22 Courses, 314 Chapters, Interactive Labs & Cross-Domain Synthesis
 
 ## Quick Start (100% Offline, Zero Server)
 
@@ -13,18 +13,18 @@ Unified 5-Pillar Polymath Library — 21 Courses, 302 Chapters, Interactive Labs
 ```text
 ryan-knowledge-repository/
 ├── index.html          # Unified offline-first web portal + PWA shell
-├── INDEX.md            # Auto-generated Markdown catalog of all 302 chapters & 21 labs
+├── INDEX.md            # Auto-generated Markdown catalog of all 314 chapters & 22 labs
 ├── courses.json        # Declarative manifest (pillars, courses, learning paths, concept bridges)
 ├── build.py            # Reproducible stdlib-only Python generator
-├── content/            # Organized 5-pillar Markdown library (302 chapters, ~1,323,268 words)
-├── labs/               # Offline-bundled copies of all 21 interactive HTML labs + embed-bridge.js
+├── content/            # Organized 5-pillar Markdown library (314 chapters, ~1,389,852 words)
+├── labs/               # Offline-bundled copies of all 22 interactive HTML labs + embed-bridge.js
 ├── site/               # SPA assets, sync, local KaTeX + Mermaid v10 vendor libs, compiled JS bundles
 └── tests/              # Automated build, link, math, glossary, privacy, and offline checks
 ```
 
 ## The 5 Pillars
 
-- **Pillar I — Formal, Computing & Analytical Engines:** Mathematics, Computation & Info, Applied Computing & AI, Probability & Decisions, Game Theory
+- **Pillar I — Formal, Computing & Analytical Engines:** Mathematics, Computation & Info, Applied Computing & AI, Probability & Decisions, Empirical Data Craft, Game Theory
 - **Pillar II — Matter, Energy & Complex Systems:** Theoretical Physics, Chemistry, Material Science, Earth & Energy, Systems Dynamics
 - **Pillar III — Life, Evolution & Biosphere:** Genetics, Evolutionary Biology, Ecology
 - **Pillar IV — Mind, Brain & Truth:** Neuroscience, Psychology, Mind & Truth, Philosophy

@@ -1,12 +1,12 @@
 # Ryan's Knowledge Repository — Master Index
 
-> **Total Scope:** 5 Pillars · 21 Courses · 302 Chapters · ~1,323,268 Words · 2094 Glossary Terms · 2188 Flashcards · 13 Interactive Labs
+> **Total Scope:** 5 Pillars · 22 Courses · 314 Chapters · ~1,389,852 Words · 2156 Glossary Terms · 2250 Flashcards · 13 Interactive Labs
 
 Browse in the unified offline Web Portal by opening [`index.html`](./index.html), or jump directly into any raw Markdown chapter or interactive lab below.
 
 ## Pillar I — Formal, Computing & Analytical Engines
 
-Mathematics, computation theory, software & AI engineering, probability, causality, decision theory, and strategic game theory.
+Mathematics, computation theory, software & AI engineering, probability, causality, decision theory, empirical data craft & experimental practice, and strategic game theory.
 
 ### Complete Mathematics Roadmap (12 chapters · ~122,405 words)
 
@@ -116,6 +116,24 @@ Mathematics, computation theory, software & AI engineering, probability, causali
   16. [Chapter 15: The Unified Thinking Engine](./content/pillar-1-formal-engines/probability-causality-decisions/part4-synthesis/ch15-the-unified-thinking-engine.md) *(~28 min)*
   17. [Glossary & One-Page Visual Cheat Sheets](./content/pillar-1-formal-engines/probability-causality-decisions/part4-synthesis/glossary-and-cheat-sheet.md) *(~36 min)*
   18. [Mastery Workbook & Worked Solutions](./content/pillar-1-formal-engines/probability-causality-decisions/part4-synthesis/mastery-workbook-and-solutions.md) *(~51 min)*
+
+### Empirical Data Craft & Experimental Practice (12 chapters · ~66,584 words)
+
+- **Interactive Lab:** [Empirical Data Craft Labs & Mastery Quiz](./labs/empirical-data-craft/index.html)
+- **Tagline:** From operationalizing sharp questions, measurement error, randomization, and clean tidy data to honest EDA, avoiding p-hacking, and reproducible experiments.
+
+  1. [5. Empirical Data Craft & Experimental Practice](./content/pillar-1-formal-engines/empirical-data-craft/00-START-HERE.md) *(~7 min)*
+  2. [Unit 1: Asking Sharp Empirical Questions & Operationalization](./content/pillar-1-formal-engines/empirical-data-craft/units/unit-01-questions-and-operationalization.md) *(~17 min)*
+  3. [Unit 2: Measurement Craft, Error, Calibration & Uncertainty](./content/pillar-1-formal-engines/empirical-data-craft/units/unit-02-measurement-error-and-uncertainty.md) *(~19 min)*
+  4. [Unit 3: Designing Clean Experiments — Controls, Randomization & Blinding](./content/pillar-1-formal-engines/empirical-data-craft/units/unit-03-experimental-design-core.md) *(~27 min)*
+  5. [Unit 4: Sampling, Field Reality, Quasi-Experiments & Ethics](./content/pillar-1-formal-engines/empirical-data-craft/units/unit-04-sampling-field-and-ethics.md) *(~26 min)*
+  6. [Unit 5: Data Architecture, Provenance, Tidy Data & Hygiene](./content/pillar-1-formal-engines/empirical-data-craft/units/unit-05-data-hygiene-and-tidy-craft.md) *(~24 min)*
+  7. [Unit 6: Exploratory Data Analysis (EDA) & Honest Visualization](./content/pillar-1-formal-engines/empirical-data-craft/units/unit-06-eda-and-honest-visualization.md) *(~23 min)*
+  8. [Unit 7: Statistical Inference in Practice, Pitfalls & Stress-Testing](./content/pillar-1-formal-engines/empirical-data-craft/units/unit-07-inference-pitfalls-and-stress-testing.md) *(~29 min)*
+  9. [Unit 8: Reproducibility, Lab Notebooks, Replication & Scientific Craft](./content/pillar-1-formal-engines/empirical-data-craft/units/unit-08-reproducibility-and-scientific-craft.md) *(~26 min)*
+  10. [🧪 Ryan's Home & School Empirical Lab Kit](./content/pillar-1-formal-engines/empirical-data-craft/reference/hands-on-experiments.md) *(~44 min)*
+  11. [🏋️ Ryan's Mastery Workbook & Solutions](./content/pillar-1-formal-engines/empirical-data-craft/reference/mastery-workbook-and-solutions.md) *(~36 min)*
+  12. [📖 Ryan's Glossary & Cheat Sheets](./content/pillar-1-formal-engines/empirical-data-craft/reference/glossary-and-cheat-sheet.md) *(~38 min)*
 
 ### Game Theory Academy (10 chapters · ~51,365 words)
 

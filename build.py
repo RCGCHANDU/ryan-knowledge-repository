@@ -131,6 +131,8 @@ def looks_like_inline_math(inner: str, next_char: str) -> bool:
 
 
 class MarkdownCompiler:
+    TABLE_SEP_RE = re.compile(r"^\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?$")
+
     def __init__(
         self,
         course_slug: str,
@@ -289,8 +291,10 @@ class MarkdownCompiler:
         text = text.replace(r"\$", "$")
         text = html.escape(text, quote=False)
 
-        # Inline markdown links [label](url)
+        # Inline markdown links [label](url): swap rendered <a> tags with delimiter-free tokens
+        # before inline formatting so **[label](url)** and *[label](url)* render properly.
         link_re = re.compile(r"\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)")
+        link_tokens: dict[str, str] = {}
 
         def repl_link(m: re.Match[str]) -> str:
             label = m.group(1)
@@ -298,15 +302,22 @@ class MarkdownCompiler:
             href, is_ext, anchor = self._resolve_link(raw_url)
             label_rendered = self._render_inline_formatting(label)
             if is_ext:
-                return f'<a href="{html.escape(href)}" target="_blank" rel="noopener noreferrer">{label_rendered}</a>'
-            data_attr = f' data-anchor="{html.escape(anchor)}"' if anchor else ""
-            return f'<a href="{html.escape(href)}"{data_attr}>{label_rendered}</a>'
+                rendered_a = f'<a href="{html.escape(href)}" target="_blank" rel="noopener noreferrer">{label_rendered}</a>'
+            else:
+                data_attr = f' data-anchor="{html.escape(anchor)}"' if anchor else ""
+                rendered_a = f'<a href="{html.escape(href)}"{data_attr}>{label_rendered}</a>'
+            tok = f"\x01L{len(link_tokens)}\x01"
+            link_tokens[tok] = rendered_a
+            return tok
 
         text = link_re.sub(repl_link, text)
 
         # Preserve inline <br> or <sup>/<sub>/<kbd> if escaped
         text = re.sub(r"&lt;(br\s*/?|/?sup|/?sub|/?kbd|/?mark|/?em|/?strong)&gt;", r"<\1>", text, flags=re.I)
-        return self._render_inline_formatting(text)
+        formatted = self._render_inline_formatting(text)
+        for tok, rendered_a in link_tokens.items():
+            formatted = formatted.replace(tok, rendered_a)
+        return formatted
 
     def _render_inline_formatting(self, text: str) -> str:
         # Don't run formatting inside HTML tags (<a ...> etc.)
@@ -337,6 +348,14 @@ class MarkdownCompiler:
             if not found:
                 break
         return text
+
+    def _unescape_table_code_pipes(self, cell_text: str) -> str:
+        # Authors write `a \| b` inside GFM table cells so pipes inside backticks don't split columns;
+        # strip the escaping backslash from ICODE placeholders only (never IMATH, where \| is norm).
+        for ph in re.findall(r"\x00ICODE_\d+\x00", cell_text):
+            if ph in self.placeholders:
+                self.placeholders[ph] = self.placeholders[ph].replace(r"\|", "|")
+        return cell_text
 
     def _parse_table(self, lines: list[str], start: int) -> tuple[str, int]:
         header_line = lines[start].strip()
@@ -376,7 +395,7 @@ class MarkdownCompiler:
         ths = []
         for idx, h in enumerate(headers):
             al = aligns[idx] if idx < len(aligns) else "left"
-            ths.append(f'<th style="text-align:{al}">{self._render_inline(h)}</th>')
+            ths.append(f'<th style="text-align:{al}">{self._render_inline(self._unescape_table_code_pipes(h))}</th>')
 
         trs = []
         for row in rows:
@@ -384,7 +403,7 @@ class MarkdownCompiler:
             for idx in range(len(headers)):
                 val = row[idx] if idx < len(row) else ""
                 al = aligns[idx] if idx < len(aligns) else "left"
-                tds.append(f'<td style="text-align:{al}">{self._render_inline(val)}</td>')
+                tds.append(f'<td style="text-align:{al}">{self._render_inline(self._unescape_table_code_pipes(val))}</td>')
             trs.append("<tr>" + "".join(tds) + "</tr>")
 
         tbl_html = (
@@ -451,10 +470,78 @@ class MarkdownCompiler:
 
                 i += 1
                 # Continuation lines / nested blocks belonging to this list item
+                cont_indent = base_indent + 2
                 extra_parts: list[str] = []
+
+                def has_cont_indent(raw_ln: str) -> bool:
+                    return raw_ln.startswith(" " * cont_indent) or raw_ln.startswith("\t")
+
+                def dedent_block(block_lines: list[str]) -> list[str]:
+                    nonempty = [bl for bl in block_lines if bl.strip()]
+                    if not nonempty:
+                        return block_lines
+                    indents = []
+                    for bl in nonempty:
+                        sp = len(bl) - len(bl.lstrip(" "))
+                        indents.append(sp if sp > 0 else (cont_indent if bl.startswith("\t") else 0))
+                    cut = min(indents)
+                    out_bl: list[str] = []
+                    for bl in block_lines:
+                        if not bl.strip():
+                            out_bl.append("")
+                        elif bl.startswith(" " * cut):
+                            out_bl.append(bl[cut:])
+                        elif bl.startswith("\t"):
+                            out_bl.append(bl[1:])
+                        else:
+                            out_bl.append(bl)
+                    return out_bl
+
+                def collect_indented_blocks(start_idx: int) -> tuple[list[str], int]:
+                    collected: list[str] = []
+                    k = start_idx
+                    in_details = False
+                    while k < n:
+                        raw_k = lines[k]
+                        st_k = raw_k.strip()
+                        if not st_k:
+                            peek = k + 1
+                            while peek < n and not lines[peek].strip():
+                                peek += 1
+                            if peek < n and (has_cont_indent(lines[peek]) or in_details):
+                                while k < peek:
+                                    collected.append(lines[k])
+                                    k += 1
+                                continue
+                            break
+                        if not (has_cont_indent(raw_k) or in_details):
+                            break
+                        if "<details" in st_k.lower():
+                            in_details = True
+                        collected.append(raw_k)
+                        if "</details>" in st_k.lower():
+                            in_details = False
+                        k += 1
+                    return collected, k
+
                 while i < n:
                     nxt = lines[i]
                     if not nxt.strip():
+                        # Keep indented continuation blocks (tables, <details>, sub-paragraphs) inside this <li>
+                        j = i + 1
+                        while j < n and not lines[j].strip():
+                            j += 1
+                        if j < n and has_cont_indent(lines[j]):
+                            nxt_m = list_re.match(lines[j])
+                            if nxt_m and len(nxt_m.group(1)) > base_indent:
+                                i = j
+                                sub_html, i = self._parse_list(lines, i)
+                                extra_parts.append(sub_html)
+                                continue
+                            sub_lines, i = collect_indented_blocks(j)
+                            if sub_lines:
+                                extra_parts.append(self._parse_blocks(dedent_block(sub_lines), collect_toc=False))
+                                continue
                         break
                     nxt_m = list_re.match(nxt)
                     if nxt_m:
@@ -463,8 +550,23 @@ class MarkdownCompiler:
                             extra_parts.append(sub_html)
                             continue
                         break
-                    if nxt.startswith(" " * (base_indent + 2)) or nxt.startswith("\t"):
+                    if has_cont_indent(nxt):
                         stripped = nxt.strip()
+                        is_indented_table = (
+                            "|" in stripped
+                            and i + 1 < n
+                            and "|" in lines[i + 1]
+                            and self.TABLE_SEP_RE.match(lines[i + 1].strip())
+                        )
+                        if (
+                            stripped.lower().startswith("<details")
+                            or stripped.startswith((">", "#"))
+                            or is_indented_table
+                        ):
+                            sub_lines, i = collect_indented_blocks(i)
+                            if sub_lines:
+                                extra_parts.append(self._parse_blocks(dedent_block(sub_lines), collect_toc=False))
+                                continue
                         if re.match(r"^\x00(?:CODE|DMATH)_\d+\x00$", stripped):
                             extra_parts.append(stripped)
                         else:
@@ -483,7 +585,6 @@ class MarkdownCompiler:
         out: list[str] = []
         i = 0
         n = len(lines)
-        table_sep_re = re.compile(r"^\|?\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)*\|?$")
         list_re = re.compile(r"^([ ]*)([-*+]|\d+[.)])\s+(.*)$")
 
         while i < n:
@@ -585,7 +686,7 @@ class MarkdownCompiler:
                 continue
 
             # Tables
-            if i + 1 < n and "|" in stripped and "|" in lines[i + 1] and table_sep_re.match(lines[i + 1].strip()):
+            if i + 1 < n and "|" in stripped and "|" in lines[i + 1] and self.TABLE_SEP_RE.match(lines[i + 1].strip()):
                 tbl_html, i = self._parse_table(lines, i)
                 out.append(tbl_html)
                 continue
@@ -608,7 +709,7 @@ class MarkdownCompiler:
                     or re.match(r"^(?:---+|___+|\*\*\*+)$", nxt_s)
                     or re.match(r"^\x00(?:CODE|DMATH)_\d+\x00$", nxt_s)
                     or list_re.match(nxt)
-                    or (i + 1 < n and "|" in nxt_s and "|" in lines[i + 1] and table_sep_re.match(lines[i + 1].strip()))
+                    or (i + 1 < n and "|" in nxt_s and "|" in lines[i + 1] and self.TABLE_SEP_RE.match(lines[i + 1].strip()))
                 ):
                     break
                 para_lines.append(nxt_s)

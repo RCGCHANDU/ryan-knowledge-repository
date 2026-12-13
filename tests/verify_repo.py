@@ -93,10 +93,10 @@ def main() -> None:
     assert isinstance(catalog, dict)
     stats = catalog["stats"]
     assert stats["pillars"] == 5, f"Expected 5 pillars, got {stats['pillars']}"
-    assert stats["courses"] == 21, f"Expected 21 courses, got {stats['courses']}"
-    assert stats["chapters"] == 302, f"Expected 302 chapters, got {stats['chapters']}"
-    assert stats["words"] >= 1300000, f"Expected >= 1.3M words, got {stats['words']}"
-    assert len(catalog["learningPaths"]) == 8, f"Expected 8 learning paths, got {len(catalog['learningPaths'])}"
+    assert stats["courses"] == 22, f"Expected 22 courses, got {stats['courses']}"
+    assert stats["chapters"] == 314, f"Expected 314 chapters, got {stats['chapters']}"
+    assert stats["words"] >= 1350000, f"Expected >= 1.35M words, got {stats['words']}"
+    assert len(catalog["learningPaths"]) == 9, f"Expected 9 learning paths, got {len(catalog['learningPaths'])}"
 
     # 2. Unresolved .md/.py links & currency regression check across all 21 course bundles
     course_ch_slugs: dict[str, set[str]] = {}
@@ -126,6 +126,33 @@ def main() -> None:
                     f"Currency/inline math false positive in {slug}/{ch['slug']}"
                 )
 
+        # Markdown table & list-continuation regression checks
+        for ch in cdata["chapters"]:
+            no_pre = re.sub(r"<pre[\s\S]*?</pre>", "", ch["html"])
+            no_tbl = re.sub(r"<table[\s\S]*?</table>", "", no_pre)
+            no_math = re.sub(
+                r'<span class="math-inline"[\s\S]*?</span>|<div class="math-display"[\s\S]*?</div>',
+                "",
+                no_tbl,
+            )
+            assert not re.search(r"\|\s*:?-+:?\s*\|", no_math), (
+                f"Unrendered markdown table separator outside <table> in {slug}/{ch['slug']}"
+            )
+            no_code = re.sub(r"<code[\s\S]*?</code>", "", no_pre)
+            assert not re.search(r"(?:\*\*|(?<!\*)\*)<a\b", no_code), (
+                f"Unrendered emphasis around link in {slug}/{ch['slug']}"
+            )
+            for tm in re.finditer(r"<table[\s\S]*?</table>", no_pre):
+                for cm in re.finditer(r"<code>([\s\S]*?)</code>", tm.group(0)):
+                    assert r"\|" not in cm.group(1), (
+                        f"Escaped pipe leaked inside table code span in {slug}/{ch['slug']}: {cm.group(1)}"
+                    )
+            if slug == "chemistry" and ch["slug"] == "ch13-chemical-kinetics":
+                pos = ch["html"].find("lab experiments gave:")
+                assert pos != -1 and not ch["html"][pos : pos + 25].startswith("lab experiments gave:</li></ol>"), (
+                    "Indented table in chemistry/ch13-chemical-kinetics split ordered list item 4"
+                )
+
     # 3. Learning Paths integrity
     for lp in catalog["learningPaths"]:
         for ms in lp["milestones"]:
@@ -137,7 +164,7 @@ def main() -> None:
     # 4. Unified Glossary integrity
     glossary = parse_js_assignment(REPO_ROOT / "site/data/glossary.js")
     assert isinstance(glossary, list)
-    assert len(glossary) >= 1400, f"Expected >= 1400 unified terms, got {len(glossary)}"
+    assert len(glossary) >= 1500, f"Expected >= 1500 unified terms, got {len(glossary)}"
     bridges = [g for g in glossary if g.get("isBridge")]
     assert len(bridges) >= 100, f"Expected >= 100 bridge terms, got {len(bridges)}"
 
@@ -220,6 +247,7 @@ def main() -> None:
             "ryan-material-science",
             "earth-energy-systems",
             "complete-chemistry-for-ryan",
+            "empirical-data-craft-for-ryan",
         ]
         for od in orig_dirs:
             assert (scratch_root / od).is_dir(), f"Original folder missing: {od}"

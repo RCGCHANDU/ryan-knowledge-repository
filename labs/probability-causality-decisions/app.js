@@ -1110,7 +1110,7 @@
       }
 
       // Markdown Table
-      if (trimmed.indexOf('|') !== -1 && idx + 1 < lines.length && /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(lines[idx + 1])) {
+      if (trimmed.indexOf('|') !== -1 && idx + 1 < lines.length && /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$/.test(lines[idx + 1])) {
         var headers = splitTableRow(lines[idx]);
         var aligns = splitTableRow(lines[idx + 1]).map(function (c) {
           if (c.startsWith(':') && c.endsWith(':')) return 'center';
@@ -1166,7 +1166,7 @@
         if (!pt || /^@@BLK\d+@@$/.test(pt) || /^#{1,4}\s/.test(pt) || /^>\s?/.test(pt) || /^([-*_])\1{2,}$/.test(pt) || /^([-*+]|\d+\.)\s+/.test(pt)) {
           break;
         }
-        if (pt.indexOf('|') !== -1 && idx + 1 < lines.length && /^\s*\|?\s*:?-{2,}:?\s*\|/.test(lines[idx + 1])) {
+        if (pt.indexOf('|') !== -1 && idx + 1 < lines.length && /^\s*\|?\s*:?-+:?\s*\|/.test(lines[idx + 1])) {
           break;
         }
         paraLines.push(pt);

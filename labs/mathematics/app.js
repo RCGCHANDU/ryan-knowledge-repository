@@ -883,7 +883,7 @@
   }
 
   function isTableSeparator(line) {
-    return /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(line);
+    return /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$/.test(line);
   }
 
   function parseTableAlignments(line) {

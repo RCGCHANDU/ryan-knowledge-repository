@@ -673,8 +673,11 @@ html[data-focus="true"] .reader-toc { display: none; }
   padding: 9px 12px;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
+  line-height: 1.48;
 }
 .article-body th { background: var(--bg-subtle); font-weight: 700; }
+.article-body tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg-subtle) 55%, transparent); }
+.article-body tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
 .article-body tr:last-child td { border-bottom: none; }
 
 .math-display {
