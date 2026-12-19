@@ -1,6 +1,6 @@
 # Ryan's Knowledge Repository — Master Index
 
-> **Total Scope:** 6 Pillars · 24 Courses · 326 Chapters · ~1,475,812 Words · 2231 Glossary Terms · 2325 Flashcards · 13 Interactive Labs
+> **Total Scope:** 6 Pillars · 25 Courses · 335 Chapters · ~1,536,034 Words · 2310 Glossary Terms · 2404 Flashcards · 13 Interactive Labs
 
 Browse in the unified offline Web Portal by opening [`index.html`](./index.html), or jump directly into any raw Markdown chapter or interactive lab below.
 
@@ -472,7 +472,7 @@ World history, institutional rules, micro/macroeconomics and markets, and clear 
 
 ## Pillar VI — Personal Research
 
-Deep-dive research specializations in multimodal representation learning, cross-modal alignment & fusion, and modern neural & classical information retrieval.
+Deep-dive research specializations in multimodal representation learning, classical & neural information retrieval, and plain international research English.
 
 ### Multimodal Representation Learning (4 chapters · ~36,502 words)
 
@@ -497,3 +497,18 @@ Deep-dive research specializations in multimodal representation learning, cross-
   6. [Part 5: Searching the Whole Internet — Crawlers, PageRank & Learning to Rank](./content/pillar-6-personal-research/information-retrieval/part-5-web-search-and-ltr.md) *(~31 min)*
   7. [Part 6: Modern AI Search — Embeddings, Vector Search, Hybrid & RAG](./content/pillar-6-personal-research/information-retrieval/part-6-modern-neural-ir-and-rag.md) *(~26 min)*
   8. [Part 7: Real-World Search Engines, Ethics, A-Z Glossary & Mastery Challenge](./content/pillar-6-personal-research/information-retrieval/part-7-real-world-systems-and-mastery.md) *(~52 min)*
+
+### Academic English for International Communication (9 chapters · ~60,222 words)
+
+- **Interactive Lab:** [Plain International Research English — Interactive Study Hub](./labs/academic-research-english/index.html)
+- **Tagline:** Plain International Research English (ISO 24495-1, EAP & ELF): reader-expectation sentence flow, international vocabulary, epistemic hedging, IMRaD/CARS papers, and the 5-pass revision playbook.
+
+  1. [Plain International Research English — Complete Self-Paced Guide](./content/pillar-6-personal-research/academic-research-english/README.md) *(~7 min)*
+  2. [Module 1 — Foundations: What Plain International Research English Actually Is](./content/pillar-6-personal-research/academic-research-english/01-foundations-eap-elf.md) *(~24 min)*
+  3. [Module 2 — The Engine of Active Sentences: Subjects, Verbs, Voice & Information Flow](./content/pillar-6-personal-research/academic-research-english/02-active-sentences-and-flow.md) *(~28 min)*
+  4. [Module 3: International Vocabulary, Precision, and Cultural Traps](./content/pillar-6-personal-research/academic-research-english/03-international-vocabulary-elf.md) *(~39 min)*
+  5. [Module 4: Academic Logic, Hedging, Signposting, and Paragraph Architecture](./content/pillar-6-personal-research/academic-research-english/04-logic-hedging-paragraphs.md) *(~34 min)*
+  6. [Module 5: Real Research Genres — IMRaD, Visuals, Attribution & Spoken/Digital ELF](./content/pillar-6-personal-research/academic-research-english/05-research-genres-imrad-elf.md) *(~46 min)*
+  7. [Module 6: The Editing Playbook, Worked Transformations, Mastery Labs & Cheat Sheets](./content/pillar-6-personal-research/academic-research-english/06-editing-labs-cheat-sheets.md) *(~51 min)*
+  8. [Plain International Research English: The Complete Master Guide](./content/pillar-6-personal-research/academic-research-english/COMPLETE-MASTER-GUIDE.md) *(~30 min)*
+  9. [Complete A–Z Plain-English Glossary & Master Concept Map](./content/pillar-6-personal-research/academic-research-english/00-complete-glossary-and-concept-map.md) *(~27 min)*

@@ -1,6 +1,6 @@
 # Ryan's Knowledge Repository
 
-Unified 6-Pillar Polymath & Personal Research Library — 24 Courses, 326 Chapters, Interactive Labs & Cross-Domain Synthesis
+Unified 6-Pillar Polymath & Personal Research Library — 25 Courses, 335 Chapters, Interactive Labs & Cross-Domain Synthesis
 
 ## Quick Start (100% Offline, Zero Server)
 
@@ -13,11 +13,11 @@ Unified 6-Pillar Polymath & Personal Research Library — 24 Courses, 326 Chapte
 ```text
 ryan-knowledge-repository/
 ├── index.html          # Unified offline-first web portal + PWA shell
-├── INDEX.md            # Auto-generated Markdown catalog of all 326 chapters & 24 labs
+├── INDEX.md            # Auto-generated Markdown catalog of all 335 chapters & 25 labs
 ├── courses.json        # Declarative manifest (pillars, courses, learning paths, concept bridges)
 ├── build.py            # Reproducible stdlib-only Python generator
-├── content/            # Organized 6-pillar Markdown library (326 chapters, ~1,475,812 words)
-├── labs/               # Offline-bundled copies of all 24 interactive HTML labs + embed-bridge.js
+├── content/            # Organized 6-pillar Markdown library (335 chapters, ~1,536,034 words)
+├── labs/               # Offline-bundled copies of all 25 interactive HTML labs + embed-bridge.js
 ├── site/               # SPA assets, sync, local KaTeX + Mermaid v10 vendor libs, compiled JS bundles
 └── tests/              # Automated build, link, math, glossary, privacy, and offline checks
 ```
@@ -29,7 +29,7 @@ ryan-knowledge-repository/
 - **Pillar III — Life, Evolution & Biosphere:** Genetics, Evolutionary Biology, Ecology
 - **Pillar IV — Mind, Brain & Truth:** Neuroscience, Psychology, Mind & Truth, Philosophy
 - **Pillar V — Society, Economy & Expression:** World History, Institutional Dynamics, Economics, Rhetoric & Negotiation
-- **Pillar VI — Personal Research:** Multimodal Learning, Information Retrieval
+- **Pillar VI — Personal Research:** Multimodal Learning, Information Retrieval, Academic Research English
 
 ## Deploy to GitHub Pages (Access Anywhere & Any Device)
 

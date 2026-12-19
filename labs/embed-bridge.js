@@ -180,6 +180,12 @@
       css: '.tabs-wrap { padding-top: 8px !important; } .tabs-nav { flex-wrap: wrap !important; overflow-x: visible !important; }',
       themes: { light: "light", sepia: "light", dark: "dark" },
     },
+    "academic-research-english": {
+      standalone: true,
+      hide: "header.site-header .header-top",
+      css: ".header-inner { padding-top: 8px !important; } nav.tab-bar { flex-wrap: wrap !important; overflow-x: visible !important; }",
+      themes: { light: "light", sepia: "light", dark: "dark" },
+    },
   };
 
   var cfg = CONFIGS[labSlug] || {};
@@ -395,6 +401,30 @@
     }, 60);
   }
 
+  function bindMarkdownLinkForwarding() {
+    document.addEventListener("click", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (!href || /^(?:https?:|mailto:|#)/i.test(href)) return;
+      var clean = href.split("#")[0].split("?")[0];
+      if (!/\.md$/i.test(clean)) return;
+      var base = clean.split("/").pop().replace(/\.md$/i, "").toLowerCase();
+      if (!base || !labSlug) return;
+      ev.preventDefault();
+      var targetHash = "#/course/" + labSlug + "/" + base;
+      try {
+        if (window.top && window.top !== window) {
+          window.top.location.hash = targetHash;
+        } else {
+          window.location.href = "../../index.html" + targetHash;
+        }
+      } catch (err) {
+        window.location.href = "../../index.html" + targetHash;
+      }
+    });
+  }
+
   function init() {
     injectEmbedStyles();
     applyTheme(params.get("theme") || "light");
@@ -404,6 +434,7 @@
     injectPillBar();
     injectDynamicPills();
     activateLabView();
+    bindMarkdownLinkForwarding();
   }
 
   window.addEventListener("message", function (ev) {

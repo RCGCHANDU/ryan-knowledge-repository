@@ -93,10 +93,10 @@ def main() -> None:
     assert isinstance(catalog, dict)
     stats = catalog["stats"]
     assert stats["pillars"] == 6, f"Expected 6 pillars, got {stats['pillars']}"
-    assert stats["courses"] == 24, f"Expected 24 courses, got {stats['courses']}"
-    assert stats["chapters"] == 326, f"Expected 326 chapters, got {stats['chapters']}"
-    assert stats["words"] >= 1450000, f"Expected >= 1.45M words, got {stats['words']}"
-    assert len(catalog["learningPaths"]) == 10, f"Expected 10 learning paths, got {len(catalog['learningPaths'])}"
+    assert stats["courses"] == 25, f"Expected 25 courses, got {stats['courses']}"
+    assert stats["chapters"] == 335, f"Expected 335 chapters, got {stats['chapters']}"
+    assert stats["words"] >= 1500000, f"Expected >= 1.5M words, got {stats['words']}"
+    assert len(catalog["learningPaths"]) == 11, f"Expected 11 learning paths, got {len(catalog['learningPaths'])}"
 
     # 2. Unresolved .md/.py links & currency regression check across all 21 course bundles
     course_ch_slugs: dict[str, set[str]] = {}
@@ -120,7 +120,7 @@ def main() -> None:
                 py_target = REPO_ROOT / pm.group(1).lstrip("./")
                 assert py_target.is_file(), f"Missing linked Python lab script: {py_target}"
 
-        if slug in ("psychology", "rhetoric-writing-negotiation", "cognitive-epistemology", "economics"):
+        if slug in ("psychology", "rhetoric-writing-negotiation", "cognitive-epistemology", "economics", "academic-research-english"):
             for ch in cdata["chapters"]:
                 assert '<span class="math-inline">' not in ch["html"], (
                     f"Currency/inline math false positive in {slug}/{ch['slug']}"
@@ -250,6 +250,7 @@ def main() -> None:
             "empirical-data-craft-for-ryan",
             "multimodal-learning-guide",
             "complete-information-retrieval",
+            "plain-international-research-english",
         ]
         for od in orig_dirs:
             assert (scratch_root / od).is_dir(), f"Original folder missing: {od}"

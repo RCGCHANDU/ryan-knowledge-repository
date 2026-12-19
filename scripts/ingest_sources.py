@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy all 24 courses' Markdown chapters and interactive lab runtimes cleanly
+"""Copy all 25 courses' Markdown chapters and interactive lab runtimes cleanly
 from the untouched original scratch directories into the unified repository.
 """
 
@@ -258,6 +258,15 @@ COURSE_SPECS = [
         "lab_files": ["ir-playground.html"],
         "lab_rename": {"ir-playground.html": "index.html"},
     },
+    {
+        "slug": "academic-research-english",
+        "pillar": "pillar-6-personal-research",
+        "src_dir": "plain-international-research-english",
+        "extra_content": [],
+        "lab_src_subdir": ".",
+        "lab_files": ["interactive-study-hub.html"],
+        "lab_rename": {"interactive-study-hub.html": "index.html"},
+    },
 ]
 
 
@@ -315,8 +324,8 @@ def ingest(source_root: Path, repo_root: Path, only_new: bool = True) -> None:
 
     total_md_in_repo = sum(1 for _ in (repo_root / "content").rglob("*.md"))
     print(f"\nIngested {ingested_md} new md, {ingested_labs} lab files. Total repo .md files: {total_md_in_repo}")
-    if total_md_in_repo != 326:
-        raise AssertionError(f"Expected 326 total Markdown files in content/, got {total_md_in_repo}")
+    if total_md_in_repo != 335:
+        raise AssertionError(f"Expected 335 total Markdown files in content/, got {total_md_in_repo}")
 
 
 def main() -> None:
@@ -336,7 +345,7 @@ def main() -> None:
     parser.add_argument(
         "--all",
         action="store_true",
-        help="Re-copy all 24 courses instead of only newly added ones",
+        help="Re-copy all 25 courses instead of only newly added ones",
     )
     args = parser.parse_args()
     ingest(args.source_root, args.repo_root, only_new=not args.all)

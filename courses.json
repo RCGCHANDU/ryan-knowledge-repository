@@ -1,8 +1,8 @@
 {
   "site": {
     "title": "Ryan's Knowledge Repository",
-    "subtitle": "Unified 6-Pillar Polymath & Personal Research Library — 24 Courses, 326 Chapters, Interactive Labs & Cross-Domain Synthesis",
-    "version": "2.2.0"
+    "subtitle": "Unified 6-Pillar Polymath & Personal Research Library — 25 Courses, 335 Chapters, Interactive Labs & Cross-Domain Synthesis",
+    "version": "2.3.0"
   },
   "pillars": [
     {
@@ -86,13 +86,14 @@
       "id": "pillar-6-personal-research",
       "title": "Pillar VI — Personal Research",
       "shortTitle": "Personal Research",
-      "description": "Deep-dive research specializations in multimodal representation learning, cross-modal alignment & fusion, and modern neural & classical information retrieval.",
+      "description": "Deep-dive research specializations in multimodal representation learning, classical & neural information retrieval, and plain international research English.",
       "accent": "#e11d48",
       "accentDark": "#fb7185",
       "icon": "🔬",
       "courses": [
         "multimodal-representation-learning",
-        "information-retrieval"
+        "information-retrieval",
+        "academic-research-english"
       ]
     }
   ],
@@ -833,6 +834,33 @@
         "part-6-modern-neural-ir-and-rag.md",
         "part-7-real-world-systems-and-mastery.md"
       ]
+    },
+    {
+      "slug": "academic-research-english",
+      "pillar": "pillar-6-personal-research",
+      "title": "Academic English for International Communication",
+      "shortTitle": "Academic Research English",
+      "tagline": "Plain International Research English (ISO 24495-1, EAP & ELF): reader-expectation sentence flow, international vocabulary, epistemic hedging, IMRaD/CARS papers, and the 5-pass revision playbook.",
+      "contentDir": "content/pillar-6-personal-research/academic-research-english",
+      "labDir": "labs/academic-research-english",
+      "labTitle": "Plain International Research English — Interactive Study Hub",
+      "labDescription": "Interactive 5-pass revision checklist, Before/After sentence & paragraph rewrite lab, recall flashcards, mastery quiz arena, and searchable ELF research phrasebank.",
+      "labType": "standalone",
+      "disableInlineMath": true,
+      "glossaryFile": "00-complete-glossary-and-concept-map.md",
+      "glossaryHeading": "## Quick A–Z Jump Bar",
+      "prerequisites": ["rhetoric-writing-negotiation", "empirical-data-craft"],
+      "chapterOrder": [
+        "README.md",
+        "01-foundations-eap-elf.md",
+        "02-active-sentences-and-flow.md",
+        "03-international-vocabulary-elf.md",
+        "04-logic-hedging-paragraphs.md",
+        "05-research-genres-imrad-elf.md",
+        "06-editing-labs-cheat-sheets.md",
+        "COMPLETE-MASTER-GUIDE.md",
+        "00-complete-glossary-and-concept-map.md"
+      ]
     }
   ],
   "learningPaths": [
@@ -1007,7 +1035,25 @@
         { "course": "multimodal-representation-learning", "chapter": "part3_fusion", "note": "Combine senses with early, late, gated, and cross-attention bottlenecks." },
         { "course": "multimodal-representation-learning", "chapter": "part4_frontiers", "note": "Explore VQ discrete tokens, missing-modality co-learning, any-to-any models, and evaluation." },
         { "course": "information-retrieval", "chapter": "part-3-ranking-classical", "note": "Build TF-IDF, cosine vector scoring, and BM25 lexical ranking baselines." },
-        { "course": "information-retrieval", "chapter": "part-6-modern-neural-ir-and-rag", "note": "Compare bi-encoders vs. cross-encoders, HNSW vector search, hybrid fusion, and RAG." }
+        { "course": "information-retrieval", "chapter": "part-6-modern-neural-ir-and-rag", "note": "Combine bi-encoders vs. cross-encoders, HNSW vector search, hybrid fusion, and RAG." }
+      ]
+    },
+    {
+      "id": "international-research-writing",
+      "title": "International Research Writing & Scientific Communication",
+      "subtitle": "Plain English, ELF Intelligibility, Reader Flow, Epistemic Calibration & IMRaD Craft",
+      "description": "Write and present globally intelligible research: pair clear thinking and honest data visuals with Gopen & Swan sentence flow, international vocabulary, calibrated hedging, IMRaD/CARS paper structure, and disciplined 5-pass editing.",
+      "milestones": [
+        { "course": "rhetoric-writing-negotiation", "chapter": "01-writing-as-clear-thinking", "note": "Ground every paper in clear mental models before polishing prose." },
+        { "course": "academic-research-english", "chapter": "01-foundations-eap-elf", "note": "Adopt Plain English (ISO 24495-1) and ELF intelligibility for a global research readership." },
+        { "course": "academic-research-english", "chapter": "02-active-sentences-and-flow", "note": "Place topics in the Topic Position, stress key findings at the end, and cure zombie nouns." },
+        { "course": "academic-research-english", "chapter": "03-international-vocabulary-elf", "note": "Choose precise, culturally neutral international terms and keep one term per concept." },
+        { "course": "academic-research-english", "chapter": "04-logic-hedging-paragraphs", "note": "Build single-claim paragraphs with explicit connectors and calibrated epistemic hedging." },
+        { "course": "empirical-data-craft", "chapter": "unit-06-eda-and-honest-visualization", "note": "Design honest figures and tables that pair cleanly with results prose." },
+        { "course": "academic-research-english", "chapter": "05-research-genres-imrad-elf", "note": "Structure 5-move abstracts, Swales CARS introductions, IMRaD sections, talks, and peer emails." },
+        { "course": "empirical-data-craft", "chapter": "unit-08-reproducibility-and-scientific-craft", "note": "Back every written claim with reproducible notebooks, open methods, and transparent limitations." },
+        { "course": "rhetoric-writing-negotiation", "chapter": "03-argumentation-and-logic", "note": "Strengthen warrants, anticipate reviewer counterarguments, and avoid logical fallacies." },
+        { "course": "academic-research-english", "chapter": "06-editing-labs-cheat-sheets", "note": "Apply the 5-Pass Revision Playbook and desk phrasebank to turn rough drafts into publishable prose." }
       ]
     }
   ],
@@ -1087,7 +1133,7 @@
       "title": "Logic, Argumentation & Fallacies",
       "summary": "Deductive validity, Boolean logic gates, and rhetorical argument design alongside recognizing informal fallacies and bad-faith manipulation.",
       "keywords": ["deductive", "inductive", "abduction", "fallacy", "syllogism", "validity", "boolean", "toulmin", "modus ponens"],
-      "courses": ["philosophy", "rhetoric-writing-negotiation", "cognitive-epistemology", "mathematics", "computation-info"]
+      "courses": ["philosophy", "rhetoric-writing-negotiation", "academic-research-english", "cognitive-epistemology", "mathematics", "computation-info"]
     },
     {
       "id": "signaling-asymmetric-info",
@@ -1150,7 +1196,7 @@
       "title": "Language, Semantics & Persuasion",
       "summary": "How syntax, embeddings, framing, metaphor, and ethos/pathos/logos shape both human reasoning, AI transformers, and persuasive writing.",
       "keywords": ["rhetoric", "ethos", "pathos", "logos", "metaphor", "syntax", "semantics", "embedding", "transformer"],
-      "courses": ["rhetoric-writing-negotiation", "applied-computing-ai", "multimodal-representation-learning", "information-retrieval", "philosophy", "psychology", "cognitive-epistemology"]
+      "courses": ["rhetoric-writing-negotiation", "academic-research-english", "applied-computing-ai", "multimodal-representation-learning", "information-retrieval", "philosophy", "psychology", "cognitive-epistemology"]
     },
     {
       "id": "action-potential-computation",
@@ -1262,7 +1308,7 @@
       "title": "Tidy Data, Visualization & Honest Framing",
       "summary": "Structuring one-variable-per-column tidy datasets, auditing missing data, preventing ML leakage, and avoiding distorted axes or Simpson's paradox.",
       "keywords": ["tidy data", "missing data", "data hygiene", "data leakage", "simpson", "outlier", "visualization", "exploratory data analysis"],
-      "courses": ["empirical-data-craft", "applied-computing-ai", "probability-causality-decisions", "rhetoric-writing-negotiation"]
+      "courses": ["empirical-data-craft", "applied-computing-ai", "probability-causality-decisions", "rhetoric-writing-negotiation", "academic-research-english"]
     },
     {
       "id": "cross-modal-alignment-embeddings",
@@ -1291,6 +1337,27 @@
       "summary": "Closing the vocabulary mismatch gap with HNSW approximate nearest neighbors, Reciprocal Rank Fusion, cross-encoder rerankers, nDCG grading, and cited RAG.",
       "keywords": ["dense retrieval", "hnsw", "reranker", "rag", "ndcg", "reciprocal rank fusion", "hybrid search", "hallucination"],
       "courses": ["information-retrieval", "multimodal-representation-learning", "applied-computing-ai", "empirical-data-craft"]
+    },
+    {
+      "id": "imrad-cars-scientific-genres",
+      "title": "IMRaD Structure, CARS & Scientific Genres",
+      "summary": "How 5-move abstracts, Swales CARS introductions, IMRaD sections, research gaps, and reproducible methods communicate empirical discoveries worldwide.",
+      "keywords": ["imrad", "cars model", "abstract", "literature review", "research gap", "reproducibility", "methods", "citation"],
+      "courses": ["academic-research-english", "empirical-data-craft", "rhetoric-writing-negotiation", "multimodal-representation-learning", "information-retrieval"]
+    },
+    {
+      "id": "epistemic-hedging-claim-calibration",
+      "title": "Epistemic Hedging, Calibration & Claim Strength",
+      "summary": "Matching confidence language (hedges vs. boosters) to actual statistical and experimental evidence without overclaiming or hiding uncertainty.",
+      "keywords": ["hedging", "booster", "epistemic", "calibration", "overclaiming", "confidence", "uncertainty", "falsifi"],
+      "courses": ["academic-research-english", "probability-causality-decisions", "cognitive-epistemology", "empirical-data-craft", "philosophy"]
+    },
+    {
+      "id": "reader-flow-elf-intelligibility",
+      "title": "Reader-Expectation Flow, Plain English & ELF Clarity",
+      "summary": "Reducing working-memory load via Gopen & Swan topic/stress placement, active verbs over zombie nouns, explicit signposting, and globally neutral English.",
+      "keywords": ["active voice", "passive voice", "nominalization", "zombie noun", "topic sentence", "signposting", "working memory", "plain english"],
+      "courses": ["academic-research-english", "rhetoric-writing-negotiation", "cognitive-epistemology", "psychology"]
     }
   ]
 }
