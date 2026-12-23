@@ -867,7 +867,7 @@
     {
       "id": "polymath-sequence",
       "title": "The Complete Polymath Sequence",
-      "subtitle": "Grand tour across all 5 Pillars — from math, matter, and life to minds, economies, and civilizations",
+      "subtitle": "Grand tour across all 6 Pillars — from math, matter, and life to minds, economies, and civilizations",
       "description": "See the entire architecture of reality in 13 anchor chapters: formal reasoning, computing & AI, empirical science, physics, chemistry, genetics & ecology, brains & truth, markets, and human institutions.",
       "milestones": [
         { "course": "mathematics", "chapter": "readme", "note": "Map the mathematical language powering every quantitative field." },

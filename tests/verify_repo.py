@@ -93,6 +93,28 @@ def _snapshot_mobile_dir(mobile_dir: Path) -> tuple[bytes, dict[str, str]]:
     return manifest_bytes, hashes
 
 
+_PILLAR_COUNT_COPY_RE = re.compile(r"\b(?:all\s+(\d+)\s+pillars|(\d+)-pillar)\b", re.I)
+
+
+def _check_pillar_count_copy(catalog_obj: dict, source_label: str) -> None:
+    pillar_count = len(catalog_obj["pillars"])
+    copy_fields = [
+        ("site.subtitle", catalog_obj.get("site", {}).get("subtitle", "")),
+        *[
+            (f"learningPath:{lp['id']}.{fld}", lp.get(fld, ""))
+            for lp in catalog_obj.get("learningPaths", [])
+            for fld in ("title", "subtitle", "description")
+        ],
+    ]
+    for label, text in copy_fields:
+        for pm in _PILLAR_COUNT_COPY_RE.finditer(text):
+            mentioned = int(pm.group(1) or pm.group(2))
+            assert mentioned == pillar_count, (
+                f"Pillar-count copy drift in {source_label} ({label}): "
+                f"mentions {mentioned} pillars, but catalog defines {pillar_count} ({text!r})"
+            )
+
+
 def check_mobile_exports(
     catalog: dict,
     web_course_tocs: dict[str, dict[str, list[dict]]],
@@ -168,6 +190,7 @@ def check_mobile_exports(
     mcat = json.loads((mobile_dir / "catalog.json").read_text(encoding="utf-8"))
     assert set(mcat.keys()) == {"site", "pillars", "courses", "learningPaths"}, f"Unexpected catalog.json keys: {set(mcat.keys())}"
     assert len(mcat["pillars"]) == 6 and len(mcat["courses"]) == 25 and len(mcat["learningPaths"]) == 11
+    _check_pillar_count_copy(mcat, "site/mobile/catalog.json")
     valid_pillars = {p["id"] for p in mcat["pillars"]}
     for lp in mcat["learningPaths"]:
         for ms in lp["milestones"]:
@@ -502,6 +525,9 @@ def main() -> None:
     assert stats["chapters"] == 335, f"Expected 335 chapters, got {stats['chapters']}"
     assert stats["words"] >= 1500000, f"Expected >= 1.5M words, got {stats['words']}"
     assert len(catalog["learningPaths"]) == 11, f"Expected 11 learning paths, got {len(catalog['learningPaths'])}"
+    courses_cfg = json.loads((REPO_ROOT / "courses.json").read_text(encoding="utf-8"))
+    _check_pillar_count_copy(courses_cfg, "courses.json")
+    _check_pillar_count_copy(catalog, "site/data/catalog.js")
 
     # 2. Unresolved .md/.py links & currency regression check across all 21 course bundles
     course_ch_slugs: dict[str, set[str]] = {}
